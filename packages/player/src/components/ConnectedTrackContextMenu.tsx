@@ -97,10 +97,18 @@ export const ConnectedTrackContextMenu: FC<ConnectedTrackContextMenuProps> = ({
   if (isCapacitorEnvironment()) {
     if (isValidElement(children)) {
       return cloneElement(
-        children as ReactElement<{ onClick?: (e: React.MouseEvent) => void }>,
+        children as ReactElement<{
+          onClick?: (event: React.MouseEvent) => void;
+          onContextMenu?: (event: React.MouseEvent) => void;
+        }>,
         {
-          onClick: (e: React.MouseEvent) => {
-            e.stopPropagation();
+          onClick: (event: React.MouseEvent) => {
+            event.stopPropagation();
+            useMobilePlayerStore.getState().openContextMenu(track);
+          },
+          onContextMenu: (event: React.MouseEvent) => {
+            event.preventDefault();
+            event.stopPropagation();
             useMobilePlayerStore.getState().openContextMenu(track);
           },
         },
@@ -110,13 +118,18 @@ export const ConnectedTrackContextMenu: FC<ConnectedTrackContextMenuProps> = ({
       <div
         role="button"
         tabIndex={0}
-        onClickCapture={(e) => {
-          e.stopPropagation();
+        onClickCapture={(event) => {
+          event.stopPropagation();
           useMobilePlayerStore.getState().openContextMenu(track);
         }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.stopPropagation();
+        onContextMenu={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          useMobilePlayerStore.getState().openContextMenu(track);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.stopPropagation();
             useMobilePlayerStore.getState().openContextMenu(track);
           }
         }}

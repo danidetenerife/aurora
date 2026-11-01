@@ -113,6 +113,11 @@ export const MobileQueueStyleTrackList: FC<MobileQueueStyleTrackListProps> = ({
               data-testid="track-item"
               data-is-current={isCurrent}
               onClick={() => queueActions.playTracks(tracks, index)}
+              onContextMenu={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                openContextMenu(track);
+              }}
               className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-2.5 transition-all active:scale-[0.99] ${
                 isCurrent
                   ? 'border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_15px_rgba(16,185,129,0.15)]'

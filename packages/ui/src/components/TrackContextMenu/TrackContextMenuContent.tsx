@@ -13,6 +13,9 @@ export const TrackContextMenuContent: FC<TrackContextMenuContentProps> = ({
       <DropdownMenu.Content
         align="end"
         sideOffset={4}
+        onClick={(event) => event.stopPropagation()}
+        onPointerDown={(event) => event.stopPropagation()}
+        onContextMenu={(event) => event.stopPropagation()}
         className="bg-background border-border data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 z-50 w-56 origin-top-right overflow-hidden rounded-sm border-(length:--border-width) shadow-lg outline-none"
       >
         {children}

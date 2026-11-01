@@ -57,18 +57,22 @@ describe('TrackContextMenu', () => {
     expect(onAddToQueue).not.toHaveBeenCalled();
   });
 
-  it('stops propagation on trigger click', async () => {
+  it('stops propagation on trigger and action clicks', async () => {
     const onParentClick = vi.fn();
+    const onDislike = vi.fn();
 
     Wrapper.mount({
       title: 'Come Together',
       subtitle: 'The Beatles',
-      actions: [{ label: 'Play Now', onClick: () => {} }],
+      actions: [{ label: 'Dislike', onClick: onDislike }],
       onParentClick,
     });
 
     await Wrapper.open();
+    await screen.findByText('Dislike');
+    await Wrapper.action('Dislike').click();
 
+    expect(onDislike).toHaveBeenCalledTimes(1);
     expect(onParentClick).not.toHaveBeenCalled();
   });
 

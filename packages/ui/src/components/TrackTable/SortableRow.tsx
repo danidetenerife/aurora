@@ -46,7 +46,29 @@ export function SortableRow<T extends Track = Track>({
       data-active-track={isCurrent ? 'true' : undefined}
       ref={setNodeRef}
       style={style}
-      onClick={() => actions.onPlayNow?.(row.original)}
+      onClick={(event) => {
+        if (!event.currentTarget.contains(event.target as Node)) {
+          return;
+        }
+        actions.onPlayNow?.(row.original);
+      }}
+      onContextMenu={(event) => {
+        const triggerButton = event.currentTarget.querySelector<HTMLElement>(
+          '[data-testid="track-context-menu-button"]',
+        );
+        if (triggerButton) {
+          event.preventDefault();
+          event.stopPropagation();
+          triggerButton.dispatchEvent(
+            new MouseEvent('contextmenu', {
+              bubbles: true,
+              cancelable: true,
+              clientX: event.clientX,
+              clientY: event.clientY,
+            }),
+          );
+        }
+      }}
       className={cn(
         'border-border bg-background-secondary group active:bg-background-tertiary cursor-pointer border-b-(length:--border-width) select-none',
         {

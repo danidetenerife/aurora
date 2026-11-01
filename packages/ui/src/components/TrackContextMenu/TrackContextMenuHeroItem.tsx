@@ -24,7 +24,10 @@ export const TrackContextMenuHeroItem: FC<TrackContextMenuHeroItemProps> = ({
         'border-border bg-card hover:bg-background-secondary data-[highlighted]:bg-background-secondary text-foreground flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border p-2 text-center text-xs font-semibold transition-colors outline-none select-none active:translate-y-px',
         className,
       )}
-      onClick={onClick}
+      onClick={(event) => {
+        event.stopPropagation();
+        onClick();
+      }}
       data-testid={testId}
     >
       <span className="shrink-0">{icon}</span>

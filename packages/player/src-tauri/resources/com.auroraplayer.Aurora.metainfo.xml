@@ -84,6 +84,12 @@
   </requires>
 
   <releases>
+    <release version="1.48.81" date="2026-11-01">
+      <description>
+        <p>Release 1.48.81: Menú de lista negra reparado en escritorio y móvil: (1) Al pulsar 'No me gusta esta canción' o 'No recomendar este artista' en el menú contextual ya no se propaga el clic a la fila ni se pone a sonar la canción descartada, manteniendo intacta la reproducción actual; (2) el clic derecho sobre cualquier fila abre directamente el menú con las opciones de lista negra de canción y artista; (3) se restaura la opción 'No recomendar este artista' en el menú desplegable de móvil.</p>
+      </description>
+    </release>
+
     <release version="1.48.80" date="2026-11-01">
       <description>
         <p>Release 1.48.80: Algoritmo de aprendizaje reparado y solo canciones de estudio (nunca videoclips) en todas las plataformas: (1) Se corrige el fallo por el que los artistas aprendidos en YouTube Music guardaban el ID de vídeo de la canción en lugar del canal del artista, lo que impedía cargar sus canciones principales, artistas relacionados y géneros musicales; (2) el motor de aprendizaje extrae ahora géneros de la biografía del artista, incorpora canciones y afinidad de artista desde el umbral de 30s sin saltos, deja de mezclar búsquedas genéricas ('Pop Hits', 'Reggaeton Mix') cuando ya existen gustos aprendidos y actualiza en vivo 'Recomendado para ti' tras hidratar favoritos, listas o sincronizar por P2P; (3) Aurora detecta el tipo real de cada pista en YouTube Music (ATV vs OMV/UGC) y sustituye automáticamente cualquier videoclip por la versión de audio oficial del álbum tanto en reproducción como en la semilla de radio y listas de éxitos. Aplica en escritorio, Android, Android Auto y Google TV.</p>

@@ -12,6 +12,7 @@ import {
   ThumbsDown,
   Trash2,
   User,
+  UserX,
   X,
 } from 'lucide-react';
 import { FC, useState } from 'react';
@@ -100,6 +101,24 @@ export const MobileTrackContextMenuSheet: FC = () => {
         label: tCommon('actions.undo'),
         onClick: () => {
           void personalizationEngine.unblacklistTrack(trackId);
+        },
+      },
+    });
+    handleDismiss();
+  };
+
+  const handleBlacklistArtist = () => {
+    const artistName = track.artists?.[0]?.name;
+    if (!artistName) {
+      return;
+    }
+    void personalizationEngine.blacklistArtist(artistName);
+    useQueueStore.getState().dislikeTrack(track);
+    toast.success(t('actions.artistBlacklisted'), {
+      action: {
+        label: tCommon('actions.undo'),
+        onClick: () => {
+          void personalizationEngine.unblacklistArtist(artistName);
         },
       },
     });
@@ -367,10 +386,10 @@ export const MobileTrackContextMenuSheet: FC = () => {
                 </button>
               )}
 
-              {/* Dislike / Blacklist */}
               <button
                 type="button"
                 onClick={handleBlacklistTrack}
+                data-testid="mobile-sheet-blacklist-track"
                 className="hover:bg-card flex cursor-pointer items-center gap-3.5 rounded-xl px-3 py-3 text-left transition-all active:scale-[0.98]"
               >
                 <ThumbsDown className="text-foreground size-5" />
@@ -378,6 +397,20 @@ export const MobileTrackContextMenuSheet: FC = () => {
                   {t('actions.dislike')}
                 </span>
               </button>
+
+              {track.artists?.[0]?.name && (
+                <button
+                  type="button"
+                  onClick={handleBlacklistArtist}
+                  data-testid="mobile-sheet-blacklist-artist"
+                  className="hover:bg-card flex cursor-pointer items-center gap-3.5 rounded-xl px-3 py-3 text-left transition-all active:scale-[0.98]"
+                >
+                  <UserX className="text-foreground size-5" />
+                  <span className="text-foreground text-sm font-semibold">
+                    {t('actions.blacklistArtist')}
+                  </span>
+                </button>
+              )}
 
               {/* Add to Playlist -> Opens Dedicated Playlist Subview */}
               <button
