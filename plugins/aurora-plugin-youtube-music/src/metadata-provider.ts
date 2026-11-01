@@ -119,9 +119,16 @@ export const createMetadataProvider = (
 
     if (shouldSearchPlaylists) {
       const normalized = params.query.trim().toLowerCase();
-      const genericPlaylistQuery = ['lista', 'listas', 'playlist', 'playlists'].includes(normalized);
-      results.playlists = PUBLIC_PLAYLISTS.filter((playlist) =>
-        genericPlaylistQuery || playlist.name.toLowerCase().includes(normalized),
+      const genericPlaylistQuery = [
+        'lista',
+        'listas',
+        'playlist',
+        'playlists',
+      ].includes(normalized);
+      results.playlists = PUBLIC_PLAYLISTS.filter(
+        (playlist) =>
+          genericPlaylistQuery ||
+          playlist.name.toLowerCase().includes(normalized),
       ).slice(0, limit);
     }
 

@@ -37,25 +37,41 @@ export const candidatesForTrack = async (
     /^[a-zA-Z0-9_-]{11}$/.test(track.source.id);
 
   if (isDirectYoutube) {
-    const cached = track.streamCandidates;
-    if (
-      cached?.length &&
-      !cached.some(isStreamExpired) &&
-      cached.some((candidate) => candidate.id === track.source.id)
-    ) {
-      return cached;
+    const directCandidate: StreamCandidate = {
+      id: track.source.id,
+      title: track.title,
+      source: track.source,
+      failed: false,
+      lastResolvedAtIso: new Date().toISOString(),
+      durationMs: track.durationMs,
+    };
+
+    if (track.isPodcast) {
+      return [directCandidate];
     }
 
-    return [
-      {
-        id: track.source.id,
-        title: track.title,
-        source: track.source,
-        failed: false,
-        lastResolvedAtIso: new Date().toISOString(),
-        durationMs: track.durationMs,
-      },
-    ];
+    const result = await streamingHost.resolveCandidatesForTrack(track);
+    const providerCandidates =
+      result.success && result.candidates.length > 0
+        ? result.candidates
+        : [directCandidate];
+
+    return providerCandidates.map((candidate) => {
+      const cachedMatch = track.streamCandidates?.find(
+        (cachedCandidate) =>
+          cachedCandidate.id === candidate.id &&
+          !cachedCandidate.failed &&
+          cachedCandidate.stream &&
+          !isStreamExpired(cachedCandidate),
+      );
+      return cachedMatch
+        ? {
+            ...candidate,
+            stream: cachedMatch.stream,
+            lastResolvedAtIso: cachedMatch.lastResolvedAtIso,
+          }
+        : candidate;
+    });
   }
 
   const cached = track.streamCandidates;

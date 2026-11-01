@@ -263,7 +263,29 @@ export const replenishTvQueue = async (urgent = false): Promise<Track[]> => {
             return true;
           });
 
-          recommended = [...recommended, ...filteredSearch].slice(
+          let rankedSearch = filteredSearch;
+          if (
+            filteredSearch.length > 0 &&
+            typeof personalizationEngine.scoreAndRankTracks === 'function'
+          ) {
+            const [topArtists, listens] = await Promise.all([
+              personalizationEngine.getTopArtists(),
+              personalizationEngine.getListenRecords?.() ?? Promise.resolve([]),
+            ]);
+            if (topArtists.length > 0) {
+              rankedSearch = personalizationEngine.scoreAndRankTracks(
+                filteredSearch.map((track) => ({
+                  track,
+                  source: 'search' as const,
+                })),
+                topArtists,
+                listens,
+                blacklist,
+              );
+            }
+          }
+
+          recommended = [...recommended, ...rankedSearch].slice(
             0,
             MAX_BATCH_ADD,
           );

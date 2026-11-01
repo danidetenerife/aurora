@@ -69,10 +69,13 @@ export const getCleanTitleOnly = (rawTitle?: string): string =>
   (rawTitle ?? '')
     .toLowerCase()
     .replace(
-      /\s*[([](?:official\s*(?:music\s*)?(?:video|audio|lyric\s*video|visualizer)|lyric\s*video|visualizer|audio|video\s*oficial|hd|hq|4k|remaster(?:ed)?(?:\s*\d{4})?|live(?:\s*at\s*[^)\]]*)?|acoustic|acustico|version|en\s+vivo|remix|edit|radio\s+edit|piano|guitar|instrumental)[)\]]/gi,
+      /\s*[([](?:official\s*(?:music\s*)?(?:video|audio|lyric\s*video|visualizer)|lyric\s*video|visualizer|audio|v[ií]deo\s*oficial|videoclip(?:\s*oficial)?|clip\s*oficial|performance\s*video|m\/v|mv|hd|hq|4k|remaster(?:ed)?(?:\s*\d{4})?|live(?:\s*at\s*[^)\]]*)?|acoustic|acustico|version|en\s+vivo|remix|edit|radio\s+edit|piano|guitar|instrumental)[)\]]/gi,
       '',
     )
-    .replace(/\s*-\s*remaster(?:ed)?(?:\s*\d{4})?\b/gi, '')
+    .replace(
+      /\s*[-|]\s*(?:official\s*(?:music\s*)?(?:video|audio|lyric\s*video|visualizer)|v[ií]deo\s*oficial|videoclip(?:\s*oficial)?|performance\s*video|remaster(?:ed)?(?:\s*\d{4})?)\b.*$/gi,
+      '',
+    )
     .replace(/\s*[([]?(?:feat\.?|ft\.?)\s+[^)\]]+[)\]]?/gi, '')
     .replace(/\s+/g, ' ')
     .trim();

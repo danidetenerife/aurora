@@ -1,7 +1,11 @@
 import type {
   InnerTubeBrowseResponse,
+  InnerTubePlaylistPanelEntry,
+  InnerTubePlaylistPanelVideo,
   InnerTubeResponsiveListItem,
   InnerTubeSearchResponse,
+  InnerTubeWatchEndpoint,
+  InnerTubeWatchNextResponse,
   YtMusicAlbum,
   YtMusicAlbumDetails,
   YtMusicAlbumTrack,
@@ -31,8 +35,45 @@ const SECONDS_PER_HOUR = 3600;
 const DECIMAL_RADIX = 10;
 const FIRST_INDEX = 0;
 const SECOND_INDEX = 1;
+const THIRD_INDEX = 2;
 const MIN_SONG_DURATION_MS = 45_000;
 const MAX_SONG_DURATION_MS = 600_000;
+const SONG_VERSION_SEARCH_LIMIT = 8;
+const MIN_LOOSE_TITLE_MATCH_LENGTH = 4;
+
+export const SONG_VIDEO_TYPE = 'MUSIC_VIDEO_TYPE_ATV';
+export const OFFICIAL_AUDIO_VIDEO_TYPE =
+  'MUSIC_VIDEO_TYPE_OFFICIAL_SOURCE_MUSIC';
+export const MUSIC_VIDEO_TYPE = 'MUSIC_VIDEO_TYPE_OMV';
+export const USER_VIDEO_TYPE = 'MUSIC_VIDEO_TYPE_UGC';
+
+const AUDIO_ONLY_VIDEO_TYPES = new Set([
+  SONG_VIDEO_TYPE,
+  OFFICIAL_AUDIO_VIDEO_TYPE,
+]);
+
+const VIDEO_CLIP_TYPES = new Set([MUSIC_VIDEO_TYPE, USER_VIDEO_TYPE]);
+
+export const isAudioOnlyVideoType = (videoType?: string): boolean =>
+  videoType !== undefined && AUDIO_ONLY_VIDEO_TYPES.has(videoType);
+
+export const isVideoClipType = (videoType?: string): boolean =>
+  videoType !== undefined && VIDEO_CLIP_TYPES.has(videoType);
+
+const VIDEO_TITLE_DECORATION_REGEX =
+  /\s*[([][^)\]]*\b(?:video|videoclip|v[ií]deo\s+oficial|clip|visuali[sz]er|lyrics?|letra|mv|m\/v|hd|hq|4k|official|oficial|performance)\b[^)\]]*[)\]]/gi;
+
+const VIDEO_TITLE_SUFFIX_REGEX =
+  /\s*[-|]\s*(?:official\s*(?:music\s*)?(?:video|audio|lyric\s*video|visualizer)|v[ií]deo\s*oficial|videoclip(?:\s*oficial)?|lyric\s*video|visualizer|performance\s*video)\b.*$/gi;
+
+export const cleanVideoTitle = (title: string): string => {
+  const cleaned = title
+    .replace(VIDEO_TITLE_DECORATION_REGEX, '')
+    .replace(VIDEO_TITLE_SUFFIX_REGEX, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned || title;
+};
 
 const EDITORIAL_PLAYLIST_MAP: Array<{ pattern: RegExp; browseId: string }> = [
   {
@@ -251,6 +292,88 @@ const extractVideoId = (
   return item.playlistItemData?.videoId;
 };
 
+const readMusicVideoType = (
+  endpoint: InnerTubeWatchEndpoint | undefined,
+): string | undefined =>
+  endpoint?.watchEndpointMusicSupportedConfigs?.watchEndpointMusicConfig
+    ?.musicVideoType;
+
+const extractMusicVideoType = (
+  item: InnerTubeResponsiveListItem,
+): string | undefined =>
+  readMusicVideoType(
+    item.overlay?.musicItemThumbnailOverlayRenderer?.content
+      ?.musicPlayButtonRenderer?.playNavigationEndpoint?.watchEndpoint,
+  ) ??
+  readMusicVideoType(
+    item.flexColumns?.[FIRST_INDEX]?.musicResponsiveListItemFlexColumnRenderer
+      ?.text?.runs?.[FIRST_INDEX]?.navigationEndpoint?.watchEndpoint,
+  );
+
+const readPanelVideoType = (
+  renderer: InnerTubePlaylistPanelVideo | undefined,
+): string | undefined =>
+  readMusicVideoType(renderer?.navigationEndpoint?.watchEndpoint);
+
+const listPanelRenderers = (
+  entry: InnerTubePlaylistPanelEntry,
+): InnerTubePlaylistPanelVideo[] => {
+  const wrapper = entry.playlistPanelVideoWrapperRenderer;
+  const renderers = [
+    entry.playlistPanelVideoRenderer,
+    wrapper?.primaryRenderer?.playlistPanelVideoRenderer,
+    ...(wrapper?.counterpart ?? []).map(
+      (counterpart) =>
+        counterpart.counterpartRenderer?.playlistPanelVideoRenderer,
+    ),
+  ];
+  return renderers.filter((renderer): renderer is InnerTubePlaylistPanelVideo =>
+    Boolean(renderer?.videoId),
+  );
+};
+
+const extractPanelEntries = (
+  response: InnerTubeWatchNextResponse,
+): InnerTubePlaylistPanelEntry[] =>
+  response.contents?.singleColumnMusicWatchNextResultsRenderer?.tabbedRenderer
+    ?.watchNextTabbedResultsRenderer?.tabs?.[FIRST_INDEX]?.tabRenderer?.content
+    ?.musicQueueRenderer?.content?.playlistPanelRenderer?.contents || [];
+
+const normalizedArtistsOverlap = (
+  candidateArtists: string[],
+  targetArtists: string[],
+): boolean => {
+  const normalizedTargets = targetArtists
+    .map((artist) => normalizeSearchText(artist))
+    .filter(Boolean);
+  if (normalizedTargets.length === 0) {
+    return true;
+  }
+  return candidateArtists
+    .map((artist) => normalizeSearchText(artist))
+    .filter(Boolean)
+    .some((candidate) =>
+      normalizedTargets.some(
+        (target) => candidate.includes(target) || target.includes(candidate),
+      ),
+    );
+};
+
+const stripArtistPrefix = (title: string, artists: string[]): string => {
+  const separatorIndex = title.indexOf(' - ');
+  if (separatorIndex <= 0) {
+    return title;
+  }
+  const prefix = normalizeSearchText(title.slice(0, separatorIndex));
+  const matchesArtist = artists
+    .map((artist) => normalizeSearchText(artist))
+    .some(
+      (artist) =>
+        artist && (prefix.includes(artist) || artist.includes(prefix)),
+    );
+  return matchesArtist ? title.slice(separatorIndex + 3) : title;
+};
+
 const extractThumbnailUrl = (
   item: InnerTubeResponsiveListItem,
 ): string | undefined => {
@@ -298,9 +421,82 @@ type FetchFunction = (
 
 export class YtMusicClient {
   private fetchImplementation: FetchFunction;
+  private knownVideoTypes = new Map<string, string>();
 
   constructor(fetchImplementation?: FetchFunction) {
     this.fetchImplementation = fetchImplementation ?? fetch;
+  }
+
+  private rememberVideoType(videoId: string, videoType: string | undefined) {
+    if (videoType) {
+      this.knownVideoTypes.set(videoId, videoType);
+    }
+  }
+
+  getKnownVideoType(videoId: string): string | undefined {
+    return this.knownVideoTypes.get(videoId);
+  }
+
+  async getMusicVideoType(videoId: string): Promise<string | undefined> {
+    const known = this.knownVideoTypes.get(videoId);
+    if (known) {
+      return known;
+    }
+    try {
+      const response = await this.postRequest<InnerTubeWatchNextResponse>(
+        'next',
+        { videoId },
+      );
+      for (const entry of extractPanelEntries(response)) {
+        for (const renderer of listPanelRenderers(entry)) {
+          this.rememberVideoType(
+            renderer.videoId as string,
+            readPanelVideoType(renderer),
+          );
+        }
+      }
+    } catch {
+      return undefined;
+    }
+    return this.knownVideoTypes.get(videoId);
+  }
+
+  async findSongVersion(
+    title: string,
+    artists: string[],
+  ): Promise<YtMusicSong | undefined> {
+    const searchableTitle = cleanVideoTitle(stripArtistPrefix(title, artists));
+    const primaryArtist = artists[FIRST_INDEX] ?? '';
+    const query = `${primaryArtist} ${searchableTitle}`.trim();
+    if (!query) {
+      return undefined;
+    }
+
+    const songs = await this.searchSongs(query, SONG_VERSION_SEARCH_LIMIT);
+    const targetCore = stripVersionQualifiers(searchableTitle);
+    const audioSongs = songs.filter(
+      (song) =>
+        !isVideoClipType(song.videoType) &&
+        normalizedArtistsOverlap(song.artists, artists),
+    );
+
+    const exactMatch = audioSongs.find(
+      (song) => stripVersionQualifiers(song.title) === targetCore,
+    );
+    if (exactMatch) {
+      return exactMatch;
+    }
+
+    if (targetCore.length < MIN_LOOSE_TITLE_MATCH_LENGTH) {
+      return undefined;
+    }
+    return audioSongs.find((song) => {
+      const songCore = stripVersionQualifiers(song.title);
+      return (
+        songCore.length >= MIN_LOOSE_TITLE_MATCH_LENGTH &&
+        (songCore.includes(targetCore) || targetCore.includes(songCore))
+      );
+    });
   }
 
   private async postRequest<T>(
@@ -391,6 +587,7 @@ export class YtMusicClient {
         album: track.album,
         durationMs: track.durationMs,
         thumbnail: track.thumbnail,
+        videoType: track.videoType,
       }));
     } catch {
       return [];
@@ -422,6 +619,12 @@ export class YtMusicClient {
 
       const videoId = extractVideoId(item);
       if (!videoId) {
+        continue;
+      }
+
+      const videoType = extractMusicVideoType(item);
+      this.rememberVideoType(videoId, videoType);
+      if (isVideoClipType(videoType)) {
         continue;
       }
 
@@ -514,6 +717,7 @@ export class YtMusicClient {
         album,
         durationMs,
         thumbnail,
+        videoType,
       });
 
       if (songs.length >= resultLimit) {
@@ -527,10 +731,7 @@ export class YtMusicClient {
         query,
       );
 
-    if (
-      isChartOrEditorialQuery &&
-      songs.length < Math.min(resultLimit, 5)
-    ) {
+    if (isChartOrEditorialQuery && songs.length < Math.min(resultLimit, 5)) {
       const playlistSongs = await this.resolveOfficialPlaylistSongs(
         query,
         resultLimit,
@@ -762,6 +963,7 @@ export class YtMusicClient {
       if (!videoId) {
         continue;
       }
+      this.rememberVideoType(videoId, extractMusicVideoType(item));
 
       const trackTitle =
         item.flexColumns?.[FIRST_INDEX]
@@ -863,6 +1065,11 @@ export class YtMusicClient {
           if (!videoId) {
             continue;
           }
+          const videoType = extractMusicVideoType(item);
+          this.rememberVideoType(videoId, videoType);
+          if (isVideoClipType(videoType)) {
+            continue;
+          }
           const songTitle =
             item.flexColumns?.[FIRST_INDEX]
               ?.musicResponsiveListItemFlexColumnRenderer?.text?.runs?.[
@@ -872,9 +1079,10 @@ export class YtMusicClient {
 
           topTracks.push({
             id: videoId,
-            title: songTitle,
+            title: cleanVideoTitle(songTitle),
             artists: [artistName],
             thumbnail,
+            videoType,
           });
         }
       } else if (
@@ -1034,6 +1242,9 @@ export class YtMusicClient {
         continue;
       }
 
+      const videoType = extractMusicVideoType(item);
+      this.rememberVideoType(videoId, videoType);
+
       const title =
         item.flexColumns?.[FIRST_INDEX]
           ?.musicResponsiveListItemFlexColumnRenderer?.text?.runs?.[FIRST_INDEX]
@@ -1042,12 +1253,15 @@ export class YtMusicClient {
       const artistRuns =
         item.flexColumns?.[SECOND_INDEX]
           ?.musicResponsiveListItemFlexColumnRenderer?.text?.runs || [];
+      const albumRuns =
+        item.flexColumns?.[THIRD_INDEX]
+          ?.musicResponsiveListItemFlexColumnRenderer?.text?.runs || [];
 
       const artists: string[] = [];
       let album: string | undefined;
       let isUserChannelUpload = false;
 
-      for (const run of artistRuns) {
+      for (const run of [...artistRuns, ...albumRuns]) {
         const text = run.text.trim();
         const pageType =
           run.navigationEndpoint?.browseEndpoint
@@ -1061,12 +1275,15 @@ export class YtMusicClient {
         } else if (pageType === 'MUSIC_PAGE_TYPE_ALBUM') {
           album = text;
         } else if (
-          text &&
-          text !== '•' &&
-          text.toLowerCase() !== 'song' &&
-          text.toLowerCase() !== 'video' &&
-          !/^\d+:\d+(:\d+)?$/.test(text)
+          albumRuns.includes(run) ||
+          !text ||
+          /^[\s,&•·/]+$/.test(text) ||
+          text.toLowerCase() === 'song' ||
+          text.toLowerCase() === 'video' ||
+          /^\d+:\d+(:\d+)?$/.test(text)
         ) {
+          continue;
+        } else {
           artists.push(text);
         }
       }
@@ -1095,6 +1312,7 @@ export class YtMusicClient {
         album,
         durationMs,
         thumbnail,
+        videoType,
       });
     }
 
@@ -1183,6 +1401,10 @@ export class YtMusicClient {
             if (!videoId) {
               continue;
             }
+            const videoType = readMusicVideoType(
+              twoRow.navigationEndpoint?.watchEndpoint,
+            );
+            this.rememberVideoType(videoId, videoType);
             const title =
               twoRow.title?.runs?.[FIRST_INDEX]?.text ?? 'Unknown Song';
             const artistName =
@@ -1200,12 +1422,15 @@ export class YtMusicClient {
               title,
               artists: [artistName],
               thumbnail,
+              videoType,
             });
           } else if (responsiveItem) {
             const videoId = extractVideoId(responsiveItem);
             if (!videoId) {
               continue;
             }
+            const videoType = extractMusicVideoType(responsiveItem);
+            this.rememberVideoType(videoId, videoType);
             const title =
               responsiveItem.flexColumns?.[FIRST_INDEX]
                 ?.musicResponsiveListItemFlexColumnRenderer?.text?.runs?.[
@@ -1223,6 +1448,7 @@ export class YtMusicClient {
               title,
               artists: [artistName],
               thumbnail,
+              videoType,
             });
           }
         }
@@ -1277,68 +1503,34 @@ export class YtMusicClient {
     videoId: string,
     resultLimit = 20,
   ): Promise<YtMusicSong[]> {
-    const response = await this.postRequest<{
-      contents?: {
-        singleColumnMusicWatchNextResultsRenderer?: {
-          tabbedRenderer?: {
-            watchNextTabbedResultsRenderer?: {
-              tabs?: Array<{
-                tabRenderer?: {
-                  content?: {
-                    musicQueueRenderer?: {
-                      content?: {
-                        playlistPanelRenderer?: {
-                          contents?: Array<{
-                            playlistPanelVideoRenderer?: {
-                              videoId?: string;
-                              title?: { runs?: Array<{ text: string }> };
-                              longBylineText?: {
-                                runs?: Array<{
-                                  text: string;
-                                  navigationEndpoint?: {
-                                    browseEndpoint?: {
-                                      browseEndpointContextSupportedConfigs?: {
-                                        browseEndpointContextMusicConfig?: {
-                                          pageType?: string;
-                                        };
-                                      };
-                                    };
-                                  };
-                                }>;
-                              };
-                              thumbnail?: {
-                                thumbnails?: Array<{ url: string }>;
-                              };
-                              lengthText?: { runs?: Array<{ text: string }> };
-                            };
-                          }>;
-                        };
-                      };
-                    };
-                  };
-                };
-              }>;
-            };
-          };
-        };
-      };
-    }>('next', {
-      videoId,
-      playlistId: `RDAMVM${videoId}`,
-    });
+    const response = await this.postRequest<InnerTubeWatchNextResponse>(
+      'next',
+      {
+        videoId,
+        playlistId: `RDAMVM${videoId}`,
+      },
+    );
 
-    const tabs =
-      response.contents?.singleColumnMusicWatchNextResultsRenderer
-        ?.tabbedRenderer?.watchNextTabbedResultsRenderer?.tabs || [];
-    const queueRenderer =
-      tabs[FIRST_INDEX]?.tabRenderer?.content?.musicQueueRenderer;
-    const items = queueRenderer?.content?.playlistPanelRenderer?.contents || [];
+    const items = extractPanelEntries(response);
 
     const recommendations: YtMusicSong[] = [];
     const seenCoreTitles = new Set<string>();
 
     for (const item of items) {
-      const renderer = item.playlistPanelVideoRenderer;
+      const renderers = listPanelRenderers(item);
+      for (const panelRenderer of renderers) {
+        this.rememberVideoType(
+          panelRenderer.videoId as string,
+          readPanelVideoType(panelRenderer),
+        );
+      }
+      const renderer =
+        renderers.find((panelRenderer) =>
+          isAudioOnlyVideoType(readPanelVideoType(panelRenderer)),
+        ) ??
+        renderers.find(
+          (panelRenderer) => readPanelVideoType(panelRenderer) === undefined,
+        );
       if (!renderer || !renderer.videoId || renderer.videoId === videoId) {
         continue;
       }
@@ -1413,6 +1605,7 @@ export class YtMusicClient {
         album,
         durationMs,
         thumbnail,
+        videoType: readPanelVideoType(renderer),
       });
 
       if (recommendations.length >= resultLimit) {

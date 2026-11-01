@@ -68,11 +68,11 @@ export const cleanTrackTitle = (rawTitle: string): string =>
   rawTitle
     .toLowerCase()
     .replace(
-      /\s*[([](?:official\s*(?:music\s*)?(?:video|audio|lyric\s*video|visualizer)|lyric\s*video|visualizer|audio|video\s*oficial|hd|hq|4k|remaster(?:ed)?(?:\s*\d{4})?|nueva\s+mezcla(?:\s*\d{4})?|en\s+directo|en\s+vivo|ac[uú]stico|live(?:\s*at\s*[^)\]]*)?)[)\]]/gi,
+      /\s*[([](?:official\s*(?:music\s*)?(?:video|audio|lyric\s*video|visualizer)|lyric\s*video|visualizer|audio|v[ií]deo\s*oficial|videoclip(?:\s*oficial)?|clip\s*oficial|performance\s*video|m\/v|mv|hd|hq|4k|remaster(?:ed)?(?:\s*\d{4})?|nueva\s+mezcla(?:\s*\d{4})?|en\s+directo|en\s+vivo|ac[uú]stico|live(?:\s*at\s*[^)\]]*)?)[)\]]/gi,
       '',
     )
     .replace(
-      /\s*-\s*(?:remaster(?:ed)?(?:\s*\d{4})?|nueva\s+mezcla(?:\s*\d{4})?|en\s+directo|en\s+vivo|ac[uú]stico)\b/gi,
+      /\s*[-|]\s*(?:official\s*(?:music\s*)?(?:video|audio|lyric\s*video|visualizer)|v[ií]deo\s*oficial|videoclip(?:\s*oficial)?|performance\s*video|remaster(?:ed)?(?:\s*\d{4})?|nueva\s+mezcla(?:\s*\d{4})?|en\s+directo|en\s+vivo|ac[uú]stico)\b.*$/gi,
       '',
     )
     .replace(/\s*[([]?(?:feat\.?|ft\.?)\s+[^)\]]+[)\]]?/gi, '')
@@ -274,6 +274,105 @@ const getDeterministicJitter = (trackId: string, seed: number = 0): number => {
   return 0.75 + ((Math.abs(hash) % 1000) / 1000) * 0.5;
 };
 
+const KNOWN_BIO_GENRES = [
+  'reggaeton',
+  'latin trap',
+  'urbano',
+  'latin pop',
+  'corridos tumbados',
+  'regional mexicano',
+  'salsa',
+  'bachata',
+  'merengue',
+  'cumbia',
+  'flamenco',
+  'indie rock',
+  'alternative rock',
+  'classic rock',
+  'hard rock',
+  'heavy metal',
+  'pop rock',
+  'synthpop',
+  'electropop',
+  'indie pop',
+  'dream pop',
+  'hip hop',
+  'rap',
+  'trap',
+  'r&b',
+  'soul',
+  'funk',
+  'jazz',
+  'blues',
+  'electronic',
+  'house',
+  'techno',
+  'trance',
+  'drum and bass',
+  'dubstep',
+  'ambient',
+  'lo-fi',
+  'country',
+  'folk',
+  'punk',
+  'grunge',
+  'metal',
+  'classical',
+  'soundtrack',
+  'k-pop',
+  'j-pop',
+  'afrobeats',
+  'reggae',
+  'dancehall',
+  'disco',
+  'rock',
+  'pop',
+  'indie',
+];
+
+const extractGenresFromBio = (bioText?: string): string[] => {
+  if (!bioText || typeof bioText !== 'string') {
+    return [];
+  }
+  const normalized = bioText.toLowerCase();
+  const matched: string[] = [];
+  for (const genre of KNOWN_BIO_GENRES) {
+    const escaped = genre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (new RegExp(`\\b${escaped}\\b`, 'i').test(normalized)) {
+      matched.push(genre);
+      if (matched.length >= 4) {
+        break;
+      }
+    }
+  }
+  return matched;
+};
+
+const isValidArtistSourceId = (
+  source: { provider?: string; id?: string } | undefined,
+  parentItemId?: string,
+  artistName?: string,
+): boolean => {
+  const id = source?.id?.trim();
+  if (!id) {
+    return false;
+  }
+  if (parentItemId && id === parentItemId.trim()) {
+    return false;
+  }
+  if (artistName && normalizeArtistKey(id) === normalizeArtistKey(artistName)) {
+    return false;
+  }
+  if (source?.provider?.includes('youtube')) {
+    if (/^[A-Za-z0-9_-]{11}$/.test(id) && !id.startsWith('UC')) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const UNSKIPPED_PLAY_MIN_COMPLETION = 0.65;
+
 export class PersonalizationEngine {
   private static instance: PersonalizationEngine;
   private pendingWrite: Promise<void> = Promise.resolve();
@@ -286,7 +385,7 @@ export class PersonalizationEngine {
   private sessionCompletedArtists = new Set<string>();
   private artistResolutionCache = new Map<
     string,
-    { spotifyUri?: string; genres: string[] }
+    { spotifyUri?: string; genres: string[]; resolvedFromMetadata?: boolean }
   >();
 
   constructor(
@@ -893,7 +992,7 @@ export class PersonalizationEngine {
       return { genres: [] };
     }
     const cached = this.artistResolutionCache.get(key);
-    if (cached?.spotifyUri) {
+    if (cached?.spotifyUri && cached.resolvedFromMetadata) {
       return cached;
     }
 
@@ -904,20 +1003,26 @@ export class PersonalizationEngine {
         limit: 1,
       });
       const foundArtist = searchResults.artists?.[0];
-      if (foundArtist?.source?.id) {
-        const uri = foundArtist.source.id;
-        let genres: string[] = [];
+      const uri = foundArtist?.source?.id ?? cached?.spotifyUri;
+      if (uri) {
+        let genres: string[] = cached?.genres ? [...cached.genres] : [];
         try {
           const bio = await metadataHost.fetchArtistBio(uri);
-          if (bio?.tags && Array.isArray(bio.tags)) {
+          if (bio?.tags && Array.isArray(bio.tags) && bio.tags.length > 0) {
             genres = bio.tags
               .map((tagItem) => tagItem.toLowerCase().trim())
               .filter(Boolean);
+          } else if (genres.length === 0 && bio?.bio) {
+            genres = extractGenresFromBio(bio.bio);
           }
         } catch {
-          genres = [];
+          void 0;
         }
-        const resolved = { spotifyUri: uri, genres };
+        const resolved = {
+          spotifyUri: uri,
+          genres,
+          resolvedFromMetadata: true,
+        };
         this.artistResolutionCache.set(key, resolved);
         return resolved;
       }
@@ -1068,14 +1173,25 @@ export class PersonalizationEngine {
             )
           : 1;
 
+      const effectiveArtistCompletion =
+        effectiveSkipCount === 0 &&
+        effectiveImmediateSkips === 0 &&
+        record.playCount > 0
+          ? Math.max(UNSKIPPED_PLAY_MIN_COMPLETION, completion)
+          : completion;
+
       const lowCompletionPenalty =
-        completion < 0.35 ? 0.25 : completion < 0.55 ? 0.65 : 1.0;
+        effectiveArtistCompletion < 0.35
+          ? 0.25
+          : effectiveArtistCompletion < 0.55
+            ? 0.65
+            : 1.0;
 
       const dampedPlays = Math.pow(Math.max(0, record.playCount), 0.85);
 
       const score =
         dampedPlays *
-        Math.pow(completion, 2) *
+        Math.pow(effectiveArtistCompletion, 2) *
         recencyWeight *
         (1 + loyalty * 0.3) *
         replayMultiplier *
@@ -1087,14 +1203,23 @@ export class PersonalizationEngine {
       if (!isArtistBlocked(record.artist)) {
         const entry = ensureArtist(record.artist);
         entry.score += score;
-        if (completion >= 0.55 && record.playCount > 0) {
+        if (effectiveArtistCompletion >= 0.55 && record.playCount > 0) {
           registerArtistBreadth(record.artist, record.trackId);
         }
 
-        if (record.artistSource?.provider === 'spotify') {
-          entry.spotifyUri = record.artistSource.id;
-        } else if (!entry.spotifyUri && record.artistSource?.id) {
-          entry.spotifyUri = record.artistSource.id;
+        const parentTrackId = record.source?.id || record.trackId;
+        if (
+          isValidArtistSourceId(
+            record.artistSource,
+            parentTrackId,
+            record.artist,
+          )
+        ) {
+          if (record.artistSource?.provider === 'spotify') {
+            entry.spotifyUri = record.artistSource.id;
+          } else if (!entry.spotifyUri && record.artistSource?.id) {
+            entry.spotifyUri = record.artistSource.id;
+          }
         }
 
         if (record.genres && record.genres.length > 0) {
@@ -1111,7 +1236,7 @@ export class PersonalizationEngine {
         }
         const collabEntry = ensureArtist(cleanCollaborator);
         collabEntry.score += score * COLLABORATOR_AFFINITY_WEIGHT;
-        if (completion >= 0.55 && record.playCount > 0) {
+        if (effectiveArtistCompletion >= 0.55 && record.playCount > 0) {
           registerArtistBreadth(cleanCollaborator, record.trackId);
         }
         if (record.genres && record.genres.length > 0) {
@@ -1141,10 +1266,18 @@ export class PersonalizationEngine {
           const scoredEntry = ensureArtist(artistName);
           scoredEntry.score += weight * trackDecay;
           registerArtistBreadth(artistName, favTrackId);
-          if (artistEntry.source?.provider === 'spotify') {
-            scoredEntry.spotifyUri = artistEntry.source.id;
-          } else if (!scoredEntry.spotifyUri && artistEntry.source?.id) {
-            scoredEntry.spotifyUri = artistEntry.source.id;
+          if (
+            isValidArtistSourceId(
+              artistEntry.source,
+              favTrack.ref.source?.id,
+              artistName,
+            )
+          ) {
+            if (artistEntry.source?.provider === 'spotify') {
+              scoredEntry.spotifyUri = artistEntry.source.id;
+            } else if (!scoredEntry.spotifyUri && artistEntry.source?.id) {
+              scoredEntry.spotifyUri = artistEntry.source.id;
+            }
           }
         }
       });
@@ -1155,10 +1288,12 @@ export class PersonalizationEngine {
       if (artist && !isArtistBlocked(artist)) {
         const entry = ensureArtist(artist);
         entry.score += 32;
-        if (favArtist.ref.source?.provider === 'spotify') {
-          entry.spotifyUri = favArtist.ref.source.id;
-        } else if (!entry.spotifyUri && favArtist.ref.source?.id) {
-          entry.spotifyUri = favArtist.ref.source.id;
+        if (isValidArtistSourceId(favArtist.ref.source, undefined, artist)) {
+          if (favArtist.ref.source?.provider === 'spotify') {
+            entry.spotifyUri = favArtist.ref.source.id;
+          } else if (!entry.spotifyUri && favArtist.ref.source?.id) {
+            entry.spotifyUri = favArtist.ref.source.id;
+          }
         }
       }
     }
@@ -1169,10 +1304,18 @@ export class PersonalizationEngine {
         if (artistName && !isArtistBlocked(artistName)) {
           const entry = ensureArtist(artistName);
           entry.score += index === 0 ? 18 : 18 * COLLABORATOR_AFFINITY_WEIGHT;
-          if (artistEntry.source?.provider === 'spotify') {
-            entry.spotifyUri = artistEntry.source.id;
-          } else if (!entry.spotifyUri && artistEntry.source?.id) {
-            entry.spotifyUri = artistEntry.source.id;
+          if (
+            isValidArtistSourceId(
+              artistEntry.source,
+              favAlbum.ref.source?.id,
+              artistName,
+            )
+          ) {
+            if (artistEntry.source?.provider === 'spotify') {
+              entry.spotifyUri = artistEntry.source.id;
+            } else if (!entry.spotifyUri && artistEntry.source?.id) {
+              entry.spotifyUri = artistEntry.source.id;
+            }
           }
         }
       });
@@ -1190,10 +1333,18 @@ export class PersonalizationEngine {
             entry.score += index === 0 ? 8 : 8 * COLLABORATOR_AFFINITY_WEIGHT;
             registerArtistBreadth(artist, itemTrackId);
             const artistSource = artistEntry.source;
-            if (artistSource?.provider === 'spotify') {
-              entry.spotifyUri = artistSource.id;
-            } else if (!entry.spotifyUri && artistSource?.id) {
-              entry.spotifyUri = artistSource.id;
+            if (
+              isValidArtistSourceId(
+                artistSource,
+                item.track?.source?.id,
+                artist,
+              )
+            ) {
+              if (artistSource?.provider === 'spotify') {
+                entry.spotifyUri = artistSource.id;
+              } else if (!entry.spotifyUri && artistSource?.id) {
+                entry.spotifyUri = artistSource.id;
+              }
             }
           }
         });
@@ -1208,12 +1359,15 @@ export class PersonalizationEngine {
       }
       if (entry.spotifyUri) {
         const existingCache = this.artistResolutionCache.get(artistKey);
+        const mergedGenres =
+          entry.genres && entry.genres.length > 0
+            ? entry.genres
+            : (existingCache?.genres ?? []);
         this.artistResolutionCache.set(artistKey, {
           spotifyUri: entry.spotifyUri,
-          genres:
-            entry.genres && entry.genres.length > 0
-              ? entry.genres
-              : (existingCache?.genres ?? []),
+          genres: mergedGenres,
+          resolvedFromMetadata:
+            existingCache?.resolvedFromMetadata ?? mergedGenres.length > 0,
         });
       }
     }
@@ -1286,7 +1440,14 @@ export class PersonalizationEngine {
 
     const rankedListens = listens
       .filter((record) => {
-        if (record.playCount <= 0 || completionRate(record) <= 0.5) {
+        const hasValidUnSkippedPlay =
+          record.skipCount === 0 &&
+          (record.immediateSkipCount ?? 0) === 0 &&
+          record.totalListenMs >= SKIP_THRESHOLD_MS;
+        if (
+          record.playCount <= 0 ||
+          (completionRate(record) <= 0.5 && !hasValidUnSkippedPlay)
+        ) {
           return false;
         }
         if (
@@ -2007,7 +2168,11 @@ export class PersonalizationEngine {
 
     pushFromPool(familiarCandidates, targetFamiliar);
     pushFromPool(relatedCandidates, targetRelated);
-    pushFromPool(discoveryCandidates, 0);
+    const targetDiscovery = Math.max(
+      4,
+      totalDesired - targetFamiliar - targetRelated,
+    );
+    pushFromPool(discoveryCandidates, targetDiscovery);
 
     const remaining = [
       ...familiarCandidates,

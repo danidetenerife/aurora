@@ -14,6 +14,7 @@ import type {
   TrackRef,
 } from '@aurora/plugin-sdk';
 
+import { cleanVideoTitle, isVideoClipType } from './client';
 import type {
   YtMusicAlbum,
   YtMusicAlbumDetails,
@@ -57,7 +58,7 @@ const createArtistCredits = (
   artistNames.map((name) => ({
     name,
     roles: ['main'],
-    source: providerRef,
+    source: createProviderRef(providerRef.provider, name),
   }));
 
 const createArtistRefs = (
@@ -66,7 +67,7 @@ const createArtistRefs = (
 ): ArtistRef[] =>
   artistNames.map((name) => ({
     name,
-    source: providerRef,
+    source: createProviderRef(providerRef.provider, name),
   }));
 
 export const mapSongToStreamCandidate = (
@@ -91,7 +92,7 @@ export const mapSongToTrack = (
   const source = createProviderRef(providerId, song.id);
   const artwork = createArtworkSet(song.thumbnail, source);
   const artists = createArtistCredits(song.artists, source);
-  const candidate = mapSongToStreamCandidate(song, providerId);
+  const isVideoUpload = isVideoClipType(song.videoType);
 
   const albumRef: AlbumRef | undefined = song.album
     ? {
@@ -102,13 +103,15 @@ export const mapSongToTrack = (
     : undefined;
 
   return {
-    title: song.title,
+    title: isVideoUpload ? cleanVideoTitle(song.title) : song.title,
     artists,
     album: albumRef,
-    durationMs: song.durationMs,
+    durationMs: isVideoUpload ? undefined : song.durationMs,
     artwork,
     source,
-    streamCandidates: [candidate],
+    streamCandidates: isVideoUpload
+      ? undefined
+      : [mapSongToStreamCandidate(song, providerId)],
   };
 };
 
@@ -121,7 +124,9 @@ export const mapSongToTrackRef = (
   const artists = createArtistRefs(song.artists, source);
 
   return {
-    title: song.title,
+    title: isVideoClipType(song.videoType)
+      ? cleanVideoTitle(song.title)
+      : song.title,
     artists,
     artwork,
     source,
@@ -213,17 +218,7 @@ export const mapPlaylistTrackToTrack = (
   const source = createProviderRef(providerId, track.id);
   const artwork = createArtworkSet(track.thumbnail, source);
   const artists = createArtistCredits(track.artists, source);
-  const candidate = mapSongToStreamCandidate(
-    {
-      id: track.id,
-      title: track.title,
-      artists: track.artists,
-      album: track.album,
-      durationMs: track.durationMs,
-      thumbnail: track.thumbnail,
-    },
-    'youtube-music-streaming',
-  );
+  const isVideoUpload = isVideoClipType(track.videoType);
 
   const albumRef: AlbumRef | undefined = track.album
     ? {
@@ -234,13 +229,27 @@ export const mapPlaylistTrackToTrack = (
     : undefined;
 
   return {
-    title: track.title,
+    title: isVideoUpload ? cleanVideoTitle(track.title) : track.title,
     artists,
     album: albumRef,
-    durationMs: track.durationMs,
+    durationMs: isVideoUpload ? undefined : track.durationMs,
     artwork,
     source,
-    streamCandidates: [candidate],
+    streamCandidates: isVideoUpload
+      ? undefined
+      : [
+          mapSongToStreamCandidate(
+            {
+              id: track.id,
+              title: track.title,
+              artists: track.artists,
+              album: track.album,
+              durationMs: track.durationMs,
+              thumbnail: track.thumbnail,
+            },
+            'youtube-music-streaming',
+          ),
+        ],
   };
 };
 

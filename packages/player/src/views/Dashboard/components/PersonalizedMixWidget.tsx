@@ -68,6 +68,23 @@ const selectArtistsForMix = (
   return picked;
 };
 
+const resolveProviderArtistId = (
+  providerId: string,
+  candidateId: string | undefined,
+  artistName: string,
+): string | undefined => {
+  if (providerId.includes('youtube')) {
+    if (
+      candidateId &&
+      (candidateId.startsWith('UC') || candidateId.startsWith('FEmusic_'))
+    ) {
+      return candidateId;
+    }
+    return artistName.trim() || undefined;
+  }
+  return candidateId || undefined;
+};
+
 const fetchTopTracksForArtists = async (
   provider: MetadataProvider,
   artists: ArtistScore[],
@@ -82,10 +99,15 @@ const fetchTopTracksForArtists = async (
 
   const results = await Promise.allSettled(
     selectedArtists.map(async (artist) => {
-      if (!artist.spotifyUri) {
+      const artistId = resolveProviderArtistId(
+        provider.id,
+        artist.spotifyUri,
+        artist.name,
+      );
+      if (!artistId) {
         return [];
       }
-      const topTracks = await fetchTopTracks(artist.spotifyUri);
+      const topTracks = await fetchTopTracks(artistId);
       return topTracks.slice(0, 6).map((trackRef) => ({
         track: trackRefToTrack(trackRef),
         source: 'topTracks' as const,
@@ -110,7 +132,9 @@ const fetchRelatedArtistTracks = async (
   const selectedArtists = selectArtistsForMix(artists, limit, seed);
   const seenArtistUris = new Set<string>(
     artists
-      .map((artist) => artist.spotifyUri)
+      .map((artist) =>
+        resolveProviderArtistId(provider.id, artist.spotifyUri, artist.name),
+      )
       .filter((uri): uri is string => Boolean(uri)),
   );
   const fetchRelated = provider.fetchArtistRelatedArtists.bind(provider);
@@ -118,10 +142,15 @@ const fetchRelatedArtistTracks = async (
 
   const relatedLists = await Promise.allSettled(
     selectedArtists.map(async (artist) => {
-      if (!artist.spotifyUri) {
+      const artistId = resolveProviderArtistId(
+        provider.id,
+        artist.spotifyUri,
+        artist.name,
+      );
+      if (!artistId) {
         return [];
       }
-      return fetchRelated(artist.spotifyUri);
+      return fetchRelated(artistId);
     }),
   );
 
@@ -131,7 +160,11 @@ const fetchRelatedArtistTracks = async (
       continue;
     }
     for (const relatedArtist of listResult.value.slice(0, 3)) {
-      const relatedUri = relatedArtist.source?.id;
+      const relatedUri = resolveProviderArtistId(
+        provider.id,
+        relatedArtist.source?.id,
+        relatedArtist.name,
+      );
       if (relatedUri && !seenArtistUris.has(relatedUri)) {
         seenArtistUris.add(relatedUri);
         relatedUrisToFetch.push(relatedUri);
@@ -182,6 +215,7 @@ const fetchSearchFallback = async (
   provider: MetadataProvider | undefined,
   topArtists: ArtistScore[],
   topGenres: GenreScore[],
+  seedTracks: Track[] = [],
 ): Promise<TaggedCandidate[]> => {
   if (!provider) {
     return [];
@@ -201,13 +235,22 @@ const fetchSearchFallback = async (
     .slice(0, 3)
     .map((artist) => artist.name);
 
-  const queries: string[] = Array.from(
+  const seedTrackQueries = seedTracks
+    .slice(0, 3)
+    .map((track) => `${track.artists?.[0]?.name ?? ''} ${track.title}`.trim())
+    .filter((query) => query.length > 0);
+
+  const learnedQueries = Array.from(
     new Set([
       ...topArtists.slice(0, 4).map((artist) => artist.name),
       ...unlinkedArtists,
       ...topGenres.slice(0, 3).map((genreScore) => `${genreScore.genre} mix`),
-      ...defaultSeeds,
+      ...seedTrackQueries,
     ]),
+  ).filter((query) => query.trim().length > 0);
+
+  const queries: string[] = (
+    learnedQueries.length > 0 ? learnedQueries : defaultSeeds
   ).slice(0, 7);
 
   for (const query of queries) {
@@ -318,22 +361,30 @@ export const PersonalizedMixWidget: FC = () => {
         metadataProvider?.fetchArtistTopTracks &&
         metadataProvider?.fetchArtistRelatedArtists;
 
-      const artistsWithUris = topArtists.filter((artist) => artist.spotifyUri);
+      const eligibleArtists = topArtists.filter((artist) =>
+        Boolean(
+          resolveProviderArtistId(
+            metadataProvider?.id ?? '',
+            artist.spotifyUri,
+            artist.name,
+          ),
+        ),
+      );
 
       const candidateSources = await Promise.allSettled([
-        hasSpotifyCapabilities && artistsWithUris.length > 0
+        hasSpotifyCapabilities && eligibleArtists.length > 0
           ? fetchTopTracksForArtists(
               metadataProvider,
-              artistsWithUris,
+              eligibleArtists,
               10,
               refreshNonce,
             )
           : Promise.resolve([]),
 
-        hasSpotifyCapabilities && artistsWithUris.length > 0
+        hasSpotifyCapabilities && eligibleArtists.length > 0
           ? fetchRelatedArtistTracks(
               metadataProvider,
-              artistsWithUris,
+              eligibleArtists,
               6,
               refreshNonce,
             )
@@ -343,7 +394,12 @@ export const PersonalizedMixWidget: FC = () => {
           ? fetchRadioRecommendations(seedTracks, discoveryVariety)
           : Promise.resolve([]),
 
-        fetchSearchFallback(metadataProvider, topArtists, fetchedGenres),
+        fetchSearchFallback(
+          metadataProvider,
+          topArtists,
+          fetchedGenres,
+          seedTracks,
+        ),
       ]);
 
       let allCandidates: TaggedCandidate[] = candidateSources.flatMap(
@@ -357,6 +413,7 @@ export const PersonalizedMixWidget: FC = () => {
               altProvider,
               topArtists,
               fetchedGenres,
+              seedTracks,
             );
             if (fallbackResults.length > 0) {
               allCandidates = fallbackResults;

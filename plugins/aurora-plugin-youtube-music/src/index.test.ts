@@ -843,6 +843,7 @@ describe('PlaylistProvider', () => {
 describe('DiscoveryProvider', () => {
   it('returns recommendations based on previous track', async () => {
     const mockClient = {
+      getMusicVideoType: vi.fn().mockResolvedValue('MUSIC_VIDEO_TYPE_ATV'),
       getRecommendations: vi.fn().mockResolvedValue([
         {
           id: 'rec1',

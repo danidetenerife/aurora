@@ -166,6 +166,7 @@ type RecommendationCache = {
   tracks: Track[];
   timestamp: number;
   providerId: string | null;
+  isPersonalized?: boolean;
 };
 
 let cachedRecommendations: RecommendationCache | null = null;
@@ -283,6 +284,7 @@ export const TvDashboard: FC = () => {
   const loadRecommendations = async (signal?: AbortSignal) => {
     if (
       cachedRecommendations &&
+      cachedRecommendations.isPersonalized !== false &&
       cachedRecommendations.providerId === activeProviderId &&
       Date.now() - cachedRecommendations.timestamp < CACHE_TTL_MS &&
       cachedRecommendations.tracks.length > 0
@@ -535,6 +537,7 @@ export const TvDashboard: FC = () => {
           tracks: unique,
           timestamp: Date.now(),
           providerId: activeProviderId,
+          isPersonalized: topArtists.length > 0 || seedTracks.length > 0,
         };
       }
     } catch {

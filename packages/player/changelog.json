@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-11-01T18:30",
+    "description": "Algoritmo de aprendizaje reparado y solo canciones de estudio (nunca videoclips) en todas las plataformas: (1) Se corrige el fallo por el que los artistas aprendidos en YouTube Music guardaban el ID de vídeo de la canción en lugar del canal del artista, lo que impedía cargar sus canciones principales, artistas relacionados y géneros musicales; (2) el motor de aprendizaje extrae ahora géneros de la biografía del artista, incorpora canciones y afinidad de artista desde el umbral de 30s sin saltos, deja de mezclar búsquedas genéricas ('Pop Hits', 'Reggaeton Mix') cuando ya existen gustos aprendidos y actualiza en vivo 'Recomendado para ti' tras hidratar favoritos, listas o sincronizar por P2P; (3) Aurora detecta el tipo real de cada pista en YouTube Music (ATV vs OMV/UGC) y sustituye automáticamente cualquier videoclip por la versión de audio oficial del álbum tanto en reproducción como en la semilla de radio y listas de éxitos. Aplica en escritorio, Android, Android Auto y Google TV.",
+    "type": "fix",
+    "contributors": ["danidetenerife"],
+    "tags": [
+      {
+        "label": "Playback",
+        "color": "orange"
+      },
+      {
+        "label": "Desktop",
+        "color": "blue"
+      },
+      {
+        "label": "Android",
+        "color": "purple"
+      },
+      {
+        "label": "Google TV",
+        "color": "green"
+      }
+    ]
+  },
+  {
     "date": "2026-10-24T19:35",
     "description": "Bloqueo definitivo con 'No me gusta', aislamiento de aleatorio/repetición, top de podcasts en España y desactivación de atajos de teclado en PC: elimina de inmediato de la cola y de 'Recomendado para ti' cualquier canción marcada como 'No me gusta' bloqueándola por ID y firma canónica (artista y título) en todos los proveedores; impide que la sincronización en segundo plano reactive automáticamente shuffle y repeat; muestra los podcasts más populares en España (Apple Podcasts ES / YouTube Music ES); y desactiva los atajos de teclado globales al escribir en el buscador de escritorio.",
     "type": "fix",

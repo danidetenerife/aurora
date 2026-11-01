@@ -6,12 +6,33 @@ import type {
   Track,
 } from '@aurora/plugin-sdk';
 
-import { YtMusicClient } from './client';
+import { isVideoClipType, YtMusicClient } from './client';
 import { mapSongToStreamCandidate } from './mappers';
 
 export const STREAMING_PROVIDER_ID = 'youtube-music-streaming';
 const DEFAULT_STREAMING_SEARCH_LIMIT = 10;
 const MILLISECONDS_PER_SECOND = 1000;
+const YOUTUBE_VIDEO_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/;
+const DIRECT_YOUTUBE_PROVIDERS = new Set([
+  STREAMING_PROVIDER_ID,
+  'youtube-music',
+  'youtube',
+  'aurora-plugin-youtube',
+  'aurora-plugin-youtube-music',
+]);
+
+const getDirectYoutubeId = (track: Track): string | undefined => {
+  const sourceId = track.source?.id;
+  if (
+    track.source?.provider &&
+    DIRECT_YOUTUBE_PROVIDERS.has(track.source.provider) &&
+    sourceId &&
+    YOUTUBE_VIDEO_ID_PATTERN.test(sourceId)
+  ) {
+    return sourceId;
+  }
+  return undefined;
+};
 
 export const createStreamingProvider = (
   api: AuroraPluginAPI,
@@ -37,27 +58,38 @@ export const createStreamingProvider = (
   },
 
   searchForTrackV2: async (track: Track): Promise<StreamCandidate[]> => {
-    const candidates: StreamCandidate[] = [];
+    const directId = getDirectYoutubeId(track);
+    const artistNames = track.artists.map((artist) => artist.name);
 
-    if (
-      (track.source?.provider === STREAMING_PROVIDER_ID ||
-        track.source?.provider === 'youtube-music' ||
-        track.source?.provider === 'youtube') &&
-      track.source?.id &&
-      !track.source.id.startsWith('http') &&
-      track.source.id.length > 5
-    ) {
-      const artistNames = track.artists.map((artist) => artist.name).join(', ');
-      candidates.push({
-        id: track.source.id,
-        title: artistNames ? `${artistNames} - ${track.title}` : track.title,
+    if (directId) {
+      const directCandidate: StreamCandidate = {
+        id: directId,
+        title: artistNames.length
+          ? `${artistNames.join(', ')} - ${track.title}`
+          : track.title,
         durationMs: track.durationMs,
         failed: false,
         source: {
           provider: STREAMING_PROVIDER_ID,
-          id: track.source.id,
+          id: directId,
         },
-      });
+      };
+
+      const videoType = await client.getMusicVideoType(directId);
+      if (!isVideoClipType(videoType)) {
+        return [directCandidate];
+      }
+
+      const songVersion = await client
+        .findSongVersion(track.title, artistNames)
+        .catch(() => undefined);
+      if (songVersion) {
+        return [
+          mapSongToStreamCandidate(songVersion, STREAMING_PROVIDER_ID),
+          directCandidate,
+        ];
+      }
+      return [directCandidate];
     }
 
     const artistName = track.artists[0]?.name ?? '';
@@ -69,13 +101,9 @@ export const createStreamingProvider = (
       DEFAULT_STREAMING_SEARCH_LIMIT,
     );
 
-    for (const song of songs) {
-      if (!candidates.some((existing) => existing.id === song.id)) {
-        candidates.push(mapSongToStreamCandidate(song, STREAMING_PROVIDER_ID));
-      }
-    }
-
-    return candidates;
+    return songs.map((song) =>
+      mapSongToStreamCandidate(song, STREAMING_PROVIDER_ID),
+    );
   },
 
   getStreamUrl: async (candidateId: string): Promise<Stream> => {

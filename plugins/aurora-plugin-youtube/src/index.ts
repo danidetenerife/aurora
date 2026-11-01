@@ -32,6 +32,41 @@ const valueOrEmpty = (
   return [];
 };
 
+const AUTO_GENERATED_CHANNEL_REGEX = /\s-\sTopic$/i;
+const AUDIO_TITLE_REGEX =
+  /\b(?:official\s+audio|audio\s+oficial|audio\s+only)\b|[([]\s*audio\s*[)\]]/i;
+const VIDEO_TITLE_REGEX =
+  /\b(?:official\s+(?:music\s+)?video|music\s+video|videoclip|video\s*clip|v[ií]deo\s+oficial|clip\s+oficial|official\s+mv|m\/v|live|en\s+vivo|en\s+directo|concierto|concert|lyrics?|letra|visuali[sz]er|reaction|reacci[oó]n)\b/i;
+const AUTO_GENERATED_BONUS = 3;
+const AUDIO_TITLE_BONUS = 2;
+const VIDEO_TITLE_PENALTY = 3;
+
+const audioPreferenceScore = (result: YtdlpSearchResult): number => {
+  let score = 0;
+  if (result.channel && AUTO_GENERATED_CHANNEL_REGEX.test(result.channel)) {
+    score += AUTO_GENERATED_BONUS;
+  }
+  if (AUDIO_TITLE_REGEX.test(result.title)) {
+    score += AUDIO_TITLE_BONUS;
+  }
+  if (VIDEO_TITLE_REGEX.test(result.title)) {
+    score -= VIDEO_TITLE_PENALTY;
+  }
+  return score;
+};
+
+export const sortAudioFirst = (
+  results: YtdlpSearchResult[],
+): YtdlpSearchResult[] =>
+  results
+    .map((result, index) => ({
+      result,
+      index,
+      score: audioPreferenceScore(result),
+    }))
+    .sort((left, right) => right.score - left.score || left.index - right.index)
+    .map((entry) => entry.result);
+
 const createProvider = (api: AuroraPluginAPI): StreamingProvider => ({
   id: PROVIDER_ID,
   kind: 'streaming',
@@ -50,10 +85,12 @@ const createProvider = (api: AuroraPluginAPI): StreamingProvider => ({
       throw quotedOutcome.reason;
     }
 
-    const results = dedupeById([
-      ...valueOrEmpty(quotedOutcome),
-      ...valueOrEmpty(plainOutcome),
-    ]);
+    const results = sortAudioFirst(
+      dedupeById([
+        ...valueOrEmpty(quotedOutcome),
+        ...valueOrEmpty(plainOutcome),
+      ]),
+    );
 
     return results.map((result) => ({
       id: result.id,
@@ -103,10 +140,12 @@ const createProvider = (api: AuroraPluginAPI): StreamingProvider => ({
       throw quotedOutcome.reason;
     }
 
-    const results = dedupeById([
-      ...valueOrEmpty(quotedOutcome),
-      ...valueOrEmpty(plainOutcome),
-    ]);
+    const results = sortAudioFirst(
+      dedupeById([
+        ...valueOrEmpty(quotedOutcome),
+        ...valueOrEmpty(plainOutcome),
+      ]),
+    );
 
     return results.map((result) => ({
       id: result.id,

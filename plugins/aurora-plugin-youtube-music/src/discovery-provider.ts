@@ -4,11 +4,16 @@ import type {
   Track,
 } from '@aurora/plugin-sdk';
 
-import { YtMusicClient } from './client';
+import { isVideoClipType, YtMusicClient } from './client';
 import { mapSongToTrack } from './mappers';
 
 export const DISCOVERY_PROVIDER_ID = 'youtube-music-discovery';
 const DEFAULT_DISCOVERY_LIMIT = 20;
+const SEEDABLE_PROVIDERS = new Set([
+  'youtube-music',
+  'youtube-music-streaming',
+  'youtube',
+]);
 
 export const createDiscoveryProvider = (
   client: YtMusicClient,
@@ -29,18 +34,27 @@ export const createDiscoveryProvider = (
     }
 
     const lastTrack = context[context.length - 1];
+    const artistNames = lastTrack.artists.map((artist) => artist.name);
     let videoId: string | undefined;
 
     if (
       lastTrack.source &&
-      (lastTrack.source.provider === 'youtube-music' ||
-        lastTrack.source.provider === 'youtube-music-streaming') &&
+      SEEDABLE_PROVIDERS.has(lastTrack.source.provider) &&
       lastTrack.source.id &&
       !lastTrack.source.id.startsWith('http')
     ) {
       videoId = lastTrack.source.id;
-    } else {
-      const artistName = lastTrack.artists[0]?.name ?? '';
+      const videoType = await client.getMusicVideoType(videoId);
+      if (isVideoClipType(videoType)) {
+        const songVersion = await client
+          .findSongVersion(lastTrack.title, artistNames)
+          .catch(() => undefined);
+        videoId = songVersion?.id;
+      }
+    }
+
+    if (!videoId) {
+      const artistName = artistNames[0] ?? '';
       const searchQuery = `${artistName} ${lastTrack.title}`.trim();
       const songs = await client.searchSongs(searchQuery, 1);
       videoId = songs[0]?.id;

@@ -79,11 +79,12 @@ export const initPlayerApp = async (
     await initializeSettingsStore();
     await initializeShortcutsStore();
     await initializeQueueStore();
+    personalizationEngine.start();
     await initializeFavoritesStore();
     await initializePlaylistStore();
     await initializeProvidersStore();
     await registerBuiltInCoreSettings();
-    personalizationEngine.start();
+    personalizationEngine.notify('local');
     await initDiscoveryService();
 
     try {
@@ -121,11 +122,15 @@ export const initPlayerApp = async (
     try {
       await hydratePluginsFromRegistry();
       providersHost.resolveActiveOnBootstrap();
+      personalizationEngine.notify('local');
+      defaultQueryClient.invalidateQueries({ queryKey: ['dashboard'] });
     } catch {}
 
     try {
       p2pSyncService.startBackgroundSyncWatcher();
       void p2pSyncService.syncNow().then(() => {
+        personalizationEngine.notify('remote');
+        defaultQueryClient.invalidateQueries({ queryKey: ['dashboard'] });
         defaultQueryClient.invalidateQueries({ queryKey: ['history'] });
         defaultQueryClient.invalidateQueries({ queryKey: ['favorites'] });
         defaultQueryClient.invalidateQueries({ queryKey: ['playlists'] });

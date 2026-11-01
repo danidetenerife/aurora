@@ -6,6 +6,7 @@ import { useSoundStore } from '../stores/soundStore';
 import { resetInMemoryTauriStore } from '../test/utils/inMemoryTauriStore';
 import { eventBus } from './eventBus';
 import { mergeListenRecords } from './listeningProfile.mjs';
+import { metadataHost } from './metadataHost';
 import { PersonalizationEngine } from './personalizationEngine';
 import { createUniversalStore } from './universalStore';
 
@@ -684,5 +685,78 @@ describe('personalization learning across devices', () => {
     );
     expect(ranked).toHaveLength(1);
     expect(ranked[0].artists[0].name).toBe('The Weeknd');
+  });
+
+  it('ignores polluted track videoIds in artistSource and resolves real artist browseId and bio genres', async () => {
+    const searchSpy = vi.spyOn(metadataHost, 'search').mockResolvedValue({
+      artists: [
+        {
+          name: 'Bad Bunny',
+          source: {
+            provider: 'youtube-music',
+            id: 'UCmBA_wu8xGg1OfOkfW13Q0Q',
+          },
+        },
+      ],
+    });
+    const bioSpy = vi.spyOn(metadataHost, 'fetchArtistBio').mockResolvedValue({
+      name: 'Bad Bunny',
+      bio: 'Benito Antonio Martínez Ocasio, known professionally as Bad Bunny, is a Puerto Rican rapper and singer known for reggaeton and latin trap.',
+      source: {
+        provider: 'youtube-music',
+        id: 'UCmBA_wu8xGg1OfOkfW13Q0Q',
+      },
+    });
+
+    const pollutedYtTrack: Track = {
+      title: 'Tití Me Preguntó (Video Oficial)',
+      source: { provider: 'youtube-music', id: 'Cr8K88UcO0s' },
+      artists: [
+        {
+          name: 'Bad Bunny',
+          roles: ['main'],
+          source: { provider: 'youtube-music', id: 'Cr8K88UcO0s' },
+        },
+      ],
+      durationMs: 240_000,
+    };
+
+    await mobile.recordPlay(pollutedYtTrack, true, 240_000);
+
+    const topArtists = await mobile.getTopArtists();
+    expect(topArtists).toHaveLength(1);
+    expect(topArtists[0].spotifyUri).toBe('UCmBA_wu8xGg1OfOkfW13Q0Q');
+    expect(topArtists[0].genres).toEqual(
+      expect.arrayContaining(['reggaeton', 'latin trap']),
+    );
+
+    const topGenres = await mobile.getTopGenres(5);
+    expect(topGenres.map((entry) => entry.genre)).toEqual(
+      expect.arrayContaining(['reggaeton', 'latin trap']),
+    );
+
+    searchSpy.mockRestore();
+    bioSpy.mockRestore();
+  });
+
+  it('promotes tracks to seed tracks and learns artist affinity immediately after the 30s unskipped checkpoint', async () => {
+    const activeTrack: Track = {
+      title: 'Instant Favorite',
+      source: { provider: 'youtube-music', id: 'instant-1' },
+      artists: [{ name: 'Discovery Artist', roles: ['main'] }],
+      durationMs: 240_000,
+    };
+
+    mobile.start();
+    useSoundStore.getState().play();
+    eventBus.emit('trackStarted', activeTrack);
+    useSoundStore.getState().updatePlayback(35, 240);
+
+    const seeds = await mobile.getSeedTracks(5);
+    expect(seeds.map((seed) => seed.source.id)).toContain('instant-1');
+
+    const topArtists = await mobile.getTopArtists();
+    expect(topArtists[0]?.name).toBe('Discovery Artist');
+    expect(topArtists[0]?.score).toBeGreaterThan(0.3);
   });
 });

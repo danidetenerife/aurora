@@ -317,7 +317,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
               <span
                 class="cursor-text text-xs select-all"
               >
-                v1.48.78 (64f9d37)
+                v1.48.79 (d1f57a1)
               </span>
             </div>
           </div>

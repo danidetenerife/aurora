@@ -12,6 +12,7 @@ export type YtMusicSong = {
   durationMs?: number;
   thumbnail?: string;
   isExplicit?: boolean;
+  videoType?: string;
 };
 
 export type YtMusicAlbum = {
@@ -53,6 +54,80 @@ export type YtMusicPlaylistTrack = {
   album?: string;
   durationMs?: number;
   thumbnail?: string;
+  videoType?: string;
+};
+
+export type InnerTubeWatchEndpoint = {
+  videoId?: string;
+  watchEndpointMusicSupportedConfigs?: {
+    watchEndpointMusicConfig?: {
+      musicVideoType?: string;
+    };
+  };
+};
+
+export type InnerTubePlaylistPanelVideo = {
+  videoId?: string;
+  title?: { runs?: Array<{ text: string }> };
+  longBylineText?: {
+    runs?: Array<{
+      text: string;
+      navigationEndpoint?: {
+        browseEndpoint?: {
+          browseEndpointContextSupportedConfigs?: {
+            browseEndpointContextMusicConfig?: {
+              pageType?: string;
+            };
+          };
+        };
+      };
+    }>;
+  };
+  thumbnail?: {
+    thumbnails?: Array<{ url: string }>;
+  };
+  lengthText?: { runs?: Array<{ text: string }> };
+  navigationEndpoint?: {
+    watchEndpoint?: InnerTubeWatchEndpoint;
+  };
+};
+
+export type InnerTubePlaylistPanelEntry = {
+  playlistPanelVideoRenderer?: InnerTubePlaylistPanelVideo;
+  playlistPanelVideoWrapperRenderer?: {
+    primaryRenderer?: {
+      playlistPanelVideoRenderer?: InnerTubePlaylistPanelVideo;
+    };
+    counterpart?: Array<{
+      counterpartRenderer?: {
+        playlistPanelVideoRenderer?: InnerTubePlaylistPanelVideo;
+      };
+    }>;
+  };
+};
+
+export type InnerTubeWatchNextResponse = {
+  contents?: {
+    singleColumnMusicWatchNextResultsRenderer?: {
+      tabbedRenderer?: {
+        watchNextTabbedResultsRenderer?: {
+          tabs?: Array<{
+            tabRenderer?: {
+              content?: {
+                musicQueueRenderer?: {
+                  content?: {
+                    playlistPanelRenderer?: {
+                      contents?: InnerTubePlaylistPanelEntry[];
+                    };
+                  };
+                };
+              };
+            };
+          }>;
+        };
+      };
+    };
+  };
 };
 
 export type YtMusicPlaylistDetails = {
@@ -84,9 +159,7 @@ export type InnerTubeTextRun = {
   text: string;
   navigationEndpoint?: {
     clickTrackingParams?: string;
-    watchEndpoint?: {
-      videoId?: string;
-    };
+    watchEndpoint?: InnerTubeWatchEndpoint;
     browseEndpoint?: {
       browseId?: string;
       browseEndpointContextSupportedConfigs?: {
@@ -142,9 +215,7 @@ export type InnerTubeResponsiveListItem = {
       content?: {
         musicPlayButtonRenderer?: {
           playNavigationEndpoint?: {
-            watchEndpoint?: {
-              videoId?: string;
-            };
+            watchEndpoint?: InnerTubeWatchEndpoint;
           };
         };
       };
@@ -185,9 +256,7 @@ export type InnerTubeCarouselShelf = {
         browseEndpoint?: {
           browseId?: string;
         };
-        watchEndpoint?: {
-          videoId?: string;
-        };
+        watchEndpoint?: InnerTubeWatchEndpoint;
       };
       thumbnailRenderer?: {
         musicThumbnailRenderer?: {
