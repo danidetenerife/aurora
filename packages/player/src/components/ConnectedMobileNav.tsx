@@ -1,9 +1,9 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import {
   GaugeIcon,
+  HeartIcon,
   ListMusicIcon,
   ListOrdered,
-  MusicIcon,
   SettingsIcon,
 } from 'lucide-react';
 import { FC } from 'react';
@@ -34,9 +34,9 @@ export const ConnectedMobileNav: FC = () => {
     },
     {
       to: '/favorites/tracks',
-      icon: <MusicIcon className="size-6" />,
-      label: 'Canciones',
-      isActive: !isQueueOpen && currentPath === '/favorites/tracks',
+      icon: <HeartIcon className="size-6" />,
+      label: 'Favoritos',
+      isActive: !isQueueOpen && currentPath.startsWith('/favorites/'),
     },
     {
       to: '/playlists',

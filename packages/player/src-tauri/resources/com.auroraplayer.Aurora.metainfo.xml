@@ -84,6 +84,12 @@
   </requires>
 
   <releases>
+    <release version="1.48.82" date="2026-11-28">
+      <description>
+        <p>Release 1.48.82: Álbumes favoritos en móvil y mejoras de recomendación, anti-repetición y lista negra persistente: (1) En móvil se añaden pestañas en Favoritos (Canciones, Álbumes y Artistas) desde la barra inferior, acceso directo a Álbumes favoritos desde el menú de Perfil, vista táctil para explorar álbumes preferidos y opción para añadir o quitar el álbum de favoritos desde el menú contextual de canciones; (2) se serializan las escrituras de canciones y artistas bloqueados con firmas canónicas en móvil, escritorio y control multimedia, se eliminan de la cola todas las canciones del artista bloqueado y se filtran en las tarjetas del Panel; (3) se reequilibra el aprendizaje hacia escuchas recientes sin contar pausas o paradas como saltos, se amplía el enfriamiento anti-repetición a 24h, se rotan artistas, semillas y canciones en 'Recomendado para ti' y reproducción automática, y el modo aleatorio recorre la cola completa antes de repetir.</p>
+      </description>
+    </release>
+
     <release version="1.48.81" date="2026-11-01">
       <description>
         <p>Release 1.48.81: Menú de lista negra reparado en escritorio y móvil: (1) Al pulsar 'No me gusta esta canción' o 'No recomendar este artista' en el menú contextual ya no se propaga el clic a la fila ni se pone a sonar la canción descartada, manteniendo intacta la reproducción actual; (2) el clic derecho sobre cualquier fila abre directamente el menú con las opciones de lista negra de canción y artista; (3) se restaura la opción 'No recomendar este artista' en el menú desplegable de móvil.</p>

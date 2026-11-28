@@ -84,6 +84,7 @@ describe('listening profile synchronization', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     p2pSyncService.stopBackgroundSyncWatcher();
     vi.unstubAllGlobals();
   });
@@ -142,5 +143,62 @@ describe('listening profile synchronization', () => {
     // Verify remote received the local blacklist additions
     expect(remoteBlacklist.tracks).toContain('mobile-blocked-song');
     expect(remoteBlacklist.artists).toContain('mobile annoying band');
+  });
+
+  it('queues a follow-up push when a local blacklist change fires while syncNow is already running', async () => {
+    vi.useFakeTimers();
+    let resolveInFlightSync: (() => void) | undefined;
+
+    vi.stubGlobal('fetch', async (input: string, options?: RequestInit) => {
+      if (input.endsWith('/api/health')) {
+        return Response.json({ status: 'ok' });
+      }
+      if (input.endsWith('/api/sync/push')) {
+        const payload = JSON.parse(options!.body as string);
+        uploads.push(payload);
+        if (payload.blacklist) {
+          remoteBlacklist = {
+            tracks: Array.from(
+              new Set([
+                ...remoteBlacklist.tracks,
+                ...(payload.blacklist.tracks || []),
+              ]),
+            ),
+            artists: Array.from(
+              new Set([
+                ...remoteBlacklist.artists,
+                ...(payload.blacklist.artists || []),
+              ]),
+            ),
+          };
+        }
+        return Response.json({ success: true });
+      }
+      if (input.endsWith('/api/sync')) {
+        await new Promise<void>((resolve) => {
+          resolveInFlightSync = resolve;
+        });
+        return Response.json({
+          user_profile: remote,
+          blacklist: remoteBlacklist,
+        });
+      }
+      return new Response(null, { status: 404 });
+    });
+
+    p2pSyncService.startBackgroundSyncWatcher();
+    const initialSyncPromise = p2pSyncService.syncNow();
+    await vi.waitFor(() => {
+      expect(resolveInFlightSync).toBeDefined();
+    });
+
+    await personalizationEngine.blacklistArtist('In-Flight Blocked Band');
+    await vi.advanceTimersByTimeAsync(5000);
+
+    resolveInFlightSync?.();
+    await initialSyncPromise;
+    await vi.advanceTimersByTimeAsync(5000);
+
+    expect(remoteBlacklist.artists).toContain('in-flight blocked band');
   });
 });

@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import {
   ChevronRight,
+  Disc3,
   History,
   Laptop,
   ListMusic,
@@ -136,6 +137,28 @@ export const MobileAccountSheet: FC = () => {
                   </p>
                   <p className="text-xs text-zinc-400">
                     Tu biblioteca destacada
+                  </p>
+                </div>
+              </div>
+              <ChevronRight className="size-4 text-zinc-400" />
+            </button>
+
+            <button
+              type="button"
+              data-testid="account-sheet-favorite-albums"
+              onClick={() => handleNavigate('/favorites/albums')}
+              className="flex w-full cursor-pointer items-center justify-between rounded-xl p-3 text-left transition-colors hover:bg-white/[0.06] active:scale-[0.99]"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="flex size-9 items-center justify-center rounded-lg bg-white/10 text-white">
+                  <Disc3 className="size-5" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-white">
+                    Álbumes favoritos
+                  </p>
+                  <p className="text-xs text-zinc-400">
+                    Tus álbumes preferidos guardados
                   </p>
                 </div>
               </div>

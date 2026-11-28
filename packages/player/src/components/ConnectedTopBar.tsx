@@ -32,7 +32,7 @@ export const ConnectedTopBar: FC = () => {
   const isRootTab =
     currentPath === '/dashboard' ||
     currentPath === '/' ||
-    currentPath === '/favorites/tracks' ||
+    currentPath.startsWith('/favorites/') ||
     currentPath === '/playlists';
   const showBackButton = canGoBack && !isRootTab;
 

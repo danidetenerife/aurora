@@ -10,6 +10,7 @@ import { enrichFavoriteTracks } from '../../services/artworkEnricher';
 import { isCapacitorEnvironment } from '../../services/universalStore';
 import { useFavoritesStore } from '../../stores/favoritesStore';
 import { sortByAddedAtDesc } from '../../utils/sort';
+import { MobileFavoritesTabs } from './MobileFavoritesTabs';
 
 export const FavoriteTracks: FC = () => {
   const { t } = useTranslation('favorites');
@@ -34,6 +35,7 @@ export const FavoriteTracks: FC = () => {
         isCapacitorEnvironment() ? { root: 'aurora-mobile-library' } : undefined
       }
     >
+      <MobileFavoritesTabs activeTab="tracks" />
       {sortedTracks.length === 0 ? (
         <EmptyState
           icon={<Music size={48} />}

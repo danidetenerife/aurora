@@ -759,4 +759,149 @@ describe('personalization learning across devices', () => {
     expect(topArtists[0]?.name).toBe('Discovery Artist');
     expect(topArtists[0]?.score).toBeGreaterThan(0.3);
   });
+
+  it('serializes concurrent blacklistTrack, blacklistArtist, and recordPlay writes without losing entries', async () => {
+    await Promise.all([
+      mobile.blacklistTrack('track-a', {
+        title: 'Blocked Track A',
+        artists: [{ name: 'Artist A' }],
+        source: { id: 'track-a' },
+      }),
+      mobile.blacklistArtist('Artist B'),
+      mobile.recordPlay(TRACK, true),
+      mobile.blacklistTrack('track-c', {
+        title: 'Blocked Track C',
+        artists: [{ name: 'Artist C' }],
+        source: { id: 'track-c' },
+      }),
+      mobile.blacklistArtist('Artist D'),
+    ]);
+
+    const blacklist = await mobile.getBlacklist();
+    expect(blacklist.tracks).toEqual(
+      expect.arrayContaining([
+        'track-a',
+        'artist a::blocked track a',
+        'track-c',
+        'artist c::blocked track c',
+      ]),
+    );
+    expect(blacklist.artists).toEqual(
+      expect.arrayContaining(['artist b', 'artist d']),
+    );
+    expect(await mobile.getListenRecords()).toHaveLength(1);
+  });
+
+  it('blocks cross-provider duplicates via trackMeta even when absent from queue and listens', async () => {
+    await mobile.blacklistTrack('yt-123', {
+      title: 'Unwanted Song (Official Video)',
+      artists: [{ name: 'Álvaro Soler' }],
+      source: { id: 'yt-123' },
+    });
+
+    const isSpotifyBlocked = await mobile.isBlacklisted({
+      title: 'Unwanted Song',
+      source: { provider: 'spotify', id: 'sp-999' },
+      artists: [{ name: 'Alvaro Soler', roles: ['main'] }],
+    });
+    expect(isSpotifyBlocked).toBe(true);
+  });
+
+  it('lets recent full plays surface a new artist ahead of bloated legacy playlist/favorite counts', async () => {
+    const legacyTracks = Array.from({ length: 15 }, (_, index) => ({
+      ref: {
+        title: `Legacy Fav ${index}`,
+        source: { provider: 'spotify', id: `legacy-fav-${index}` },
+        artists: [
+          {
+            name: 'Legacy Library Artist',
+            source: { provider: 'spotify', id: 'legacy-artist' },
+          },
+        ],
+        artwork: { items: [] },
+      },
+      addedAtIso: new Date(Date.now() - 90 * 86_400_000).toISOString(),
+    }));
+    useFavoritesStore.setState({ tracks: legacyTracks });
+
+    for (let index = 0; index < 3; index++) {
+      await mobile.recordPlay(
+        {
+          title: `Recent Hit ${index}`,
+          source: { provider: 'youtube-music', id: `recent-hit-${index}` },
+          artists: [{ name: 'New Obsession Artist', roles: ['main'] }],
+          durationMs: 200_000,
+        },
+        true,
+        200_000,
+      );
+    }
+
+    const topArtists = await mobile.getTopArtists();
+    const newIndex = topArtists.findIndex(
+      (artist) => artist.name === 'New Obsession Artist',
+    );
+    const legacyIndex = topArtists.findIndex(
+      (artist) => artist.name === 'Legacy Library Artist',
+    );
+    expect(newIndex).toBe(0);
+    expect(legacyIndex).toBeGreaterThan(newIndex);
+  });
+
+  it('strongly penalizes tracks played within the last 2 hours compared to unheard tracks by the same artist', () => {
+    const now = Date.now();
+    const recentTrack: Track = {
+      title: 'Recently Played Hit',
+      source: { provider: 'spotify', id: 'recent-hit' },
+      artists: [{ name: 'Same Artist', roles: ['main'] }],
+      durationMs: 200_000,
+    };
+    const unheardTrack: Track = {
+      title: 'Fresh Deep Cut',
+      source: { provider: 'spotify', id: 'fresh-cut' },
+      artists: [{ name: 'Same Artist', roles: ['main'] }],
+      durationMs: 200_000,
+    };
+
+    const listens = [
+      {
+        trackId: 'recent-hit',
+        title: 'Recently Played Hit',
+        artist: 'Same Artist',
+        playCount: 6,
+        skipCount: 0,
+        totalListenMs: 1_200_000,
+        durationMs: 200_000,
+        firstPlayedAt: now - 10 * 86_400_000,
+        lastPlayedAt: now - 30 * 60 * 1000,
+      },
+    ];
+
+    const ranked = mobile.scoreAndRankTracks(
+      [
+        { track: recentTrack, source: 'topTracks' },
+        { track: unheardTrack, source: 'topTracks' },
+      ],
+      [{ name: 'Same Artist', score: 80 }],
+      listens,
+      { tracks: [], artists: [] },
+      0.5,
+      1,
+    );
+
+    expect(ranked[0].title).toBe('Fresh Deep Cut');
+  });
+
+  it('does not record a false skip when playback simply stops before 30 seconds', async () => {
+    mobile.start();
+    useSoundStore.getState().play();
+    eventBus.emit('trackStarted', TRACK);
+    useSoundStore.getState().updatePlayback(12, 180);
+    useSoundStore.getState().stop();
+
+    const records = await mobile.getListenRecords();
+    expect(records).toHaveLength(1);
+    expect(records[0].skipCount).toBe(0);
+    expect(records[0].immediateSkipCount).toBe(0);
+  });
 });

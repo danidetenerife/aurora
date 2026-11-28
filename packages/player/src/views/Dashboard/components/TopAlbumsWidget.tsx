@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { FC, useCallback, useMemo } from 'react';
 
 import { useTranslation } from '@aurora/i18n';
 import { AlbumRef, pickArtwork } from '@aurora/model';
@@ -6,6 +6,10 @@ import type { AttributedResult } from '@aurora/plugin-sdk';
 import type { CardsRowItem } from '@aurora/ui';
 
 import { ConnectedFavoriteButton } from '../../../components/ConnectedFavoriteButton';
+import {
+  isArtistNameBlacklisted,
+  useBlacklist,
+} from '../../../hooks/useBlacklist';
 import { useDashboardTopAlbums } from '../hooks/useDashboardData';
 import { useNavigateToEntity } from '../hooks/useNavigateToEntity';
 import { DashboardCardsWidget } from './DashboardCardsWidget';
@@ -14,6 +18,23 @@ export const TopAlbumsWidget: FC = () => {
   const { t } = useTranslation('dashboard');
   const { data: results, isLoading } = useDashboardTopAlbums();
   const navigateToEntity = useNavigateToEntity();
+  const blacklist = useBlacklist();
+
+  const filteredResults = useMemo(
+    () =>
+      results
+        ?.map((result) => ({
+          ...result,
+          items: result.items.filter(
+            (album) =>
+              !(album.artists ?? []).some((artist) =>
+                isArtistNameBlacklisted(artist.name, blacklist.artists),
+              ),
+          ),
+        }))
+        .filter((result) => result.items.length > 0),
+    [results, blacklist.artists],
+  );
 
   const mapAlbum = useCallback(
     (album: AlbumRef, result: AttributedResult<AlbumRef>): CardsRowItem => ({
@@ -47,7 +68,7 @@ export const TopAlbumsWidget: FC = () => {
   return (
     <DashboardCardsWidget
       data-testid="dashboard-top-albums"
-      results={results}
+      results={filteredResults}
       isLoading={isLoading}
       title={t('top-albums')}
       labels={{

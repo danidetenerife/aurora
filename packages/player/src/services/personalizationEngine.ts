@@ -25,7 +25,10 @@ const MILLISECONDS_PER_DAY = 86_400_000;
 const RECENCY_HALF_LIFE_DAYS = 21;
 const SHORT_TERM_HALF_LIFE_DAYS = 2;
 const REPLAY_WINDOW_DAYS = 1;
-const COOLDOWN_WINDOW_MS = 4 * 60 * 60 * 1000;
+const SHORT_COOLDOWN_MS = 2 * 60 * 60 * 1000;
+const MEDIUM_COOLDOWN_MS = 12 * 60 * 60 * 1000;
+const COOLDOWN_WINDOW_MS = 24 * 60 * 60 * 1000;
+const LISTEN_SCORE_MULTIPLIER = 8.0;
 const COLLABORATOR_AFFINITY_WEIGHT = 0.65;
 const COLLABORATION_SYNERGY_MULTIPLIER = 1.28;
 const DAYPART_RESONANCE_MULTIPLIER = 1.12;
@@ -264,7 +267,7 @@ const loyaltyBonus = (record: UserListenRecord): number => {
 
 const getDeterministicJitter = (trackId: string, seed: number = 0): number => {
   const rotationSalt =
-    seed > 0 ? seed : Math.floor(Date.now() / (1000 * 60 * 60 * 2));
+    seed > 0 ? seed : Math.floor(Date.now() / (1000 * 60 * 5));
   let hash = 0;
   const identifier = `${trackId}:${rotationSalt}`;
   for (let index = 0; index < identifier.length; index++) {
@@ -406,7 +409,7 @@ export class PersonalizationEngine {
         if (this.session?.track.source.id === track.source.id) {
           return;
         }
-        this.finishSession(false);
+        this.finishSession(false, false, true);
         this.beginSession(track, useSoundStore.getState().seek);
       }),
       eventBus.on('trackFinished', async () => this.finishSession(true)),
@@ -446,7 +449,7 @@ export class PersonalizationEngine {
           };
         }
         if (state.status === 'stopped') {
-          this.finishSession(false);
+          this.finishSession(false, false, false);
         } else if (
           state.status === 'paused' ||
           (!session.countedPlay && session.listenedMs >= SKIP_THRESHOLD_MS) ||
@@ -474,7 +477,7 @@ export class PersonalizationEngine {
   }
 
   stop(): void {
-    this.finishSession(false);
+    this.finishSession(false, false, false);
     this.unsubscribe.forEach((unsubscribe) => unsubscribe());
     this.unsubscribe = [];
   }
@@ -509,10 +512,15 @@ export class PersonalizationEngine {
     };
   }
 
-  private finishSession(completed: boolean, skipped = false): void {
+  private finishSession(
+    completed: boolean,
+    skipped = false,
+    isTrackSwitch = false,
+  ): void {
     const session = this.session;
     this.session = null;
     const implicitEarlySkip =
+      isTrackSwitch &&
       !completed &&
       !skipped &&
       Boolean(
@@ -597,6 +605,15 @@ export class PersonalizationEngine {
   async getListenRecords(): Promise<UserListenRecord[]> {
     await this.pendingWrite;
     return mergeListenRecords(await this.profileStore.get('listens'), []);
+  }
+
+  private enqueueProfileOp<T>(operation: () => Promise<T>): Promise<T> {
+    const result = this.pendingWrite.then(operation);
+    this.pendingWrite = result.then(
+      () => undefined,
+      () => undefined,
+    );
+    return result;
   }
 
   private mutate(
@@ -832,40 +849,42 @@ export class PersonalizationEngine {
                 trackId,
           )?.track);
 
-    await this.pendingWrite;
-    const current =
-      (await this.profileStore.get<string[]>('blacklistedTracks')) ?? [];
-    const keysToAdd = new Set<string>([trackId]);
+    await this.enqueueProfileOp(async () => {
+      const current =
+        (await this.profileStore.get<string[]>('blacklistedTracks')) ?? [];
+      const keysToAdd = new Set<string>([trackId]);
 
-    if (matchedQueueTrack) {
-      for (const extraKey of getTrackBlacklistKeys(matchedQueueTrack)) {
-        keysToAdd.add(extraKey);
+      if (matchedQueueTrack) {
+        for (const extraKey of getTrackBlacklistKeys(matchedQueueTrack)) {
+          keysToAdd.add(extraKey);
+        }
       }
-    }
 
-    const listens =
-      (await this.profileStore.get<UserListenRecord[]>('listens')) ?? [];
-    const matchedRecord = listens.find((record) => record.trackId === trackId);
-    if (matchedRecord) {
-      for (const extraKey of getTrackBlacklistKeys({
-        title: matchedRecord.title,
-        artists: [{ name: matchedRecord.artist }],
-        source: matchedRecord.source ?? { id: matchedRecord.trackId },
-      })) {
-        keysToAdd.add(extraKey);
+      const listens =
+        (await this.profileStore.get<UserListenRecord[]>('listens')) ?? [];
+      const matchedRecord = listens.find(
+        (record) => record.trackId === trackId,
+      );
+      if (matchedRecord) {
+        for (const extraKey of getTrackBlacklistKeys({
+          title: matchedRecord.title,
+          artists: [{ name: matchedRecord.artist }],
+          source: matchedRecord.source ?? { id: matchedRecord.trackId },
+        })) {
+          keysToAdd.add(extraKey);
+        }
       }
-    }
 
-    const merged = Array.from(new Set([...current, ...keysToAdd]));
-    if (merged.length !== current.length) {
-      await this.profileStore.set('blacklistedTracks', merged);
-      await this.profileStore.save();
-    }
-    this.notify('local');
+      const merged = Array.from(new Set([...current, ...keysToAdd]));
+      if (merged.length !== current.length) {
+        await this.profileStore.set('blacklistedTracks', merged);
+        await this.profileStore.save();
+      }
+      this.notify('local');
+    });
   }
 
   async blacklistArtist(artistName: string): Promise<void> {
-    await this.pendingWrite;
     const normalized = artistName.trim().toLowerCase();
     const normalizedKey = normalizeArtistKey(artistName);
     if (normalizedKey) {
@@ -875,97 +894,143 @@ export class PersonalizationEngine {
         (this.sessionSkippedArtists.get(normalizedKey) ?? 0) + 1,
       );
     }
-    const current =
-      (await this.profileStore.get<string[]>('blacklistedArtists')) ?? [];
-    if (!current.includes(normalized)) {
-      await this.profileStore.set('blacklistedArtists', [
-        ...current,
-        normalized,
-      ]);
-      await this.profileStore.save();
-      this.notify('local');
+    const keysToAdd = Array.from(
+      new Set([normalized, normalizedKey].filter(Boolean)),
+    );
+    if (keysToAdd.length === 0) {
+      return;
     }
+
+    await this.enqueueProfileOp(async () => {
+      const current =
+        (await this.profileStore.get<string[]>('blacklistedArtists')) ?? [];
+      const merged = Array.from(new Set([...current, ...keysToAdd]));
+      if (merged.length !== current.length) {
+        await this.profileStore.set('blacklistedArtists', merged);
+        await this.profileStore.save();
+        this.notify('local');
+      }
+    });
   }
 
-  async unblacklistTrack(trackId: string): Promise<void> {
-    await this.pendingWrite;
-    const current =
-      (await this.profileStore.get<string[]>('blacklistedTracks')) ?? [];
-    const keysToRemove = new Set<string>([trackId]);
+  async unblacklistTrack(
+    trackId: string,
+    trackMeta?: {
+      title?: string;
+      artists?: Array<{ name?: string }>;
+      source?: { id?: string };
+    },
+  ): Promise<void> {
     const queueItems = useQueueStore.getState().items;
-    const matchedTrack = queueItems.find(
-      (item) =>
-        item.track.source?.id === trackId ||
-        `${item.track.artists?.[0]?.name}-${item.track.title}` === trackId,
-    )?.track;
-    if (matchedTrack) {
-      for (const extraKey of getTrackBlacklistKeys(matchedTrack)) {
-        keysToRemove.add(extraKey);
+    const matchedTrack =
+      trackMeta ??
+      queueItems.find(
+        (item) =>
+          item.track.source?.id === trackId ||
+          `${item.track.artists?.[0]?.name}-${item.track.title}` === trackId,
+      )?.track;
+
+    await this.enqueueProfileOp(async () => {
+      const current =
+        (await this.profileStore.get<string[]>('blacklistedTracks')) ?? [];
+      const keysToRemove = new Set<string>([trackId]);
+      if (matchedTrack) {
+        for (const extraKey of getTrackBlacklistKeys(matchedTrack)) {
+          keysToRemove.add(extraKey);
+        }
       }
-    }
-    await this.profileStore.set(
-      'blacklistedTracks',
-      current.filter((id) => !keysToRemove.has(id)),
-    );
-    await this.profileStore.save();
-    this.notify('local');
+      const listens =
+        (await this.profileStore.get<UserListenRecord[]>('listens')) ?? [];
+      const matchedRecord = listens.find(
+        (record) => record.trackId === trackId,
+      );
+      if (matchedRecord) {
+        for (const extraKey of getTrackBlacklistKeys({
+          title: matchedRecord.title,
+          artists: [{ name: matchedRecord.artist }],
+          source: matchedRecord.source ?? { id: matchedRecord.trackId },
+        })) {
+          keysToRemove.add(extraKey);
+        }
+      }
+      await this.profileStore.set(
+        'blacklistedTracks',
+        current.filter((id) => !keysToRemove.has(id)),
+      );
+      await this.profileStore.save();
+      this.notify('local');
+    });
   }
 
   async unblacklistArtist(artistName: string): Promise<void> {
-    await this.pendingWrite;
     const normalized = artistName.trim().toLowerCase();
-    const current =
-      (await this.profileStore.get<string[]>('blacklistedArtists')) ?? [];
-    await this.profileStore.set(
-      'blacklistedArtists',
-      current.filter((name) => name !== normalized),
+    const canonical = normalizeArtistKey(artistName);
+    const keysToRemove = new Set(
+      [normalized, canonical].filter((value) => value.length > 0),
     );
-    await this.profileStore.save();
-    this.notify('local');
+    await this.enqueueProfileOp(async () => {
+      const current =
+        (await this.profileStore.get<string[]>('blacklistedArtists')) ?? [];
+      await this.profileStore.set(
+        'blacklistedArtists',
+        current.filter((name) => !keysToRemove.has(name.trim().toLowerCase())),
+      );
+      await this.profileStore.save();
+      this.notify('local');
+    });
   }
 
   async mergeRemoteBlacklist(
     tracks: string[] = [],
     artists: string[] = [],
   ): Promise<void> {
-    await this.pendingWrite;
-    const currentTracks =
-      (await this.profileStore.get<string[]>('blacklistedTracks')) ?? [];
-    const currentArtists =
-      (await this.profileStore.get<string[]>('blacklistedArtists')) ?? [];
-
-    const normalizedArtists = artists
-      .filter(
-        (artistItem) =>
-          typeof artistItem === 'string' && artistItem.trim().length > 0,
-      )
-      .map((artistItem) => artistItem.trim().toLowerCase());
+    const normalizedArtists = Array.from(
+      new Set(
+        artists
+          .filter(
+            (artistItem) =>
+              typeof artistItem === 'string' && artistItem.trim().length > 0,
+          )
+          .flatMap((artistItem) => [
+            artistItem.trim().toLowerCase(),
+            normalizeArtistKey(artistItem),
+          ])
+          .filter((artistItem) => artistItem.length > 0),
+      ),
+    );
     const validTracks = tracks.filter(
       (trackItem) =>
         typeof trackItem === 'string' && trackItem.trim().length > 0,
     );
 
-    const mergedTracks = Array.from(
-      new Set([...currentTracks, ...validTracks]),
-    );
-    const mergedArtists = Array.from(
-      new Set([...currentArtists, ...normalizedArtists]),
-    );
+    await this.enqueueProfileOp(async () => {
+      const currentTracks =
+        (await this.profileStore.get<string[]>('blacklistedTracks')) ?? [];
+      const currentArtists =
+        (await this.profileStore.get<string[]>('blacklistedArtists')) ?? [];
 
-    let changed = false;
-    if (mergedTracks.length !== currentTracks.length) {
-      await this.profileStore.set('blacklistedTracks', mergedTracks);
-      changed = true;
-    }
-    if (mergedArtists.length !== currentArtists.length) {
-      await this.profileStore.set('blacklistedArtists', mergedArtists);
-      changed = true;
-    }
+      const mergedTracks = Array.from(
+        new Set([...currentTracks, ...validTracks]),
+      );
+      const mergedArtists = Array.from(
+        new Set([...currentArtists, ...normalizedArtists]),
+      );
 
-    if (changed) {
-      await this.profileStore.save();
-      this.notify('remote');
-    }
+      let changed = false;
+      if (mergedTracks.length !== currentTracks.length) {
+        await this.profileStore.set('blacklistedTracks', mergedTracks);
+        changed = true;
+      }
+      if (mergedArtists.length !== currentArtists.length) {
+        await this.profileStore.set('blacklistedArtists', mergedArtists);
+        changed = true;
+      }
+
+      if (changed) {
+        await this.profileStore.save();
+        this.notify('remote');
+      }
+    });
   }
 
   async isBlacklisted(track: Track): Promise<boolean> {
@@ -1188,11 +1253,15 @@ export class PersonalizationEngine {
             : 1.0;
 
       const dampedPlays = Math.pow(Math.max(0, record.playCount), 0.85);
+      const recentTasteMultiplier =
+        daysAgo <= 1 ? 2.2 : daysAgo <= 7 ? 1.5 : 1.0;
 
       const score =
         dampedPlays *
         Math.pow(effectiveArtistCompletion, 2) *
         recencyWeight *
+        recentTasteMultiplier *
+        LISTEN_SCORE_MULTIPLIER *
         (1 + loyalty * 0.3) *
         replayMultiplier *
         loopBonus *
@@ -1247,6 +1316,7 @@ export class PersonalizationEngine {
       }
     }
 
+    const favTrackArtistCounts = new Map<string, number>();
     for (const favTrack of favState.tracks) {
       const daysAgo = favTrack.addedAtIso
         ? Math.max(
@@ -1262,9 +1332,13 @@ export class PersonalizationEngine {
       (favTrack.ref.artists ?? []).forEach((artistEntry, index) => {
         const artistName = artistEntry.name;
         if (artistName && !isArtistBlocked(artistName)) {
-          const weight = index === 0 ? 18 : 18 * COLLABORATOR_AFFINITY_WEIGHT;
+          const artistKey = normalizeArtistKey(artistName);
+          const previousCount = favTrackArtistCounts.get(artistKey) ?? 0;
+          favTrackArtistCounts.set(artistKey, previousCount + 1);
+          const diminishing = 1 / (1 + previousCount * 1.0);
+          const weight = index === 0 ? 12 : 12 * COLLABORATOR_AFFINITY_WEIGHT;
           const scoredEntry = ensureArtist(artistName);
-          scoredEntry.score += weight * trackDecay;
+          scoredEntry.score += weight * trackDecay * diminishing;
           registerArtistBreadth(artistName, favTrackId);
           if (
             isValidArtistSourceId(
@@ -1287,7 +1361,7 @@ export class PersonalizationEngine {
       const artist = favArtist.ref.name;
       if (artist && !isArtistBlocked(artist)) {
         const entry = ensureArtist(artist);
-        entry.score += 32;
+        entry.score += 26;
         if (isValidArtistSourceId(favArtist.ref.source, undefined, artist)) {
           if (favArtist.ref.source?.provider === 'spotify') {
             entry.spotifyUri = favArtist.ref.source.id;
@@ -1303,7 +1377,7 @@ export class PersonalizationEngine {
         const artistName = artistEntry.name;
         if (artistName && !isArtistBlocked(artistName)) {
           const entry = ensureArtist(artistName);
-          entry.score += index === 0 ? 18 : 18 * COLLABORATOR_AFFINITY_WEIGHT;
+          entry.score += index === 0 ? 16 : 16 * COLLABORATOR_AFFINITY_WEIGHT;
           if (
             isValidArtistSourceId(
               artistEntry.source,
@@ -1321,6 +1395,7 @@ export class PersonalizationEngine {
       });
     }
 
+    const playlistArtistCounts = new Map<string, number>();
     playlistState.playlists.forEach((playlist) => {
       for (const item of playlist.items || []) {
         const itemTrackId =
@@ -1329,8 +1404,14 @@ export class PersonalizationEngine {
         (item.track?.artists ?? []).forEach((artistEntry, index) => {
           const artist = artistEntry.name;
           if (artist && !isArtistBlocked(artist)) {
+            const artistKey = normalizeArtistKey(artist);
+            const previousCount = playlistArtistCounts.get(artistKey) ?? 0;
+            playlistArtistCounts.set(artistKey, previousCount + 1);
+            const diminishing = 1 / (1 + previousCount * 0.8);
             const entry = ensureArtist(artist);
-            entry.score += index === 0 ? 8 : 8 * COLLABORATOR_AFFINITY_WEIGHT;
+            const baseWeight =
+              index === 0 ? 6 : 6 * COLLABORATOR_AFFINITY_WEIGHT;
+            entry.score += baseWeight * diminishing;
             registerArtistBreadth(artist, itemTrackId);
             const artistSource = artistEntry.source;
             if (
@@ -1426,7 +1507,7 @@ export class PersonalizationEngine {
       .slice(0, limit);
   }
 
-  async getSeedTracks(limit = 10): Promise<Track[]> {
+  async getSeedTracks(limit = 10, seed = 0): Promise<Track[]> {
     const listens = await this.getListenRecords();
     const blacklist = await this.getBlacklist();
     const { artists: blacklistedArtists } = blacklist;
@@ -1512,12 +1593,27 @@ export class PersonalizationEngine {
         artwork: undefined,
       }));
 
+    const rotateItems = <T>(items: T[], poolCap: number): T[] => {
+      if (seed <= 0 || items.length <= 1) {
+        return items;
+      }
+      const poolSize = Math.min(items.length, poolCap);
+      const offset = seed % poolSize;
+      return [
+        ...items.slice(offset, poolSize),
+        ...items.slice(0, offset),
+        ...items.slice(poolSize),
+      ];
+    };
+
+    const orderedListens = rotateItems(rankedListens, Math.max(limit * 3, 12));
+
     const learnedSeeds: Track[] = [];
     const seenSignatures = new Set<string>();
     const seenSeedArtists = new Set<string>();
 
     const maxLearnedFirstPass = Math.max(1, Math.ceil(limit * 0.6));
-    for (const candidateTrack of rankedListens) {
+    for (const candidateTrack of orderedListens) {
       if (learnedSeeds.length >= maxLearnedFirstPass) {
         break;
       }
@@ -1540,7 +1636,10 @@ export class PersonalizationEngine {
       learnedSeeds.push(candidateTrack);
     }
 
-    const favoriteTracks = useFavoritesStore.getState().tracks;
+    const favoriteTracks = rotateItems(
+      useFavoritesStore.getState().tracks,
+      Math.max(limit * 3, 12),
+    );
     for (const favEntry of favoriteTracks) {
       if (learnedSeeds.length >= limit) {
         break;
@@ -1681,7 +1780,10 @@ export class PersonalizationEngine {
       learnedSeeds.push(artistSeedTrack);
     }
 
-    const favoriteAlbums = useFavoritesStore.getState().albums;
+    const favoriteAlbums = rotateItems(
+      useFavoritesStore.getState().albums ?? [],
+      Math.max(limit * 2, 10),
+    );
     for (const favAlbum of favoriteAlbums) {
       if (learnedSeeds.length >= limit) {
         break;
@@ -1727,7 +1829,7 @@ export class PersonalizationEngine {
       learnedSeeds.push(albumSeedTrack);
     }
 
-    for (const candidateTrack of rankedListens) {
+    for (const candidateTrack of orderedListens) {
       if (learnedSeeds.length >= limit) {
         break;
       }
@@ -2016,11 +2118,27 @@ export class PersonalizationEngine {
       let cooldownMultiplier = 1.0;
       if (listen?.lastPlayedAt) {
         const timeSincePlay = now - listen.lastPlayedAt;
-        if (timeSincePlay >= 0 && timeSincePlay < COOLDOWN_WINDOW_MS) {
-          cooldownMultiplier = Math.max(
-            0.35,
-            timeSincePlay / COOLDOWN_WINDOW_MS,
-          );
+        if (timeSincePlay >= 0 && timeSincePlay < SHORT_COOLDOWN_MS) {
+          cooldownMultiplier =
+            0.08 + (timeSincePlay / SHORT_COOLDOWN_MS) * 0.12;
+        } else if (
+          timeSincePlay >= SHORT_COOLDOWN_MS &&
+          timeSincePlay < MEDIUM_COOLDOWN_MS
+        ) {
+          cooldownMultiplier =
+            0.2 +
+            ((timeSincePlay - SHORT_COOLDOWN_MS) /
+              (MEDIUM_COOLDOWN_MS - SHORT_COOLDOWN_MS)) *
+              0.35;
+        } else if (
+          timeSincePlay >= MEDIUM_COOLDOWN_MS &&
+          timeSincePlay < COOLDOWN_WINDOW_MS
+        ) {
+          cooldownMultiplier =
+            0.55 +
+            ((timeSincePlay - MEDIUM_COOLDOWN_MS) /
+              (COOLDOWN_WINDOW_MS - MEDIUM_COOLDOWN_MS)) *
+              0.35;
         }
       }
 
@@ -2051,9 +2169,15 @@ export class PersonalizationEngine {
           );
         } else if (listen.playCount >= 4) {
           trackQualityMultiplier = Math.max(
-            0.62,
-            1 - (listen.playCount - 3) * 0.06,
+            0.42,
+            1 - (listen.playCount - 3) * 0.09,
           );
+        } else if (
+          completion >= 0.7 &&
+          listen.lastPlayedAt &&
+          now - listen.lastPlayedAt > 7 * MILLISECONDS_PER_DAY
+        ) {
+          trackQualityMultiplier = 1.2;
         } else if (completion >= 0.75) {
           trackQualityMultiplier =
             (1 +
@@ -2064,7 +2188,7 @@ export class PersonalizationEngine {
             overComp;
         }
       } else if (!listen && (affinity > 0.2 || isFavArtist)) {
-        trackQualityMultiplier = 1.18;
+        trackQualityMultiplier = 1.32;
       }
 
       const streakMultiplier = hasSkipStreak

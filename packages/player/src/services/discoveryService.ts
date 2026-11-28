@@ -11,16 +11,53 @@ import { discoveryHost } from './discoveryHost';
 import { eventBus } from './eventBus';
 import {
   isTrackBlacklistedByList,
+  normalizeTrackSignature,
   personalizationEngine,
+  type UserListenRecord,
 } from './personalizationEngine';
 import { providersHost } from './providersHost';
 
 const CONTEXT_SIZE = 10;
 const RECOMMENDATION_LIMIT = 5;
+const RECENT_PLAY_EXCLUSION_MS = 6 * 60 * 60 * 1000;
 
 const sessionTrackIds = new Set<string>();
+let autoplayRotationCounter = 0;
 let isFetching = false;
 let activeFetchPromise: Promise<Track[]> | null = null;
+
+const buildRecentlyPlayedSet = (
+  listens: UserListenRecord[],
+  now: number,
+): Set<string> => {
+  const recentSet = new Set<string>();
+  for (const record of listens) {
+    if (
+      record.lastPlayedAt > 0 &&
+      now - record.lastPlayedAt < RECENT_PLAY_EXCLUSION_MS
+    ) {
+      if (record.trackId) {
+        recentSet.add(record.trackId.toLowerCase().trim());
+      }
+      const signature = normalizeTrackSignature({
+        title: record.title,
+        artists: [{ name: record.artist }],
+      });
+      if (signature) {
+        recentSet.add(signature);
+      }
+    }
+  }
+  return recentSet;
+};
+
+const isTrackInRecentSet = (track: Track, recentSet: Set<string>): boolean => {
+  if (track.source?.id && recentSet.has(track.source.id.toLowerCase().trim())) {
+    return true;
+  }
+  const signature = normalizeTrackSignature(track);
+  return Boolean(signature && recentSet.has(signature));
+};
 
 const normalizeDiscoveryText = (value: string): string =>
   value
@@ -154,6 +191,7 @@ export const isTrackInSet = (track: Track, targetSet: Set<string>): boolean => {
 
 export const resetDiscoverySession = (): void => {
   sessionTrackIds.clear();
+  autoplayRotationCounter = 0;
 };
 
 const trackRefToTrack = (ref: TrackRef): Track => ({
@@ -179,14 +217,16 @@ export const getIntelligentAutoplayTracks = async (
   recordInSession = true,
 ): Promise<Track[]> => {
   try {
+    const rotationOffset = autoplayRotationCounter++;
     const [topArtists, topGenres, blacklist, seedTracks, listens] =
       await Promise.all([
         personalizationEngine.getTopArtists(),
         personalizationEngine.getTopGenres(5),
         personalizationEngine.getBlacklist(),
-        personalizationEngine.getSeedTracks(5),
+        personalizationEngine.getSeedTracks(6, rotationOffset),
         personalizationEngine.getListenRecords(),
       ]);
+    const recentlyPlayedSet = buildRecentlyPlayedSet(listens, Date.now());
 
     const metadataProviders = providersHost.list(
       'metadata',
@@ -259,8 +299,16 @@ export const getIntelligentAutoplayTracks = async (
       }
     }
 
-    if (provider.fetchArtistTopTracks) {
-      for (const topArtist of topArtists.slice(0, 3)) {
+    if (provider.fetchArtistTopTracks && topArtists.length > 0) {
+      const artistPool = topArtists.slice(0, 10);
+      const selectedTopArtists =
+        artistPool.length > 3
+          ? [
+              ...artistPool.slice(rotationOffset % artistPool.length),
+              ...artistPool.slice(0, rotationOffset % artistPool.length),
+            ].slice(0, 3)
+          : artistPool;
+      for (const topArtist of selectedTopArtists) {
         const artistId = resolveProviderArtistId(
           provider.id,
           topArtist.spotifyUri,
@@ -269,7 +317,7 @@ export const getIntelligentAutoplayTracks = async (
         if (artistId) {
           try {
             const tracks = await provider.fetchArtistTopTracks(artistId);
-            for (const trackRef of (tracks ?? []).slice(0, 3)) {
+            for (const trackRef of (tracks ?? []).slice(0, 4)) {
               candidates.push({
                 track: trackRefToTrack(trackRef),
                 source: 'topTracks',
@@ -354,7 +402,7 @@ export const getIntelligentAutoplayTracks = async (
       }
     }
 
-    const filtered = candidates.filter(({ track }) => {
+    const filteredBase = candidates.filter(({ track }) => {
       if (isAmateurOrCoverTrack(track)) {
         return false;
       }
@@ -383,6 +431,11 @@ export const getIntelligentAutoplayTracks = async (
       return true;
     });
 
+    const filteredFresh = filteredBase.filter(
+      ({ track }) => !isTrackInRecentSet(track, recentlyPlayedSet),
+    );
+    const filtered = filteredFresh.length > 0 ? filteredFresh : filteredBase;
+
     const variety =
       (useSettingsStore
         .getState()
@@ -394,6 +447,7 @@ export const getIntelligentAutoplayTracks = async (
       listens,
       blacklist,
       variety,
+      rotationOffset,
     );
 
     const chosen = ranked.slice(0, limit);
@@ -486,8 +540,9 @@ export const ensureUpcomingTracks = async (
             personalizationEngine.getListenRecords(),
             personalizationEngine.getBlacklist(),
           ]);
+          const recentlyPlayedSet = buildRecentlyPlayedSet(listens, Date.now());
 
-          const filteredRaw = rawRecommendations.filter((trackItem) => {
+          const filteredRawBase = rawRecommendations.filter((trackItem) => {
             if (isAmateurOrCoverTrack(trackItem)) {
               return false;
             }
@@ -502,6 +557,11 @@ export const ensureUpcomingTracks = async (
             }
             return true;
           });
+          const filteredRawFresh = filteredRawBase.filter(
+            (trackItem) => !isTrackInRecentSet(trackItem, recentlyPlayedSet),
+          );
+          const filteredRaw =
+            filteredRawFresh.length > 0 ? filteredRawFresh : filteredRawBase;
 
           if (filteredRaw.length > 0 && topArtists.length > 0) {
             const personalizedTracks = await getIntelligentAutoplayTracks(

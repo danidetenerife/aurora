@@ -3,7 +3,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMockCandidate } from '../test/builders/StreamingProviderBuilder';
 import { resetInMemoryTauriStore } from '../test/utils/inMemoryTauriStore';
 import { createMockTrack } from '../test/utils/mockTrack';
-import { initializeQueueStore, useQueueStore } from './queueStore';
+import {
+  initializeQueueStore,
+  resetShuffleHistory,
+  useQueueStore,
+} from './queueStore';
 import { useSettingsStore } from './settingsStore';
 import { useSoundStore } from './soundStore';
 
@@ -12,6 +16,7 @@ describe('useQueueStore', () => {
     const date = new Date(2025, 1, 1);
     vi.setSystemTime(date);
     resetInMemoryTauriStore();
+    resetShuffleHistory();
     useQueueStore.setState({
       items: [],
       currentIndex: 0,
@@ -381,25 +386,57 @@ describe('useQueueStore', () => {
       randomSpy.mockRestore();
     });
 
-    it('goToNext retries random selection until index changes', () => {
-      const randomSpy = vi
-        .spyOn(Math, 'random')
-        .mockReturnValueOnce(0.1)
-        .mockReturnValueOnce(0.8);
+    it('goToNext cycles through all tracks without repeating when shuffle is enabled', () => {
       useSettingsStore.setState({ values: { 'core.playback.shuffle': true } });
+      const visitedIndices = new Set<number>([
+        useQueueStore.getState().currentIndex,
+      ]);
+
       useQueueStore.getState().goToNext();
-      expect(useQueueStore.getState().currentIndex).toBe(2);
-      expect(randomSpy).toHaveBeenCalledTimes(2);
-      randomSpy.mockRestore();
+      visitedIndices.add(useQueueStore.getState().currentIndex);
+      useQueueStore.getState().goToNext();
+      visitedIndices.add(useQueueStore.getState().currentIndex);
+
+      expect(visitedIndices.size).toBe(3);
+      expect(useQueueStore.getState().getRemainingUnplayedCount()).toBe(0);
+
+      useQueueStore.getState().goToNext();
+      expect(useQueueStore.getState().currentIndex).not.toBe(
+        Array.from(visitedIndices)[2],
+      );
     });
 
     it('goToPrevious picks a different random index when shuffle is enabled', () => {
-      const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0.4);
+      const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0.6);
       useSettingsStore.setState({ values: { 'core.playback.shuffle': true } });
       useQueueStore.setState({ currentIndex: 2 });
       useQueueStore.getState().goToPrevious();
       expect(useQueueStore.getState().currentIndex).toBe(1);
       randomSpy.mockRestore();
+    });
+
+    it('removeTracksByArtist removes all tracks by that artist from the queue', () => {
+      useQueueStore.getState().playTracks([
+        {
+          ...createMockTrack('A1'),
+          artists: [{ name: 'Blocked Artist', roles: [] }],
+        },
+        {
+          ...createMockTrack('B1'),
+          artists: [{ name: 'Kept Artist', roles: [] }],
+        },
+        {
+          ...createMockTrack('A2'),
+          artists: [{ name: 'Blocked Artist', roles: [] }],
+        },
+      ]);
+
+      useQueueStore.getState().removeTracksByArtist('Blocked Artist');
+
+      const remaining = useQueueStore
+        .getState()
+        .items.map((item) => item.track.title);
+      expect(remaining).toEqual(['B1']);
     });
   });
 

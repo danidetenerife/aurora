@@ -553,7 +553,7 @@ export const initMediaSessionService = (): void => {
             const trackId =
               currentTrack.source?.id ||
               `${currentTrack.artists?.[0]?.name}-${currentTrack.title}`;
-            void personalizationEngine.blacklistTrack(trackId);
+            void personalizationEngine.blacklistTrack(trackId, currentTrack);
             useQueueStore.getState().dislikeTrack(currentTrack);
           }
           break;

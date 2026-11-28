@@ -193,6 +193,7 @@ export class P2PSyncService {
   private pushDebounceTimer: number | null = null;
   private profilePushTimer: number | null = null;
   private isPushingProfile = false;
+  private pendingProfilePush = false;
   private lastAppliedLibrary = '';
   private lastSyncFinishedAt = 0;
   private static readonly PUSH_DEBOUNCE_MS = 5000;
@@ -273,6 +274,10 @@ export class P2PSyncService {
     this.profilePushTimer = window.setTimeout(async () => {
       this.profilePushTimer = null;
       if (await this.isAutoSyncEnabled()) {
+        if (this.isSyncing) {
+          this.pendingProfilePush = true;
+          return;
+        }
         const provider = await this.getSyncProvider();
         if (provider === 'lan') {
           await this.pushListeningProfile();
@@ -1293,6 +1298,10 @@ export class P2PSyncService {
     } finally {
       this.isSyncing = false;
       this.isApplyingRemote = false;
+      if (this.pendingProfilePush) {
+        this.pendingProfilePush = false;
+        this.scheduleProfilePush();
+      }
     }
   }
 
@@ -1563,6 +1572,7 @@ export class P2PSyncService {
     }
     this.profilePushTimer = null;
     this.pushDebounceTimer = null;
+    this.pendingProfilePush = false;
     if (this.syncIntervalTimer) {
       clearInterval(this.syncIntervalTimer);
       this.syncIntervalTimer = null;

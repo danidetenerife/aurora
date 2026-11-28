@@ -14,6 +14,7 @@ import { Badge, Button, Loader } from '@aurora/ui';
 
 import { ConnectedTrackTable } from '../../../components/ConnectedTrackTable';
 import { MobileTrackPages } from '../../../components/MobileTrackPages';
+import { useBlacklist } from '../../../hooks/useBlacklist';
 import { useProviders } from '../../../hooks/useProviders';
 import { discoveryHost } from '../../../services/discoveryHost';
 import {
@@ -52,11 +53,11 @@ const selectArtistsForMix = (
   if (artists.length <= limit) {
     return artists;
   }
-  const anchorCount = Math.min(4, Math.ceil(limit * 0.4));
+  const anchorCount = Math.min(2, Math.ceil(limit * 0.25));
   const anchors = artists.slice(0, anchorCount);
-  const pool = artists.slice(anchorCount, Math.min(artists.length, 20));
+  const pool = artists.slice(anchorCount, Math.min(artists.length, 25));
   const picked: ArtistScore[] = [...anchors];
-  const offset = seed > 0 ? seed : Math.floor(Date.now() / (1000 * 60 * 30));
+  const offset = seed > 0 ? seed : Math.floor(Date.now() / (1000 * 60 * 5));
 
   for (let index = 0; index < pool.length && picked.length < limit; index++) {
     const candidate = pool[(index + offset) % pool.length];
@@ -108,7 +109,17 @@ const fetchTopTracksForArtists = async (
         return [];
       }
       const topTracks = await fetchTopTracks(artistId);
-      return topTracks.slice(0, 6).map((trackRef) => ({
+      const windowPool = topTracks.slice(0, 10);
+      const sliceOffset =
+        seed > 0 && windowPool.length > 6 ? seed % windowPool.length : 0;
+      const rotatedPool =
+        sliceOffset > 0
+          ? [
+              ...windowPool.slice(sliceOffset),
+              ...windowPool.slice(0, sliceOffset),
+            ]
+          : windowPool;
+      return rotatedPool.slice(0, 6).map((trackRef) => ({
         track: trackRefToTrack(trackRef),
         source: 'topTracks' as const,
       }));
@@ -187,9 +198,18 @@ const fetchRelatedArtistTracks = async (
   );
 };
 
+const rotateArrayBySeed = <T,>(items: T[], seed: number): T[] => {
+  if (seed <= 0 || items.length <= 1) {
+    return items;
+  }
+  const offset = seed % items.length;
+  return [...items.slice(offset), ...items.slice(0, offset)];
+};
+
 const fetchRadioRecommendations = async (
   seedTracks: Track[],
   variety = 0.6,
+  seed = 0,
 ): Promise<TaggedCandidate[]> => {
   try {
     const activeDiscoveryId = providersHost.getActive('discovery');
@@ -197,8 +217,9 @@ const fetchRadioRecommendations = async (
       return [];
     }
 
+    const rotatedSeeds = rotateArrayBySeed(seedTracks, seed);
     const recommendations = await discoveryHost.getRecommendations(
-      seedTracks.slice(0, 5),
+      rotatedSeeds.slice(0, 5),
       { variety, limit: 20 },
     );
 
@@ -216,6 +237,7 @@ const fetchSearchFallback = async (
   topArtists: ArtistScore[],
   topGenres: GenreScore[],
   seedTracks: Track[] = [],
+  seed = 0,
 ): Promise<TaggedCandidate[]> => {
   if (!provider) {
     return [];
@@ -229,22 +251,28 @@ const fetchSearchFallback = async (
     'Top Exitos',
     'Indie Espanol',
   ];
+  const rotatedArtists = rotateArrayBySeed(topArtists.slice(0, 12), seed);
+  const rotatedGenres = rotateArrayBySeed(topGenres, seed);
+  const rotatedSeedTracks = rotateArrayBySeed(seedTracks, seed);
+
   const unlinkedArtists = topArtists
     .slice(4, 14)
     .filter((artist) => !artist.spotifyUri)
     .slice(0, 3)
     .map((artist) => artist.name);
 
-  const seedTrackQueries = seedTracks
+  const seedTrackQueries = rotatedSeedTracks
     .slice(0, 3)
     .map((track) => `${track.artists?.[0]?.name ?? ''} ${track.title}`.trim())
     .filter((query) => query.length > 0);
 
   const learnedQueries = Array.from(
     new Set([
-      ...topArtists.slice(0, 4).map((artist) => artist.name),
+      ...rotatedArtists.slice(0, 4).map((artist) => artist.name),
       ...unlinkedArtists,
-      ...topGenres.slice(0, 3).map((genreScore) => `${genreScore.genre} mix`),
+      ...rotatedGenres
+        .slice(0, 3)
+        .map((genreScore) => `${genreScore.genre} mix`),
       ...seedTrackQueries,
     ]),
   ).filter((query) => query.trim().length > 0);
@@ -287,6 +315,13 @@ export const PersonalizedMixWidget: FC = () => {
   const [visibleTracks, setVisibleTracks] = useState<Track[]>();
   const [topGenres, setTopGenres] = useState<GenreScore[]>([]);
   const [refreshNonce, setRefreshNonce] = useState(0);
+  const [sessionMountSeed] = useState(() =>
+    process.env.NODE_ENV === 'test'
+      ? 0
+      : Math.floor(Date.now() / (1000 * 60 * 5)),
+  );
+  const effectiveSeed = refreshNonce > 0 ? refreshNonce : sessionMountSeed;
+  const blacklistState = useBlacklist();
   const discoveryVariety = useSettingsStore(
     (state) =>
       (state.getValue('core.playback.discoveryVariety') as number) ?? 0.5,
@@ -344,7 +379,7 @@ export const PersonalizedMixWidget: FC = () => {
       activeProviderId,
       activeDiscoveryId,
       discoveryVariety,
-      refreshNonce,
+      effectiveSeed,
     ],
     enabled: metadataProviders.length > 0,
     refetchOnWindowFocus: false,
@@ -353,7 +388,10 @@ export const PersonalizedMixWidget: FC = () => {
       const topArtists = await personalizationEngine.getTopArtists();
       const fetchedGenres = await personalizationEngine.getTopGenres(5);
       setTopGenres(fetchedGenres);
-      const seedTracks = await personalizationEngine.getSeedTracks(6);
+      const seedTracks = await personalizationEngine.getSeedTracks(
+        8,
+        effectiveSeed,
+      );
       const listens = await personalizationEngine.getListenRecords();
       const blacklist = await personalizationEngine.getBlacklist();
 
@@ -377,7 +415,7 @@ export const PersonalizedMixWidget: FC = () => {
               metadataProvider,
               eligibleArtists,
               10,
-              refreshNonce,
+              effectiveSeed,
             )
           : Promise.resolve([]),
 
@@ -386,12 +424,16 @@ export const PersonalizedMixWidget: FC = () => {
               metadataProvider,
               eligibleArtists,
               6,
-              refreshNonce,
+              effectiveSeed,
             )
           : Promise.resolve([]),
 
         seedTracks.length > 0
-          ? fetchRadioRecommendations(seedTracks, discoveryVariety)
+          ? fetchRadioRecommendations(
+              seedTracks,
+              discoveryVariety,
+              effectiveSeed,
+            )
           : Promise.resolve([]),
 
         fetchSearchFallback(
@@ -399,6 +441,7 @@ export const PersonalizedMixWidget: FC = () => {
           topArtists,
           fetchedGenres,
           seedTracks,
+          effectiveSeed,
         ),
       ]);
 
@@ -414,6 +457,7 @@ export const PersonalizedMixWidget: FC = () => {
               topArtists,
               fetchedGenres,
               seedTracks,
+              effectiveSeed,
             );
             if (fallbackResults.length > 0) {
               allCandidates = fallbackResults;
@@ -433,25 +477,33 @@ export const PersonalizedMixWidget: FC = () => {
         listens,
         blacklist,
         discoveryVariety,
-        refreshNonce,
+        effectiveSeed,
       );
     },
     staleTime: 60 * 1000,
   });
 
+  const renderedTracks = useMemo(
+    () =>
+      visibleTracks?.filter(
+        (track) => !isTrackBlacklistedByList(track, blacklistState),
+      ),
+    [visibleTracks, blacklistState],
+  );
+
   const [page, setPage] = useState(0);
   const pageSize = 10;
   const totalPages = Math.max(
     1,
-    Math.ceil((visibleTracks?.length ?? 0) / pageSize),
+    Math.ceil((renderedTracks?.length ?? 0) / pageSize),
   );
 
   const paginatedTracks = useMemo(() => {
-    if (!visibleTracks) {
+    if (!renderedTracks) {
       return [];
     }
-    return visibleTracks.slice(page * pageSize, (page + 1) * pageSize);
-  }, [visibleTracks, page]);
+    return renderedTracks.slice(page * pageSize, (page + 1) * pageSize);
+  }, [renderedTracks, page]);
 
   useEffect(() => {
     if (tracks !== undefined && !isFetching) {
@@ -470,8 +522,8 @@ export const PersonalizedMixWidget: FC = () => {
   };
 
   if (
-    visibleTracks !== undefined &&
-    visibleTracks.length === 0 &&
+    renderedTracks !== undefined &&
+    renderedTracks.length === 0 &&
     !isLoading &&
     !isFetching
   ) {
@@ -563,20 +615,20 @@ export const PersonalizedMixWidget: FC = () => {
         </p>
       )}
 
-      {visibleTracks === undefined && (isLoading || isFetching) ? (
+      {renderedTracks === undefined && (isLoading || isFetching) ? (
         <div className="flex items-center justify-center p-8">
           <Loader data-testid="dashboard-personalized-loader" size="lg" />
         </div>
       ) : isCapacitorEnvironment() ? (
         <MobileTrackPages
-          tracks={visibleTracks ?? []}
+          tracks={renderedTracks ?? []}
           pageSize={10}
           variant="queue"
         />
       ) : (
         <ConnectedTrackTable
           tracks={paginatedTracks}
-          playbackTracks={visibleTracks ?? []}
+          playbackTracks={renderedTracks ?? []}
           features={{ filterable: false, playAll: true, addAllToQueue: true }}
           display={{ displayDuration: false }}
         />

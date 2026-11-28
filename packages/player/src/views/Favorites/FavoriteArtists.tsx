@@ -10,6 +10,7 @@ import { MobileItemPages } from '../../components/MobileItemPages';
 import { isCapacitorEnvironment } from '../../services/universalStore';
 import { useFavoritesStore } from '../../stores/favoritesStore';
 import { sortByAddedAtDesc } from '../../utils/sort';
+import { MobileFavoritesTabs } from './MobileFavoritesTabs';
 import { useArtistCardImage } from './useArtistCardImage';
 
 type ArtistCardProps = {
@@ -96,6 +97,7 @@ export const FavoriteArtists: FC = () => {
         isCapacitorEnvironment() ? { root: 'aurora-mobile-library' } : undefined
       }
     >
+      <MobileFavoritesTabs activeTab="artists" />
       {sortedArtists.length === 0 ? (
         <EmptyState
           icon={<User size={48} />}

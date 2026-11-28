@@ -17,6 +17,11 @@ import { useSoundStore } from './soundStore';
 
 const QUEUE_FILE = 'queue.json';
 const store = createUniversalStore(QUEUE_FILE);
+const playedItemIds = new Set<string>();
+
+export const resetShuffleHistory = (): void => {
+  playedItemIds.clear();
+};
 
 type QueueStore = Queue & {
   isLoading: boolean;
@@ -29,6 +34,7 @@ type QueueStore = Queue & {
   removeByIds: (ids: string[]) => void;
   removeByIndices: (indices: number[]) => void;
   dislikeTrack: (track: Track) => void;
+  removeTracksByArtist: (artistName: string) => void;
   clearQueue: () => void;
   reorder: (fromIndex: number, toIndex: number) => void;
   updateItemState: (id: string, updates: Partial<QueueItem>) => void;
@@ -41,6 +47,7 @@ type QueueStore = Queue & {
   goToId: (id: string) => void;
   getCurrentItem: () => QueueItem | undefined;
   getItemById: (id: string) => QueueItem | undefined;
+  getRemainingUnplayedCount: () => number;
 };
 
 const createQueueItem = (track: Track): QueueItem => ({
@@ -107,7 +114,7 @@ const getDirectionalIndex = (
   }
 
   if (shuffleEnabled) {
-    return getShuffledIndex(items.length, currentIndex);
+    return getShuffledIndex(items, currentIndex);
   }
 
   if (direction === 'forward') {
@@ -124,17 +131,37 @@ const getDirectionalIndex = (
   return repeatMode === 'all' ? items.length - 1 : currentIndex;
 };
 
-const getShuffledIndex = (length: number, currentIndex: number): number => {
-  if (length <= 1) {
+const getShuffledIndex = (items: QueueItem[], currentIndex: number): number => {
+  if (items.length <= 1) {
     return currentIndex;
   }
 
-  let nextIndex = currentIndex;
-  while (nextIndex === currentIndex) {
-    nextIndex = Math.floor(Math.random() * length);
+  const currentItem = items[currentIndex];
+  if (currentItem) {
+    playedItemIds.add(currentItem.id);
   }
 
-  return nextIndex;
+  let availableIndices = items
+    .map((item, index) => ({ item, index }))
+    .filter(
+      ({ item, index }) =>
+        index !== currentIndex && !playedItemIds.has(item.id),
+    )
+    .map(({ index }) => index);
+
+  if (availableIndices.length === 0) {
+    playedItemIds.clear();
+    if (currentItem) {
+      playedItemIds.add(currentItem.id);
+    }
+    availableIndices = items
+      .map((_, index) => index)
+      .filter((index) => index !== currentIndex);
+  }
+
+  const picked =
+    availableIndices[Math.floor(Math.random() * availableIndices.length)];
+  return picked ?? currentIndex;
 };
 
 const emitSkip = (): void => {
@@ -226,6 +253,7 @@ export const useQueueStore = create<QueueStore>((set, get) => ({
       emitSkip();
     }
     const newItems = tracks.map(createQueueItem);
+    playedItemIds.clear();
     useSoundStore.getState().stop();
     set({
       items: newItems,
@@ -367,8 +395,75 @@ export const useQueueStore = create<QueueStore>((set, get) => ({
     );
   }),
 
+  removeTracksByArtist: withPersistence((artistName: string) => {
+    const normalizedTarget = normalizeQueueText(artistName);
+    if (!normalizedTarget) {
+      return;
+    }
+    const state = get();
+    const matchingIndices: number[] = [];
+    state.items.forEach((item, index) => {
+      const hasArtist = (item.track.artists ?? []).some(
+        (artistEntry) =>
+          normalizeQueueText(artistEntry.name) === normalizedTarget,
+      );
+      if (hasArtist) {
+        matchingIndices.push(index);
+      }
+    });
+
+    if (matchingIndices.length === 0) {
+      return;
+    }
+
+    const currentDisliked = matchingIndices.includes(state.currentIndex);
+    if (currentDisliked) {
+      emitSkip();
+      useSoundStore.getState().stop();
+    }
+
+    const repeatMode = (getSetting('core.playback.repeat') as string) ?? 'off';
+    const shuffleEnabled =
+      (getSetting('core.playback.shuffle') as boolean) ?? false;
+
+    set(
+      produce((draft: QueueStore) => {
+        const indicesSet = new Set(matchingIndices);
+        const removedBeforeCurrent = matchingIndices.filter(
+          (idx) => idx < draft.currentIndex,
+        ).length;
+
+        draft.items = draft.items.filter((_, idx) => !indicesSet.has(idx));
+
+        if (draft.items.length === 0) {
+          draft.currentIndex = 0;
+          return;
+        }
+
+        if (currentDisliked && shuffleEnabled && draft.items.length > 1) {
+          draft.currentIndex = Math.floor(Math.random() * draft.items.length);
+          return;
+        }
+
+        const adjustedIndex = Math.max(
+          0,
+          draft.currentIndex - removedBeforeCurrent,
+        );
+        if (adjustedIndex >= draft.items.length) {
+          draft.currentIndex =
+            currentDisliked && repeatMode === 'all'
+              ? 0
+              : Math.max(0, draft.items.length - 1);
+        } else {
+          draft.currentIndex = adjustedIndex;
+        }
+      }),
+    );
+  }),
+
   clearQueue: withPersistence(() => {
     const itemCount = get().items.length;
+    playedItemIds.clear();
     set({ items: [], currentIndex: 0 });
     useSoundStore.getState().stop();
     Logger.queue.info(`Cleared queue (${itemCount} items removed)`);
@@ -525,6 +620,20 @@ export const useQueueStore = create<QueueStore>((set, get) => ({
 
   getItemById: (id: string) => {
     return get().items.find((item) => item.id === id);
+  },
+
+  getRemainingUnplayedCount: () => {
+    const { items, currentIndex } = get();
+    if (items.length <= 1) {
+      return 0;
+    }
+    const currentId = items[currentIndex]?.id;
+    return items.filter(
+      (item, index) =>
+        index !== currentIndex &&
+        item.id !== currentId &&
+        !playedItemIds.has(item.id),
+    ).length;
   },
 }));
 

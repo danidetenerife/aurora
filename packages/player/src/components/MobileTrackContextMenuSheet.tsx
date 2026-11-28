@@ -19,12 +19,13 @@ import { FC, useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@aurora/i18n';
-import { pickArtwork } from '@aurora/model';
+import { pickArtwork, type AlbumRef } from '@aurora/model';
 import { Button, Input } from '@aurora/ui';
 
 import { useTrackActions } from '../hooks/useTrackActions';
 import { personalizationEngine } from '../services/personalizationEngine';
 import { isCapacitorEnvironment } from '../services/universalStore';
+import { useFavoritesStore } from '../stores/favoritesStore';
 import { useMobilePlayerStore } from '../stores/mobilePlayerStore';
 import { usePlaylistStore } from '../stores/playlistStore';
 import { useProvidersStore } from '../stores/providersStore';
@@ -64,6 +65,50 @@ export const MobileTrackContextMenuSheet: FC = () => {
     ? trackActions.isFavorite(activeContextTrack)
     : false;
 
+  const fallbackProvider =
+    activeContextTrack?.album?.source?.provider ||
+    activeContextTrack?.source?.provider ||
+    useProvidersStore.getState().getActive('metadata') ||
+    'spotify';
+
+  const resolvedAlbum: AlbumRef | null =
+    activeContextTrack?.album &&
+    (activeContextTrack.album.source?.id || activeContextTrack.album.title)
+      ? {
+          ...activeContextTrack.album,
+          source: activeContextTrack.album.source?.id
+            ? activeContextTrack.album.source
+            : {
+                provider: fallbackProvider,
+                id: activeContextTrack.album.title,
+              },
+          artists: activeContextTrack.album.artists?.length
+            ? activeContextTrack.album.artists
+            : activeContextTrack.artists?.map((artistCredit) => ({
+                name: artistCredit.name,
+                source: artistCredit.source ?? {
+                  provider: fallbackProvider,
+                  id: artistCredit.name,
+                },
+              })),
+          artwork: activeContextTrack.album.artwork?.items?.length
+            ? activeContextTrack.album.artwork
+            : activeContextTrack.artwork,
+        }
+      : null;
+
+  const isAlbumFavorite = useFavoritesStore((state) =>
+    resolvedAlbum
+      ? state.albums.some(
+          (entry) =>
+            entry.ref.source.provider === resolvedAlbum.source.provider &&
+            entry.ref.source.id === resolvedAlbum.source.id,
+        )
+      : false,
+  );
+  const addAlbum = useFavoritesStore((state) => state.addAlbum);
+  const removeAlbum = useFavoritesStore((state) => state.removeAlbum);
+
   const matchingPlaylistItem =
     currentPlaylist && activeContextTrack
       ? currentPlaylist.items.find(
@@ -94,13 +139,13 @@ export const MobileTrackContextMenuSheet: FC = () => {
   const handleBlacklistTrack = () => {
     const trackId =
       track.source?.id || `${track.artists?.[0]?.name}-${track.title}`;
-    void personalizationEngine.blacklistTrack(trackId);
+    void personalizationEngine.blacklistTrack(trackId, track);
     useQueueStore.getState().dislikeTrack(track);
     toast.success(t('actions.trackBlacklisted'), {
       action: {
         label: tCommon('actions.undo'),
         onClick: () => {
-          void personalizationEngine.unblacklistTrack(trackId);
+          void personalizationEngine.unblacklistTrack(trackId, track);
         },
       },
     });
@@ -113,7 +158,7 @@ export const MobileTrackContextMenuSheet: FC = () => {
       return;
     }
     void personalizationEngine.blacklistArtist(artistName);
-    useQueueStore.getState().dislikeTrack(track);
+    useQueueStore.getState().removeTracksByArtist(artistName);
     toast.success(t('actions.artistBlacklisted'), {
       action: {
         label: tCommon('actions.undo'),
@@ -136,6 +181,26 @@ export const MobileTrackContextMenuSheet: FC = () => {
     } else {
       toast.success(
         t('actions.addedToFavorites', { defaultValue: 'Añadida a favoritos' }),
+      );
+    }
+    handleDismiss();
+  };
+
+  const handleToggleAlbumFavorite = () => {
+    if (!resolvedAlbum) {
+      return;
+    }
+    if (isAlbumFavorite) {
+      void removeAlbum(resolvedAlbum.source);
+      toast.success(
+        t('actions.removedFromFavorites', {
+          defaultValue: 'Eliminado de favoritos',
+        }),
+      );
+    } else {
+      void addAlbum(resolvedAlbum);
+      toast.success(
+        t('actions.addedToFavorites', { defaultValue: 'Añadido a favoritos' }),
       );
     }
     handleDismiss();
@@ -442,8 +507,34 @@ export const MobileTrackContextMenuSheet: FC = () => {
                 </button>
               )}
 
+              {resolvedAlbum && (
+                <button
+                  type="button"
+                  onClick={handleToggleAlbumFavorite}
+                  className="hover:bg-card flex cursor-pointer items-center gap-3.5 rounded-xl px-3 py-3 text-left transition-all active:scale-[0.98]"
+                  data-testid="mobile-sheet-toggle-favorite-album"
+                >
+                  <Heart
+                    className={
+                      isAlbumFavorite
+                        ? 'fill-accent-red text-accent-red size-5'
+                        : 'text-foreground size-5'
+                    }
+                  />
+                  <span className="text-foreground text-sm font-semibold">
+                    {isAlbumFavorite
+                      ? t('actions.removeAlbumFromFavorites', {
+                          defaultValue: 'Eliminar álbum de favoritos',
+                        })
+                      : t('actions.addAlbumToFavorites', {
+                          defaultValue: 'Añadir álbum a favoritos',
+                        })}
+                  </span>
+                </button>
+              )}
+
               {/* Go to Album */}
-              {track.album?.source?.id && (
+              {resolvedAlbum && (
                 <button
                   type="button"
                   onClick={handleGoToAlbum}
@@ -452,7 +543,7 @@ export const MobileTrackContextMenuSheet: FC = () => {
                 >
                   <Disc className="text-foreground size-5" />
                   <span className="text-foreground text-sm font-semibold">
-                    Ver álbum ({track.album.title})
+                    Ver álbum ({resolvedAlbum.title})
                   </span>
                 </button>
               )}

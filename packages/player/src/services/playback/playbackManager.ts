@@ -109,10 +109,17 @@ export class PlaybackManager {
 
     const { items, currentIndex } = useQueueStore.getState();
     const isLastTrack = currentIndex >= items.length - 1;
+    const shuffleEnabled =
+      (getSetting('core.playback.shuffle') as boolean) ?? false;
     const isDiscoveryEnabled =
       (getSetting('core.playback.discovery') as boolean) ?? true;
+    const shouldFetchDiscovery =
+      isDiscoveryEnabled &&
+      ((!shuffleEnabled && isLastTrack) ||
+        (shuffleEnabled &&
+          useQueueStore.getState().getRemainingUnplayedCount() <= 1));
 
-    if (isLastTrack && isDiscoveryEnabled) {
+    if (shouldFetchDiscovery) {
       await ensureUpcomingTracks(true);
       if (useQueueStore.getState().getCurrentItem()?.id !== item.id) {
         return;

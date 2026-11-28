@@ -1,6 +1,8 @@
 import { personalizationEngine } from '../services/personalizationEngine';
 import { usePlaylistStore } from '../stores/playlistStore';
+import { useQueueStore } from '../stores/queueStore';
 import { PlaylistBuilder } from '../test/builders/PlaylistBuilder';
+import { createMockTrack } from '../test/utils/mockTrack';
 import { ConnectedTrackContextMenuWrapper as Wrapper } from './ConnectedTrackContextMenu.test-wrapper';
 
 vi.mock(
@@ -104,14 +106,33 @@ describe('ConnectedTrackContextMenu', () => {
       expect(Wrapper.dislikeAction.element).toBeInTheDocument();
       await Wrapper.dislikeAction.click();
 
-      expect(blacklistTrackSpy).toHaveBeenCalledWith('t1');
+      expect(blacklistTrackSpy).toHaveBeenCalledWith(
+        't1',
+        expect.objectContaining({ title: 'Test Track' }),
+      );
     });
 
-    it('blacklists the artist when clicking blacklist artist action', async () => {
+    it('blacklists the artist and removes all tracks by that artist from the queue', async () => {
       const blacklistArtistSpy = vi.spyOn(
         personalizationEngine,
         'blacklistArtist',
       );
+      useQueueStore.setState({ items: [], currentIndex: 0 });
+      useQueueStore.getState().addToQueue([
+        {
+          ...createMockTrack('Song One'),
+          artists: [{ name: 'Test Artist', roles: [] }],
+        },
+        {
+          ...createMockTrack('Song Two'),
+          artists: [{ name: 'Other Artist', roles: [] }],
+        },
+        {
+          ...createMockTrack('Song Three'),
+          artists: [{ name: 'Test Artist', roles: [] }],
+        },
+      ]);
+
       Wrapper.mount();
       await Wrapper.open();
 
@@ -119,6 +140,10 @@ describe('ConnectedTrackContextMenu', () => {
       await Wrapper.blacklistArtistAction.click();
 
       expect(blacklistArtistSpy).toHaveBeenCalledWith('Test Artist');
+      const remainingArtists = useQueueStore
+        .getState()
+        .items.map((item) => item.track.artists[0]?.name);
+      expect(remainingArtists).toEqual(['Other Artist']);
     });
   });
 });

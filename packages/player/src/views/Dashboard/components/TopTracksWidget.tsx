@@ -5,16 +5,22 @@ import { Loader } from '@aurora/ui';
 
 import { ConnectedTrackTable } from '../../../components/ConnectedTrackTable';
 import { MobileTrackPages } from '../../../components/MobileTrackPages';
+import { useBlacklist } from '../../../hooks/useBlacklist';
+import { isTrackBlacklistedByList } from '../../../services/personalizationEngine';
 import { isCapacitorEnvironment } from '../../../services/universalStore';
 import { useDashboardTopTracks } from '../hooks/useDashboardData';
 
 export const TopTracksWidget: FC = () => {
   const { t } = useTranslation('dashboard');
   const { data: results, isLoading } = useDashboardTopTracks();
+  const blacklist = useBlacklist();
 
   const tracks = useMemo(
-    () => results?.flatMap((result) => result.items) ?? [],
-    [results],
+    () =>
+      (results?.flatMap((result) => result.items) ?? []).filter(
+        (track) => !isTrackBlacklistedByList(track, blacklist),
+      ),
+    [results, blacklist],
   );
 
   return (
