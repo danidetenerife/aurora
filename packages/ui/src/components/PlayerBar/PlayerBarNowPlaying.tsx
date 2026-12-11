@@ -23,9 +23,12 @@ export const PlayerBarNowPlaying: FC<PlayerBarNowPlayingProps> = ({
   onArtistClick,
 }) => (
   <div
-    className={cn('flex min-w-0 flex-1 items-center gap-2 sm:gap-3', className)}
+    className={cn(
+      'flex min-w-0 flex-1 items-center gap-3 sm:gap-3.5',
+      className,
+    )}
   >
-    <div className="border-border bg-background-secondary size-9 shrink-0 overflow-hidden rounded-md border-(length:--border-width) sm:size-12">
+    <div className="bg-background-tertiary relative size-11 shrink-0 overflow-hidden rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.4)] ring-1 ring-white/10 sm:size-13">
       {coverUrl ? (
         <img
           src={coverUrl}
@@ -38,14 +41,14 @@ export const PlayerBarNowPlaying: FC<PlayerBarNowPlayingProps> = ({
           className="text-foreground-secondary flex size-full items-center justify-center"
           data-testid="player-now-playing-placeholder"
         >
-          <Music2 size={16} />
+          <Music2 size={18} />
         </div>
       )}
     </div>
     <div className="min-w-0 flex-1">
       <div
         className={cn(
-          'text-foreground text-xs leading-tight font-bold break-words sm:text-sm',
+          'text-foreground truncate text-sm leading-tight font-semibold',
           {
             'cursor-pointer hover:underline': onTitleClick,
           },
@@ -58,9 +61,10 @@ export const PlayerBarNowPlaying: FC<PlayerBarNowPlayingProps> = ({
       {artist ? (
         <div
           className={cn(
-            'text-foreground-secondary mt-0.5 text-[11px] leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal sm:text-xs',
+            'text-foreground-secondary mt-0.5 truncate text-xs leading-tight',
             {
-              'cursor-pointer hover:underline': onArtistClick,
+              'hover:text-foreground cursor-pointer hover:underline':
+                onArtistClick,
             },
           )}
           data-testid="player-now-playing-artist"

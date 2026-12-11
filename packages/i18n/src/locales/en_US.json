@@ -264,10 +264,29 @@
   "dashboard": {
     "all": "All",
     "refresh": "Refresh recommendations",
+    "refreshShort": "Refresh",
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "hero": {
+      "subtitle": "Discover new music tuned to your taste without repeating your favorites.",
+      "playDiscovery": "Start discovery",
+      "resumeListening": "Continue listening",
+      "quickAccess": "Quick access"
+    },
     "personalizedMix": {
       "title": "Recommended for you",
       "badge": "Learning from your tastes",
-      "description": "Recommendations learn from your listening, skips and favorites across your synced devices."
+      "description": "Recommendations learn from your listening, skips and favorites across your synced devices.",
+      "excludeFavorites": "Skip favorites",
+      "includeFavorites": "Include favorites",
+      "freshTag": "Fresh",
+      "playMix": "Play mix",
+      "emptyTitle": "Could not load recommendations right now",
+      "emptyDescription": "Check your connection or try again to generate a fresh mix.",
+      "retry": "Try again"
     },
     "title": "Dashboard",
     "empty-state": "Welcome to Aurora",

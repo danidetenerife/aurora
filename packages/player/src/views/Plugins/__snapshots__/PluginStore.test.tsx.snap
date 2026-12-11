@@ -316,7 +316,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
               <span
                 class="cursor-text text-xs select-all"
               >
-                v1.48.82 (d447acc)
+                v1.48.83 (2468a19)
               </span>
             </div>
           </div>
@@ -325,7 +325,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
           class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
         >
           <div
-            class="bg-background relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start px-6 pt-6"
+            class="relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start bg-transparent px-5 pt-5 sm:px-7 sm:pt-6"
           >
             <h1
               class="mb-6 flex w-full flex-0 flex-row text-center text-3xl font-bold"

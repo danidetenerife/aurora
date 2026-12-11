@@ -35,7 +35,7 @@
   },
   "navigation": {
     "explore": "Explorar",
-    "dashboard": "Panel",
+    "dashboard": "Inicio",
     "collection": "Colección",
     "favoriteAlbums": "Álbumes favoritos",
     "favoriteTracks": "Canciones favoritas",
@@ -264,10 +264,29 @@
   "dashboard": {
     "all": "Todo",
     "refresh": "Actualizar recomendaciones",
+    "refreshShort": "Actualizar",
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "hero": {
+      "subtitle": "Descubre música nueva afinada a tu oído sin repetir siempre tus favoritas.",
+      "playDiscovery": "Iniciar descubrimiento",
+      "resumeListening": "Seguir escuchando",
+      "quickAccess": "Acceso rápido"
+    },
     "personalizedMix": {
       "title": "Recomendado para ti",
       "badge": "Algoritmo adaptativo",
-      "description": "Las recomendaciones aprenden de tus escuchas, saltos y favoritos en tus dispositivos sincronizados."
+      "description": "Las recomendaciones aprenden de tus escuchas, saltos y favoritos en tus dispositivos sincronizados.",
+      "excludeFavorites": "Sin favoritas",
+      "includeFavorites": "Incluir favoritas",
+      "freshTag": "Nuevo",
+      "playMix": "Reproducir mix",
+      "emptyTitle": "No se pudieron cargar recomendaciones ahora mismo",
+      "emptyDescription": "Comprueba la conexión o vuelve a intentarlo para generar un mix nuevo.",
+      "retry": "Reintentar"
     },
     "title": "Panel",
     "empty-state": "No hay datos disponibles",

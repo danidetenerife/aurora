@@ -2,12 +2,12 @@ import { createRootRoute, Outlet } from '@tanstack/react-router';
 import {
   CableIcon,
   ChevronDown,
-  DiscIcon,
-  GaugeIcon,
+  Disc3Icon,
+  HeartIcon,
   HistoryIcon,
+  HomeIcon,
   ListMusicIcon,
   Mic2Icon,
-  MusicIcon,
   SettingsIcon,
   UserIcon,
   X,
@@ -48,6 +48,7 @@ import { useAccountModalStore } from '../stores/accountModalStore';
 import { useLayoutStore } from '../stores/layoutStore';
 import { useMobilePlayerStore } from '../stores/mobilePlayerStore';
 import { useNotificationStore } from '../stores/notificationStore';
+import { useQueueStore } from '../stores/queueStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
 import { useStartupStore } from '../stores/startupStore';
 import { useUpdaterStore } from '../stores/updaterStore';
@@ -75,6 +76,7 @@ const DesktopMobileRootComponent = () => {
   } = useLayoutStore();
   const openSettings = useSettingsModalStore((state) => state.open);
   const isStartingUp = useStartupStore((state) => state.isStartingUp);
+  const queueCount = useQueueStore((state) => state.items.length);
   useEffect(() => {
     const handleBack = (event: Event) => {
       if (useMobilePlayerStore.getState().activeContextTrack) {
@@ -163,55 +165,78 @@ const DesktopMobileRootComponent = () => {
             isCollapsed={leftSidebar.isCollapsed}
             onWidthChange={setLeftSidebarWidth}
             onToggle={toggleLeftSidebar}
+            headerTitle={
+              <span className="text-foreground-secondary text-xs font-semibold tracking-wide">
+                Tu espacio
+              </span>
+            }
           >
             <SidebarNavigation isCompact={leftSidebar.isCollapsed}>
-              <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
-                <SidebarNavigationItem
-                  to="/dashboard"
-                  icon={<GaugeIcon />}
-                  label={t('dashboard')}
-                />
-                <SidebarNavigationItem
-                  to="/favorites/albums"
-                  icon={<DiscIcon />}
-                  label={t('favoriteAlbums')}
-                />
-                <SidebarNavigationItem
-                  to="/favorites/tracks"
-                  icon={<MusicIcon />}
-                  label={t('favoriteTracks')}
-                />
-                <SidebarNavigationItem
-                  to="/favorites/artists"
-                  icon={<UserIcon />}
-                  label={t('favoriteArtists')}
-                />
-                <SidebarNavigationItem
-                  to="/playlists"
-                  icon={<ListMusicIcon />}
-                  label={t('playlists')}
-                />
-                <SidebarNavigationItem
-                  to="/podcasts"
-                  icon={<Mic2Icon />}
-                  label="Podcasts"
-                />
-                <SidebarNavigationItem
-                  to="/history"
-                  icon={<HistoryIcon />}
-                  label={t('history')}
-                />
+              <div className="flex flex-1 flex-col gap-4 overflow-y-auto pr-0.5">
+                <div className="flex flex-col gap-1">
+                  {!leftSidebar.isCollapsed && (
+                    <span className="text-foreground-secondary/75 px-2.5 pb-1 text-[11px] font-semibold">
+                      Descubrir
+                    </span>
+                  )}
+                  <SidebarNavigationItem
+                    to="/dashboard"
+                    icon={<HomeIcon size={18} />}
+                    label={t('dashboard')}
+                  />
+                  <SidebarNavigationItem
+                    to="/podcasts"
+                    icon={<Mic2Icon size={18} />}
+                    label="Podcasts"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  {!leftSidebar.isCollapsed && (
+                    <span className="text-foreground-secondary/75 px-2.5 pb-1 text-[11px] font-semibold">
+                      Biblioteca
+                    </span>
+                  )}
+                  <SidebarNavigationItem
+                    to="/favorites/tracks"
+                    icon={<HeartIcon size={18} />}
+                    label={t('favoriteTracks')}
+                  />
+                  <SidebarNavigationItem
+                    to="/favorites/albums"
+                    icon={<Disc3Icon size={18} />}
+                    label={t('favoriteAlbums')}
+                  />
+                  <SidebarNavigationItem
+                    to="/favorites/artists"
+                    icon={<UserIcon size={18} />}
+                    label={t('favoriteArtists')}
+                  />
+                  <SidebarNavigationItem
+                    to="/playlists"
+                    icon={<ListMusicIcon size={18} />}
+                    label={t('playlists')}
+                  />
+                  <SidebarNavigationItem
+                    to="/history"
+                    icon={<HistoryIcon size={18} />}
+                    label={t('history')}
+                  />
+                </div>
+              </div>
+
+              <div className="mt-2 flex flex-col gap-1 border-t border-white/[0.06] pt-2.5">
                 <SidebarNavigationItem
                   to="/sources"
-                  icon={<CableIcon />}
+                  icon={<CableIcon size={18} />}
                   label={t('sources')}
                 />
+                <SidebarNavigationItem
+                  icon={<SettingsIcon size={18} />}
+                  label={tPrefs('title')}
+                  onClick={() => openSettings()}
+                />
               </div>
-              <SidebarNavigationItem
-                icon={<SettingsIcon />}
-                label={tPrefs('title')}
-                onClick={() => openSettings()}
-              />
             </SidebarNavigation>
           </PlayerWorkspace.LeftSidebar>
 
@@ -225,6 +250,18 @@ const DesktopMobileRootComponent = () => {
             isCollapsed={rightSidebar.isCollapsed}
             onWidthChange={setRightSidebarWidth}
             onToggle={toggleRightSidebar}
+            headerTitle={
+              <div className="flex items-center gap-2">
+                <span className="text-foreground text-sm font-semibold">
+                  {t('queue', { defaultValue: 'Cola' })}
+                </span>
+                {queueCount > 0 && (
+                  <span className="bg-background-tertiary text-foreground-secondary rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums">
+                    {queueCount}
+                  </span>
+                )}
+              </div>
+            }
             headerActions={<QueueHeaderActions />}
           >
             {!isCapacitorEnvironment() && (

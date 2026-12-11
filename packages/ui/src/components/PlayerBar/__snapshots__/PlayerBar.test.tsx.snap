@@ -3,19 +3,19 @@
 exports[`PlayerBar > (Snapshot) active states render 1`] = `
 <DocumentFragment>
   <footer
-    class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-14 px-2 py-1.5 sm:h-16 sm:px-4"
+    class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-auto min-h-[76px] px-3 py-2 sm:min-h-[82px] sm:px-5 sm:py-2.5"
   >
     <div
-      class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4"
+      class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(200px,1fr)_minmax(300px,1.5fr)_minmax(180px,1fr)] sm:items-center sm:gap-5"
     >
       <div
         class="min-w-0 flex-1 sm:flex-initial"
       >
         <div
-          class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3"
+          class="flex min-w-0 flex-1 items-center gap-3 sm:gap-3.5"
         >
           <div
-            class="border-border bg-background-secondary size-9 shrink-0 overflow-hidden rounded-md border-(length:--border-width) sm:size-12"
+            class="bg-background-tertiary relative size-11 shrink-0 overflow-hidden rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.4)] ring-1 ring-white/10 sm:size-13"
           >
             <img
               alt=""
@@ -28,13 +28,13 @@ exports[`PlayerBar > (Snapshot) active states render 1`] = `
             class="min-w-0 flex-1"
           >
             <div
-              class="text-foreground text-xs leading-tight font-bold break-words sm:text-sm"
+              class="text-foreground truncate text-sm leading-tight font-semibold"
               data-testid="now-playing-title"
             >
               Crystalized
             </div>
             <div
-              class="text-foreground-secondary mt-0.5 text-[11px] leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal sm:text-xs"
+              class="text-foreground-secondary mt-0.5 truncate text-xs leading-tight"
               data-testid="player-now-playing-artist"
             >
               XX
@@ -43,7 +43,7 @@ exports[`PlayerBar > (Snapshot) active states render 1`] = `
         </div>
       </div>
       <div
-        class="shrink-0 justify-self-center"
+        class="w-full min-w-0 justify-self-center"
       >
         <div
           class="flex items-center justify-center gap-1 sm:gap-2"
@@ -113,14 +113,14 @@ exports[`PlayerBar > (Snapshot) active states render 1`] = `
             </svg>
           </button>
           <button
-            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center shadow-none sm:size-10"
+            class="inline-flex cursor-pointer items-center whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
             data-headlessui-state=""
             data-testid="player-pause-button"
             type="button"
           >
             <svg
               aria-hidden="true"
-              class="lucide lucide-pause"
+              class="lucide lucide-pause fill-current"
               fill="none"
               height="18"
               stroke="currentColor"
@@ -212,7 +212,7 @@ exports[`PlayerBar > (Snapshot) active states render 1`] = `
         </div>
       </div>
       <div
-        class="hidden justify-self-end sm:block"
+        class="hidden justify-self-end sm:flex sm:items-center sm:gap-2"
       >
         <div
           class="flex items-center gap-2"
@@ -260,14 +260,14 @@ exports[`PlayerBar > (Snapshot) active states render 1`] = `
                   class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
                 >
                   <div
-                    class="border-border bg-background-input relative h-3 w-full rounded-md border-(length:--border-width)"
+                    class="relative h-1.5 w-full rounded-full bg-white/[0.14]"
                   >
                     <div
-                      class="bg-primary absolute top-0 left-0 h-full rounded-l"
+                      class="bg-primary absolute top-0 left-0 h-full rounded-full"
                       style="width: 60%;"
                     />
                     <div
-                      class="border-border absolute top-1/2 -ml-2 h-5 w-5 -translate-y-1/2 rounded-full border-(length:--border-width) bg-white"
+                      class="absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
                       style="left: 60%;"
                     />
                   </div>
@@ -299,19 +299,19 @@ exports[`PlayerBar > (Snapshot) active states render 1`] = `
 exports[`PlayerBar > (Snapshot) default render 1`] = `
 <DocumentFragment>
   <footer
-    class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-14 px-2 py-1.5 sm:h-16 sm:px-4"
+    class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-auto min-h-[76px] px-3 py-2 sm:min-h-[82px] sm:px-5 sm:py-2.5"
   >
     <div
-      class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4"
+      class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(200px,1fr)_minmax(300px,1.5fr)_minmax(180px,1fr)] sm:items-center sm:gap-5"
     >
       <div
         class="min-w-0 flex-1 sm:flex-initial"
       >
         <div
-          class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3"
+          class="flex min-w-0 flex-1 items-center gap-3 sm:gap-3.5"
         >
           <div
-            class="border-border bg-background-secondary size-9 shrink-0 overflow-hidden rounded-md border-(length:--border-width) sm:size-12"
+            class="bg-background-tertiary relative size-11 shrink-0 overflow-hidden rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.4)] ring-1 ring-white/10 sm:size-13"
           >
             <img
               alt=""
@@ -324,13 +324,13 @@ exports[`PlayerBar > (Snapshot) default render 1`] = `
             class="min-w-0 flex-1"
           >
             <div
-              class="text-foreground text-xs leading-tight font-bold break-words sm:text-sm cursor-pointer hover:underline"
+              class="text-foreground truncate text-sm leading-tight font-semibold cursor-pointer hover:underline"
               data-testid="now-playing-title"
             >
               Song Title
             </div>
             <div
-              class="text-foreground-secondary mt-0.5 text-[11px] leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal sm:text-xs cursor-pointer hover:underline"
+              class="text-foreground-secondary mt-0.5 truncate text-xs leading-tight hover:text-foreground cursor-pointer hover:underline"
               data-testid="player-now-playing-artist"
             >
               Artist Name
@@ -339,7 +339,7 @@ exports[`PlayerBar > (Snapshot) default render 1`] = `
         </div>
       </div>
       <div
-        class="shrink-0 justify-self-center"
+        class="w-full min-w-0 justify-self-center"
       >
         <div
           class="flex items-center justify-center gap-1 sm:gap-2"
@@ -409,14 +409,14 @@ exports[`PlayerBar > (Snapshot) default render 1`] = `
             </svg>
           </button>
           <button
-            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center shadow-none sm:size-10"
+            class="inline-flex cursor-pointer items-center whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
             data-headlessui-state=""
             data-testid="player-play-button"
             type="button"
           >
             <svg
               aria-hidden="true"
-              class="lucide lucide-play"
+              class="lucide lucide-play ml-0.5 fill-current"
               fill="none"
               height="18"
               stroke="currentColor"
@@ -497,7 +497,7 @@ exports[`PlayerBar > (Snapshot) default render 1`] = `
         </div>
       </div>
       <div
-        class="hidden justify-self-end sm:block"
+        class="hidden justify-self-end sm:flex sm:items-center sm:gap-2"
       >
         <div
           class="flex items-center gap-2"
@@ -545,14 +545,14 @@ exports[`PlayerBar > (Snapshot) default render 1`] = `
                   class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
                 >
                   <div
-                    class="border-border bg-background-input relative h-3 w-full rounded-md border-(length:--border-width)"
+                    class="relative h-1.5 w-full rounded-full bg-white/[0.14]"
                   >
                     <div
-                      class="bg-primary absolute top-0 left-0 h-full rounded-l"
+                      class="bg-primary absolute top-0 left-0 h-full rounded-full"
                       style="width: 75%;"
                     />
                     <div
-                      class="border-border absolute top-1/2 -ml-2 h-5 w-5 -translate-y-1/2 rounded-full border-(length:--border-width) bg-white"
+                      class="absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
                       style="left: 75%;"
                     />
                   </div>
@@ -587,19 +587,19 @@ exports[`PlayerBar > (Snapshot) long metadata truncation 1`] = `
     style="width: 420px;"
   >
     <footer
-      class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-14 px-2 py-1.5 sm:h-16 sm:px-4"
+      class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-auto min-h-[76px] px-3 py-2 sm:min-h-[82px] sm:px-5 sm:py-2.5"
     >
       <div
-        class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4"
+        class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(200px,1fr)_minmax(300px,1.5fr)_minmax(180px,1fr)] sm:items-center sm:gap-5"
       >
         <div
           class="min-w-0 flex-1 sm:flex-initial"
         >
           <div
-            class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3"
+            class="flex min-w-0 flex-1 items-center gap-3 sm:gap-3.5"
           >
             <div
-              class="border-border bg-background-secondary size-9 shrink-0 overflow-hidden rounded-md border-(length:--border-width) sm:size-12"
+              class="bg-background-tertiary relative size-11 shrink-0 overflow-hidden rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.4)] ring-1 ring-white/10 sm:size-13"
             >
               <img
                 alt=""
@@ -612,13 +612,13 @@ exports[`PlayerBar > (Snapshot) long metadata truncation 1`] = `
               class="min-w-0 flex-1"
             >
               <div
-                class="text-foreground text-xs leading-tight font-bold break-words sm:text-sm"
+                class="text-foreground truncate text-sm leading-tight font-semibold"
                 data-testid="now-playing-title"
               >
                 An Incredibly, Ridiculously Long Song Title That Should Truncate Nicely
               </div>
               <div
-                class="text-foreground-secondary mt-0.5 text-[11px] leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal sm:text-xs"
+                class="text-foreground-secondary mt-0.5 truncate text-xs leading-tight"
                 data-testid="player-now-playing-artist"
               >
                 A Very Long Artist Name Featuring Another Long Artist With Even More Characters
@@ -627,7 +627,7 @@ exports[`PlayerBar > (Snapshot) long metadata truncation 1`] = `
           </div>
         </div>
         <div
-          class="shrink-0 justify-self-center"
+          class="w-full min-w-0 justify-self-center"
         >
           <div
             class="flex items-center justify-center gap-1 sm:gap-2"
@@ -697,14 +697,14 @@ exports[`PlayerBar > (Snapshot) long metadata truncation 1`] = `
               </svg>
             </button>
             <button
-              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center shadow-none sm:size-10"
+              class="inline-flex cursor-pointer items-center whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
               data-headlessui-state=""
               data-testid="player-play-button"
               type="button"
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-play"
+                class="lucide lucide-play ml-0.5 fill-current"
                 fill="none"
                 height="18"
                 stroke="currentColor"
@@ -785,7 +785,7 @@ exports[`PlayerBar > (Snapshot) long metadata truncation 1`] = `
           </div>
         </div>
         <div
-          class="hidden justify-self-end sm:block"
+          class="hidden justify-self-end sm:flex sm:items-center sm:gap-2"
         >
           <div
             class="flex items-center gap-2"
@@ -833,14 +833,14 @@ exports[`PlayerBar > (Snapshot) long metadata truncation 1`] = `
                     class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
                   >
                     <div
-                      class="border-border bg-background-input relative h-3 w-full rounded-md border-(length:--border-width)"
+                      class="relative h-1.5 w-full rounded-full bg-white/[0.14]"
                     >
                       <div
-                        class="bg-primary absolute top-0 left-0 h-full rounded-l"
+                        class="bg-primary absolute top-0 left-0 h-full rounded-full"
                         style="width: 50%;"
                       />
                       <div
-                        class="border-border absolute top-1/2 -ml-2 h-5 w-5 -translate-y-1/2 rounded-full border-(length:--border-width) bg-white"
+                        class="absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
                         style="left: 50%;"
                       />
                     </div>
@@ -873,19 +873,19 @@ exports[`PlayerBar > (Snapshot) long metadata truncation 1`] = `
 exports[`PlayerBar > (Snapshot) no artwork fallback 1`] = `
 <DocumentFragment>
   <footer
-    class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-14 px-2 py-1.5 sm:h-16 sm:px-4"
+    class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-auto min-h-[76px] px-3 py-2 sm:min-h-[82px] sm:px-5 sm:py-2.5"
   >
     <div
-      class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4"
+      class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(200px,1fr)_minmax(300px,1.5fr)_minmax(180px,1fr)] sm:items-center sm:gap-5"
     >
       <div
         class="min-w-0 flex-1 sm:flex-initial"
       >
         <div
-          class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3"
+          class="flex min-w-0 flex-1 items-center gap-3 sm:gap-3.5"
         >
           <div
-            class="border-border bg-background-secondary size-9 shrink-0 overflow-hidden rounded-md border-(length:--border-width) sm:size-12"
+            class="bg-background-tertiary relative size-11 shrink-0 overflow-hidden rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.4)] ring-1 ring-white/10 sm:size-13"
           >
             <div
               class="text-foreground-secondary flex size-full items-center justify-center"
@@ -895,13 +895,13 @@ exports[`PlayerBar > (Snapshot) no artwork fallback 1`] = `
                 aria-hidden="true"
                 class="lucide lucide-music2 lucide-music-2"
                 fill="none"
-                height="16"
+                height="18"
                 stroke="currentColor"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
                 viewBox="0 0 24 24"
-                width="16"
+                width="18"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <circle
@@ -919,13 +919,13 @@ exports[`PlayerBar > (Snapshot) no artwork fallback 1`] = `
             class="min-w-0 flex-1"
           >
             <div
-              class="text-foreground text-xs leading-tight font-bold break-words sm:text-sm"
+              class="text-foreground truncate text-sm leading-tight font-semibold"
               data-testid="now-playing-title"
             >
               Untitled Track
             </div>
             <div
-              class="text-foreground-secondary mt-0.5 text-[11px] leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal sm:text-xs"
+              class="text-foreground-secondary mt-0.5 truncate text-xs leading-tight"
               data-testid="player-now-playing-artist"
             >
               Unknown Artist
@@ -934,7 +934,7 @@ exports[`PlayerBar > (Snapshot) no artwork fallback 1`] = `
         </div>
       </div>
       <div
-        class="shrink-0 justify-self-center"
+        class="w-full min-w-0 justify-self-center"
       >
         <div
           class="flex items-center justify-center gap-1 sm:gap-2"
@@ -1004,14 +1004,14 @@ exports[`PlayerBar > (Snapshot) no artwork fallback 1`] = `
             </svg>
           </button>
           <button
-            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center shadow-none sm:size-10"
+            class="inline-flex cursor-pointer items-center whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
             data-headlessui-state=""
             data-testid="player-play-button"
             type="button"
           >
             <svg
               aria-hidden="true"
-              class="lucide lucide-play"
+              class="lucide lucide-play ml-0.5 fill-current"
               fill="none"
               height="18"
               stroke="currentColor"
@@ -1092,7 +1092,7 @@ exports[`PlayerBar > (Snapshot) no artwork fallback 1`] = `
         </div>
       </div>
       <div
-        class="hidden justify-self-end sm:block"
+        class="hidden justify-self-end sm:flex sm:items-center sm:gap-2"
       >
         <div
           class="flex items-center gap-2"
@@ -1140,14 +1140,14 @@ exports[`PlayerBar > (Snapshot) no artwork fallback 1`] = `
                   class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
                 >
                   <div
-                    class="border-border bg-background-input relative h-3 w-full rounded-md border-(length:--border-width)"
+                    class="relative h-1.5 w-full rounded-full bg-white/[0.14]"
                   >
                     <div
-                      class="bg-primary absolute top-0 left-0 h-full rounded-l"
+                      class="bg-primary absolute top-0 left-0 h-full rounded-full"
                       style="width: 30%;"
                     />
                     <div
-                      class="border-border absolute top-1/2 -ml-2 h-5 w-5 -translate-y-1/2 rounded-full border-(length:--border-width) bg-white"
+                      class="absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
                       style="left: 30%;"
                     />
                   </div>

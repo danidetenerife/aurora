@@ -308,7 +308,10 @@ export const TvDashboard: FC = () => {
       );
 
       const topArtists = await personalizationEngine.getTopArtists();
-      const topGenres = await personalizationEngine.getTopGenres(10);
+      const topGenres = await personalizationEngine.getTopGenres(
+        10,
+        topArtists,
+      );
 
       if (topGenres.length > 0) {
         const genreKeywords = new Map<string, number>();

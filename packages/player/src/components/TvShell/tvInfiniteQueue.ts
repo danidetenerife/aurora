@@ -35,11 +35,11 @@ const buildPersonalizedQueries = async (
   const queries: string[] = [];
 
   try {
-    const [topArtists, topGenres, blacklist] = await Promise.all([
+    const [topArtists, blacklist] = await Promise.all([
       personalizationEngine.getTopArtists(),
-      personalizationEngine.getTopGenres(5),
       personalizationEngine.getBlacklist(),
     ]);
+    const topGenres = await personalizationEngine.getTopGenres(5, topArtists);
 
     const blacklistedArtists = new Set(
       blacklist.artists.map((artist) => artist.toLowerCase().trim()),

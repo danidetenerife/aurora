@@ -904,4 +904,72 @@ describe('personalization learning across devices', () => {
     expect(records[0].skipCount).toBe(0);
     expect(records[0].immediateSkipCount).toBe(0);
   });
+
+  it('prevents saved favorite tracks from dominating recommendations and excludes them when excludeFavorites is enabled', () => {
+    const favoriteEntries = Array.from({ length: 6 }, (_, index) => ({
+      ref: {
+        title: `Saved Favorite ${index}`,
+        source: { provider: 'spotify', id: `fav-id-${index}` },
+        artists: [{ name: `Fav Artist ${index}` }],
+      },
+      addedAtIso: new Date().toISOString(),
+    }));
+    useFavoritesStore.setState({
+      tracks: favoriteEntries,
+      artists: [],
+      albums: [],
+    });
+
+    const favoriteCandidates = favoriteEntries.map((entry) => ({
+      track: {
+        title: entry.ref.title,
+        source: entry.ref.source,
+        artists: [{ name: entry.ref.artists[0].name, roles: [] }],
+      },
+      source: 'topTracks' as const,
+    }));
+
+    const freshCandidates = Array.from({ length: 12 }, (_, index) => ({
+      track: {
+        title: `Fresh Discovery ${index}`,
+        source: { provider: 'youtube-music', id: `fresh-id-${index}` },
+        artists: [{ name: `Discovery Artist ${index}`, roles: [] }],
+      },
+      source: (index % 2 === 0 ? 'related' : 'radio') as 'related' | 'radio',
+    }));
+
+    const topArtists = favoriteEntries.map((entry) => ({
+      name: entry.ref.artists[0].name,
+      score: 150,
+    }));
+
+    const defaultRanked = mobile.scoreAndRankTracks(
+      [...favoriteCandidates, ...freshCandidates],
+      topArtists,
+      [],
+      { tracks: [], artists: [] },
+      0.2,
+      3,
+    );
+    const top10DefaultFavs = defaultRanked
+      .slice(0, 10)
+      .filter((track) => track.source.id.startsWith('fav-id-'));
+    expect(top10DefaultFavs).toHaveLength(0);
+
+    const strictDiscoveryRanked = mobile.scoreAndRankTracks(
+      [...favoriteCandidates, ...freshCandidates],
+      topArtists,
+      [],
+      { tracks: [], artists: [] },
+      0.2,
+      3,
+      { excludeFavorites: true },
+    );
+    expect(
+      strictDiscoveryRanked.some((track) =>
+        track.source.id.startsWith('fav-id-'),
+      ),
+    ).toBe(false);
+    expect(strictDiscoveryRanked.length).toBeGreaterThanOrEqual(10);
+  });
 });

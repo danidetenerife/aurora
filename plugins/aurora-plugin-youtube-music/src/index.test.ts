@@ -781,6 +781,60 @@ describe('DashboardProvider', () => {
     expect(playlists).toHaveLength(1);
     expect(playlists[0].name).toBe('Top Playlist');
   });
+
+  it('keeps saved favorite tracks out of top tracks when fresh explore tracks exist', async () => {
+    const mockApi = {
+      Favorites: {
+        getArtists: vi
+          .fn()
+          .mockResolvedValue([{ ref: { name: 'Saved Artist' } }]),
+        getTracks: vi.fn().mockResolvedValue([
+          {
+            ref: {
+              title: 'Saved Favorite Song',
+              artists: [{ name: 'Saved Artist', roles: [] }],
+              source: { provider: 'youtube-music', id: 'saved-fav-1' },
+            },
+          },
+        ]),
+      },
+    } as unknown as AuroraPluginAPI;
+
+    const mockClient = {
+      getExplore: vi.fn().mockResolvedValue({
+        topTracks: Array.from({ length: 8 }, (_, index) => ({
+          id: `fresh-${index}`,
+          title: `Fresh Hit ${index}`,
+          artists: [`Chart Artist ${index}`],
+        })),
+        newReleases: [],
+        editorialPlaylists: [],
+      }),
+      searchSongs: vi.fn().mockResolvedValue([
+        {
+          id: 'saved-fav-1',
+          title: 'Saved Favorite Song',
+          artists: ['Saved Artist'],
+        },
+        {
+          id: 'deep-cut-1',
+          title: 'Fresh Artist Track',
+          artists: ['Saved Artist'],
+        },
+      ]),
+    } as unknown as YtMusicClient;
+
+    const provider = createDashboardProvider(mockApi, mockClient);
+    const topTracks = await provider.fetchTopTracks!();
+
+    expect(topTracks.some((track) => track.source.id === 'saved-fav-1')).toBe(
+      false,
+    );
+    expect(topTracks.some((track) => track.source.id === 'fresh-0')).toBe(true);
+    expect(topTracks.some((track) => track.source.id === 'deep-cut-1')).toBe(
+      true,
+    );
+  });
 });
 
 describe('PlaylistProvider', () => {

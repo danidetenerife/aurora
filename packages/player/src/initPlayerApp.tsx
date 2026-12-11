@@ -33,6 +33,11 @@ import { useUpdaterStore } from './stores/updaterStore';
 export const initPlayerApp = async (
   root: ReturnType<typeof import('react-dom/client').createRoot>,
 ) => {
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-theme-id', 'aurora:default');
+  }
+
   if (process.env.NODE_ENV !== 'test') {
     await changeLanguage('es_ES');
   }
@@ -42,6 +47,12 @@ export const initPlayerApp = async (
       <App />
     </React.StrictMode>,
   );
+
+  if (isTauriEnvironment()) {
+    void import('@tauri-apps/api/window')
+      .then(({ getCurrentWindow }) => getCurrentWindow().show())
+      .catch(() => undefined);
+  }
 
   if (typeof window !== 'undefined' && !isTauriEnvironment()) {
     try {
@@ -86,7 +97,6 @@ export const initPlayerApp = async (
     ]);
     personalizationEngine.start();
     await registerBuiltInCoreSettings();
-    personalizationEngine.notify('local');
     await initDiscoveryService();
 
     try {
@@ -112,11 +122,6 @@ export const initPlayerApp = async (
       initLanguageWatcher();
     } catch {}
 
-    if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      document.documentElement.setAttribute('data-theme-id', 'aurora:default');
-    }
-
     try {
       await hydrateThemeStore();
     } catch {}
@@ -125,14 +130,14 @@ export const initPlayerApp = async (
       await hydratePluginsFromRegistry();
       providersHost.resolveActiveOnBootstrap();
       personalizationEngine.notify('local');
-      defaultQueryClient.invalidateQueries({ queryKey: ['dashboard'] });
     } catch {}
 
     try {
       p2pSyncService.startBackgroundSyncWatcher();
-      void p2pSyncService.syncNow().then(() => {
-        personalizationEngine.notify('remote');
-        defaultQueryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      void p2pSyncService.syncNow().then((result) => {
+        if (!result?.success) {
+          return;
+        }
         defaultQueryClient.invalidateQueries({ queryKey: ['history'] });
         defaultQueryClient.invalidateQueries({ queryKey: ['favorites'] });
         defaultQueryClient.invalidateQueries({ queryKey: ['playlists'] });
@@ -148,10 +153,6 @@ export const initPlayerApp = async (
     if (isTauriEnvironment()) {
       try {
         void ytdlpEnsureInstalled();
-      } catch {}
-      try {
-        const { getCurrentWindow } = await import('@tauri-apps/api/window');
-        await getCurrentWindow().show();
       } catch {}
     }
   } catch (error) {

@@ -229,7 +229,7 @@ export const MobileTrackPages: FC<{
           onClick={() => {
             queue.playTracks(tracks, 0);
           }}
-          className="flex h-7 cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 text-xs font-semibold text-white shadow-none transition-all hover:bg-white/10 active:bg-white/20"
+          className="border-border bg-card text-foreground hover:bg-background-tertiary flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold shadow-none transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
         >
           <Play size={12} className="fill-current" />
           <span>{labels.playAll}</span>
@@ -331,13 +331,13 @@ export const MobileTrackPages: FC<{
                     event.stopPropagation();
                     openContextMenu(track);
                   }}
-                  className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-2.5 transition-all active:scale-[0.99] ${
+                  className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-2 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
                     isCurrent
-                      ? 'border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_15px_rgba(16,185,129,0.15)]'
-                      : 'border-white/5 bg-white/[0.03] hover:bg-white/[0.08]'
+                      ? 'border-primary bg-background-tertiary'
+                      : 'border-border bg-background-secondary hover:bg-card'
                   }`}
                 >
-                  <div className="flex size-13 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black/40">
+                  <div className="bg-background-tertiary flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                     {artworkUrl && !brokenUrls[artworkUrl] ? (
                       <img
                         src={artworkUrl}
@@ -354,8 +354,8 @@ export const MobileTrackPages: FC<{
                       />
                     ) : (
                       <CassetteTape
-                        size={28}
-                        className="text-white/20"
+                        size={24}
+                        className="text-foreground-secondary"
                         absoluteStrokeWidth
                       />
                     )}
@@ -363,14 +363,14 @@ export const MobileTrackPages: FC<{
 
                   <div className="flex min-w-0 flex-1 flex-col justify-center">
                     <span
-                      className={`line-clamp-2 text-sm leading-snug font-bold break-words ${
-                        isCurrent ? 'font-black text-emerald-400' : 'text-white'
+                      className={`line-clamp-2 text-sm leading-5 font-semibold break-words ${
+                        isCurrent ? 'text-primary' : 'text-foreground'
                       }`}
                     >
                       {track.title}
                     </span>
                     {artistName && (
-                      <span className="mt-0.5 line-clamp-1 text-xs leading-snug break-words text-zinc-400">
+                      <span className="text-foreground-secondary mt-0.5 line-clamp-1 text-xs leading-4 break-words">
                         {artistName}
                       </span>
                     )}

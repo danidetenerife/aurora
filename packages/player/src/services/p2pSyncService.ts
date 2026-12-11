@@ -245,6 +245,9 @@ export class P2PSyncService {
   }
 
   private schedulePushToActiveProvider(): void {
+    if (process.env.NODE_ENV === 'test' && !this.syncIntervalTimer) {
+      return;
+    }
     if (this.pushDebounceTimer) {
       clearTimeout(this.pushDebounceTimer);
     }
@@ -268,6 +271,9 @@ export class P2PSyncService {
   }
 
   private scheduleProfilePush(): void {
+    if (process.env.NODE_ENV === 'test' && !this.syncIntervalTimer) {
+      return;
+    }
     if (this.profilePushTimer !== null) {
       return;
     }

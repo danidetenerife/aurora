@@ -12,7 +12,7 @@ export const PlayerWorkspaceLeftSidebar: FC<
   return (
     <PlayerWorkspaceSidebar
       side="left"
-      className={cn(props.className, 'p-2')}
+      className={cn(props.className)}
       {...props}
     >
       {children}

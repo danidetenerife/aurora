@@ -2,11 +2,11 @@
 
 exports[`FavoriteTracks view > (Snapshot) renders empty state 1`] = `
 <main
-  class="bg-background-secondary min-h-0 flex-1 overflow-y-auto aurora-content w-full min-w-0"
+  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-2xl md:border md:border-white/[0.07] aurora-content w-full min-w-0"
   data-testid="player-workspace-main"
 >
   <div
-    class="bg-background relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start px-6 pt-6"
+    class="relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start bg-transparent px-5 pt-5 sm:px-7 sm:pt-6"
     data-testid="favorite-tracks-view"
   >
     <h1
@@ -80,11 +80,11 @@ exports[`FavoriteTracks view > (Snapshot) renders empty state 1`] = `
 
 exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
 <main
-  class="bg-background-secondary min-h-0 flex-1 overflow-y-auto aurora-content w-full min-w-0"
+  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-2xl md:border md:border-white/[0.07] aurora-content w-full min-w-0"
   data-testid="player-workspace-main"
 >
   <div
-    class="bg-background relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start px-6 pt-6"
+    class="relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start bg-transparent px-5 pt-5 sm:px-7 sm:pt-6"
     data-testid="favorite-tracks-view"
   >
     <h1

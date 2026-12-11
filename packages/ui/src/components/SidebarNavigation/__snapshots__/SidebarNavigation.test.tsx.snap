@@ -8,7 +8,7 @@ exports[`SidebarNavigation > (Snapshot) renders flat nav items in compact mode 1
   >
     <div>
       <div
-        class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
+        class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
         data-testid="sidebar-navigation-item"
       >
         <div
@@ -37,7 +37,7 @@ exports[`SidebarNavigation > (Snapshot) renders flat nav items in compact mode 1
           </svg>
         </div>
         <span
-          class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-0"
+          class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-0"
         >
           Dashboard
         </span>
@@ -45,7 +45,7 @@ exports[`SidebarNavigation > (Snapshot) renders flat nav items in compact mode 1
     </div>
     <div>
       <div
-        class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
+        class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
         data-testid="sidebar-navigation-item"
       >
         <div
@@ -71,7 +71,7 @@ exports[`SidebarNavigation > (Snapshot) renders flat nav items in compact mode 1
           </svg>
         </div>
         <span
-          class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-0"
+          class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-0"
         >
           Favorites
         </span>
@@ -89,7 +89,7 @@ exports[`SidebarNavigation > (Snapshot) renders flat nav items in normal mode 1`
   >
     <div>
       <div
-        class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
+        class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
         data-testid="sidebar-navigation-item"
       >
         <div
@@ -118,7 +118,7 @@ exports[`SidebarNavigation > (Snapshot) renders flat nav items in normal mode 1`
           </svg>
         </div>
         <span
-          class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+          class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
         >
           Dashboard
         </span>
@@ -126,7 +126,7 @@ exports[`SidebarNavigation > (Snapshot) renders flat nav items in normal mode 1`
     </div>
     <div>
       <div
-        class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
+        class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
         data-testid="sidebar-navigation-item"
       >
         <div
@@ -152,7 +152,7 @@ exports[`SidebarNavigation > (Snapshot) renders flat nav items in normal mode 1`
           </svg>
         </div>
         <span
-          class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+          class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
         >
           Favorites
         </span>

@@ -317,7 +317,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
               <span
                 class="cursor-text text-xs select-all"
               >
-                v1.48.82 (d447acc)
+                v1.48.83 (2468a19)
               </span>
             </div>
           </div>
@@ -326,7 +326,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
           class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
         >
           <div
-            class="bg-background relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start px-6 pt-6"
+            class="relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start bg-transparent px-5 pt-5 sm:px-7 sm:pt-6"
           >
             <h1
               class="mb-6 flex w-full flex-0 flex-row text-center text-3xl font-bold"
@@ -496,7 +496,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                               <span
                                 class="text-foreground-secondary"
                               >
-                                0.5
+                                0.65
                               </span>
                             </div>
                             <p
@@ -511,15 +511,15 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                                 class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
                               >
                                 <div
-                                  class="border-border bg-background-input relative h-3 w-full rounded-md border-(length:--border-width)"
+                                  class="relative h-1.5 w-full rounded-full bg-white/[0.14]"
                                 >
                                   <div
-                                    class="bg-primary absolute top-0 left-0 h-full rounded-l"
-                                    style="width: 50%;"
+                                    class="bg-primary absolute top-0 left-0 h-full rounded-full"
+                                    style="width: 65%;"
                                   />
                                   <div
-                                    class="border-border absolute top-1/2 -ml-2 h-5 w-5 -translate-y-1/2 rounded-full border-(length:--border-width) bg-white"
-                                    style="left: 50%;"
+                                    class="absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
+                                    style="left: 65%;"
                                   />
                                 </div>
                               </div>
@@ -527,15 +527,15 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                                 aria-labelledby=":ri:-label"
                                 aria-valuemax="1"
                                 aria-valuemin="0"
-                                aria-valuenow="0.5"
-                                aria-valuetext="0.5"
+                                aria-valuenow="0.65"
+                                aria-valuetext="0.65"
                                 class="absolute inset-0 z-[1] h-6 w-full appearance-none opacity-0 cursor-pointer"
                                 id=":ri:"
                                 max="1"
                                 min="0"
                                 step="0.05"
                                 type="range"
-                                value="0.5"
+                                value="0.65"
                               />
                             </div>
                             <div

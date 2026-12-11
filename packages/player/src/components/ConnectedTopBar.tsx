@@ -45,43 +45,45 @@ export const ConnectedTopBar: FC = () => {
               <button
                 type="button"
                 onClick={() => router.history.back()}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-800/80 text-white transition-transform active:scale-95"
+                className="bg-background-tertiary text-foreground hover:bg-border flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
                 aria-label="Volver"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
             )}
-            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/20 via-teal-500/10 to-zinc-900 p-1 shadow-[0_0_12px_rgba(16,185,129,0.25)] ring-1 ring-emerald-500/30">
+            <div className="bg-card border-border flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border p-1.5">
               <img
                 src={AuroraWavesLogo}
-                role="img"
-                aria-label="Aurora"
+                alt="Aurora"
                 className="h-full w-full object-contain"
               />
             </div>
-            <span className="font-heading text-2xl font-black tracking-tight text-white select-none">
+            <span className="font-heading text-foreground text-xl font-semibold tracking-tight select-none">
               Aurora
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={openNotifications}
               data-testid="topbar-notifications-button"
-              className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-300 transition-colors hover:text-white active:scale-95"
+              className="text-foreground-secondary hover:bg-background-tertiary hover:text-foreground relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
               aria-label="Notificaciones"
             >
               <Bell className="h-5 w-5" />
               {unreadNotifications && (
-                <span className="absolute top-1 right-1 flex h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-[#030303]" />
+                <span
+                  aria-label="Notificaciones sin leer"
+                  className="bg-primary ring-background-secondary absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full ring-2"
+                />
               )}
             </button>
             <button
               type="button"
               onClick={openAccount}
               data-testid="topbar-account-button"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-orange-600 to-rose-600 text-xs font-black text-white shadow-md ring-2 shadow-orange-500/20 ring-white/20 transition-transform active:scale-95"
+              className="bg-background-tertiary border-border text-foreground hover:bg-border flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border text-xs font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
               aria-label="Cuenta y perfil"
             >
               {userName.charAt(0).toUpperCase()}
@@ -96,11 +98,13 @@ export const ConnectedTopBar: FC = () => {
 
   return (
     <TopBar draggable={false} className="aurora-topbar">
-      <div className="flex flex-row items-center gap-4">
-        <div className="flex items-center gap-2">
-          <TopBarLogo />
-          <span className="font-heading hidden bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-sm font-extrabold tracking-wider text-transparent select-none sm:inline">
-            AURORA
+      <div className="flex flex-row items-center gap-3.5">
+        <div className="flex items-center gap-2.5">
+          <div className="bg-card relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] p-1.5 shadow-[0_0_24px_rgba(20,216,163,0.14)]">
+            <TopBarLogo className="ml-0 h-5 w-5" />
+          </div>
+          <span className="font-heading text-foreground hidden text-lg font-semibold tracking-tight select-none sm:inline">
+            Aurora
           </span>
         </div>
         <TopBarNavigation
@@ -117,19 +121,22 @@ export const ConnectedTopBar: FC = () => {
           type="button"
           onClick={openNotifications}
           data-testid="desktop-notifications-button"
-          className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-300 transition-colors hover:text-white active:scale-95"
+          className="text-foreground-secondary hover:bg-background-tertiary hover:text-foreground relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.06] bg-white/[0.03] transition-colors duration-200 active:scale-[0.97]"
           aria-label="Notificaciones"
         >
           <Bell className="h-4 w-4" />
           {unreadNotifications && (
-            <span className="ring-background absolute top-1 right-1 flex h-2 w-2 rounded-full bg-emerald-500 ring-2" />
+            <span
+              aria-label="Notificaciones sin leer"
+              className="bg-primary ring-background absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
+            />
           )}
         </button>
         <button
           type="button"
           onClick={openAccount}
           data-testid="desktop-account-button"
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-orange-600 to-rose-600 text-xs font-black text-white shadow-md ring-2 shadow-orange-500/20 ring-white/20 transition-transform active:scale-95"
+          className="bg-card text-foreground hover:bg-background-tertiary flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.1] text-xs font-semibold transition-colors duration-200 active:scale-[0.97]"
           aria-label="Cuenta y perfil"
         >
           {userName.charAt(0).toUpperCase()}

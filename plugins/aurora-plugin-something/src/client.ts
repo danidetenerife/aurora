@@ -94,7 +94,10 @@ const searchVariables = (searchTerm: string, limit: number) => ({
 export class MetadataClient {
   private readonly auth: AuthClient;
   private artistOverviewCache: Map<string, ArtistCacheEntry> = new Map();
-  private static readonly ARTIST_CACHE_TTL_MS = 60_000;
+  private static readonly ARTIST_CACHE_TTL_MS = 5 * 60_000;
+  private static readonly SERVER_ERROR_COOLDOWN_MS = 60_000;
+  private consecutiveServerErrors = 0;
+  private circuitOpenUntil = 0;
 
   constructor(private readonly fetch: FetchFunction) {
     this.auth = new AuthClient(fetch);
@@ -292,6 +295,10 @@ export class MetadataClient {
     operationName: OperationName,
     variables: Record<string, unknown>,
   ): Promise<T> {
+    if (Date.now() < this.circuitOpenUntil) {
+      throw new Error('Pathfinder API temporarily paused after server errors');
+    }
+
     const body = JSON.stringify({
       operationName,
       variables,
@@ -313,15 +320,31 @@ export class MetadataClient {
         refreshedToken,
       );
       if (!retryResponse.ok) {
+        if (retryResponse.status >= 500) {
+          this.recordServerError();
+        }
         throw new Error(`Pathfinder API error: ${retryResponse.status}`);
       }
+      this.consecutiveServerErrors = 0;
       return (await retryResponse.json()) as T;
     }
 
     if (!response.ok) {
+      if (response.status >= 500) {
+        this.recordServerError();
+      }
       throw new Error(`Pathfinder API error: ${response.status}`);
     }
 
+    this.consecutiveServerErrors = 0;
     return (await response.json()) as T;
+  }
+
+  private recordServerError(): void {
+    this.consecutiveServerErrors += 1;
+    if (this.consecutiveServerErrors >= 2) {
+      this.circuitOpenUntil =
+        Date.now() + MetadataClient.SERVER_ERROR_COOLDOWN_MS;
+    }
   }
 }

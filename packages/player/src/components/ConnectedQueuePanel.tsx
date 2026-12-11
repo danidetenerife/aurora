@@ -30,7 +30,13 @@ export const ConnectedQueuePanel: FC<ConnectedQueuePanelProps> = ({
   const favoriteTracks = useFavoritesStore((state) => state.tracks);
 
   useEffect(() => {
-    enrichTracksInQueue();
+    if (queue.items.length === 0) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      void enrichTracksInQueue();
+    }, 1500);
+    return () => window.clearTimeout(timer);
   }, [queue.items.length]);
 
   const handleReorder = (fromIndex: number, toIndex: number) => {

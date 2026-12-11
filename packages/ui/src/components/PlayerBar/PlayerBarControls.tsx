@@ -97,12 +97,16 @@ export const PlayerBarControls: FC<PlayerBarControlsProps> = ({
     </Button>
     <Button
       size="icon-sm"
-      className="shadow-none sm:size-10"
+      className="h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
       variant="noShadow"
       onClick={onPlayPause}
       data-testid={isPlaying ? 'player-pause-button' : 'player-play-button'}
     >
-      {isPlaying ? <Pause size={18} /> : <Play size={18} />}
+      {isPlaying ? (
+        <Pause size={18} className="fill-current" />
+      ) : (
+        <Play size={18} className="ml-0.5 fill-current" />
+      )}
     </Button>
     <Button
       size="icon-sm"

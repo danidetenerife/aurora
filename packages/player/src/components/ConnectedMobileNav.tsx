@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import {
-  GaugeIcon,
   HeartIcon,
+  HomeIcon,
   ListMusicIcon,
   ListOrdered,
   SettingsIcon,
@@ -10,6 +10,7 @@ import { FC } from 'react';
 
 import { cn } from '@aurora/ui';
 
+import { isCapacitorEnvironment } from '../services/universalStore';
 import { useLayoutStore } from '../stores/layoutStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
 
@@ -22,13 +23,13 @@ export const ConnectedMobileNav: FC = () => {
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
 
-  const isQueueOpen = !rightSidebar.isCollapsed;
+  const isQueueOpen = isCapacitorEnvironment() && !rightSidebar.isCollapsed;
 
   const navItems = [
     {
       to: '/dashboard',
-      icon: <GaugeIcon className="size-6" />,
-      label: 'Panel',
+      icon: <HomeIcon className="size-6" />,
+      label: 'Inicio',
       isActive:
         !isQueueOpen && (currentPath === '/dashboard' || currentPath === '/'),
     },
@@ -75,9 +76,9 @@ export const ConnectedMobileNav: FC = () => {
       <button
         onClick={toggleRightSidebar}
         className={cn(
-          'flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-all active:scale-95',
-          !rightSidebar.isCollapsed
-            ? 'text-primary scale-105 font-bold'
+          'flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-colors active:scale-95',
+          isQueueOpen
+            ? 'text-primary font-semibold'
             : 'text-foreground-secondary hover:text-foreground',
         )}
       >

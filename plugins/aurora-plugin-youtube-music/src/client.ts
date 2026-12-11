@@ -419,9 +419,16 @@ type FetchFunction = (
   init?: RequestInit,
 ) => Promise<Response>;
 
+const EXPLORE_CACHE_TTL_MS = 5 * 60 * 1000;
+
 export class YtMusicClient {
   private fetchImplementation: FetchFunction;
   private knownVideoTypes = new Map<string, string>();
+  private exploreCache: {
+    data: YtMusicExploreResult;
+    fetchedAt: number;
+  } | null = null;
+  private exploreInFlight: Promise<YtMusicExploreResult> | null = null;
 
   constructor(fetchImplementation?: FetchFunction) {
     this.fetchImplementation = fetchImplementation ?? fetch;
@@ -1327,6 +1334,28 @@ export class YtMusicClient {
   }
 
   async getExplore(): Promise<YtMusicExploreResult> {
+    if (
+      this.exploreCache &&
+      Date.now() - this.exploreCache.fetchedAt < EXPLORE_CACHE_TTL_MS
+    ) {
+      return this.exploreCache.data;
+    }
+    if (this.exploreInFlight) {
+      return this.exploreInFlight;
+    }
+
+    const request = this.fetchExploreFresh();
+    this.exploreInFlight = request;
+    try {
+      const data = await request;
+      this.exploreCache = { data, fetchedAt: Date.now() };
+      return data;
+    } finally {
+      this.exploreInFlight = null;
+    }
+  }
+
+  private async fetchExploreFresh(): Promise<YtMusicExploreResult> {
     const response = await this.postRequest<InnerTubeBrowseResponse>('browse', {
       browseId: 'FEmusic_explore',
     });

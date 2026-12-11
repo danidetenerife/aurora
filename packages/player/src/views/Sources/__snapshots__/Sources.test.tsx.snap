@@ -9,26 +9,30 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
       class="aurora-header shrink-0 pt-7 sm:pt-0"
     >
       <header
-        class="bg-background-secondary border-border grid h-12 grid-cols-[1fr_4fr_1fr] items-center gap-2 border-b-(length:--border-width) px-3 select-none aurora-topbar"
+        class="bg-background grid h-14 grid-cols-[1fr_4fr_1fr] items-center gap-3 px-4 select-none aurora-topbar"
         data-tauri-drag-region="true"
       >
         <div
-          class="flex flex-row items-center gap-4"
+          class="flex flex-row items-center gap-3.5"
         >
           <div
-            class="flex items-center gap-2"
+            class="flex items-center gap-2.5"
           >
-            <img
-              alt="Aurora"
-              class="ml-0.5 object-contain h-6 w-6"
-              height="24"
-              src="/src/assets/logo-icon-waves.png"
-              width="24"
-            />
-            <span
-              class="font-heading hidden bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-sm font-extrabold tracking-wider text-transparent select-none sm:inline"
+            <div
+              class="bg-card relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] p-1.5 shadow-[0_0_24px_rgba(20,216,163,0.14)]"
             >
-              AURORA
+              <img
+                alt="Aurora"
+                class="object-contain ml-0 h-5 w-5"
+                height="24"
+                src="/src/assets/logo-icon-waves.png"
+                width="24"
+              />
+            </div>
+            <span
+              class="font-heading text-foreground hidden text-lg font-semibold tracking-tight select-none sm:inline"
+            >
+              Aurora
             </span>
           </div>
           <div
@@ -96,7 +100,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
           >
             <button
               aria-label="Search"
-              class="text-foreground-secondary hover:text-foreground absolute top-1/2 left-2.5 z-10 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-colors"
+              class="text-foreground-secondary hover:text-foreground absolute top-1/2 left-3.5 z-10 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-colors"
               type="submit"
             >
               <svg
@@ -128,7 +132,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               <input
                 autocapitalize="none"
                 autocorrect="off"
-                class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background rounded-md border-(length:--border-width) h-8 pr-8 pl-9"
+                class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background border-(length:--border-width) h-10 rounded-full pr-9 pl-10"
                 data-headlessui-state=""
                 data-testid="search-box"
                 enterkeyhint="search"
@@ -146,7 +150,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
         >
           <button
             aria-label="Notificaciones"
-            class="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-300 transition-colors hover:text-white active:scale-95"
+            class="text-foreground-secondary hover:bg-background-tertiary hover:text-foreground relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.06] bg-white/[0.03] transition-colors duration-200 active:scale-[0.97]"
             data-testid="desktop-notifications-button"
             type="button"
           >
@@ -171,12 +175,13 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               />
             </svg>
             <span
-              class="ring-background absolute top-1 right-1 flex h-2 w-2 rounded-full bg-emerald-500 ring-2"
+              aria-label="Notificaciones sin leer"
+              class="bg-primary ring-background absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
             />
           </button>
           <button
             aria-label="Cuenta y perfil"
-            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-orange-600 to-rose-600 text-xs font-black text-white shadow-md ring-2 shadow-orange-500/20 ring-white/20 transition-transform active:scale-95"
+            class="bg-card text-foreground hover:bg-background-tertiary flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.1] text-xs font-semibold transition-colors duration-200 active:scale-[0.97]"
             data-testid="desktop-account-button"
             type="button"
           >
@@ -186,18 +191,27 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
       </header>
     </div>
     <div
-      class="bg-background-secondary relative flex h-full min-h-0 flex-1 overflow-hidden md:grid md:grid-cols-[auto_1fr_auto]"
+      class="bg-background relative flex h-full min-h-0 flex-1 overflow-hidden md:grid md:grid-cols-[auto_1fr_auto] md:gap-2.5 md:px-2.5 md:pb-2.5"
     >
       <div
         animate="[object Object]"
-        class="bg-background-secondary border-border relative flex-col overflow-hidden border-r-(length:--border-width) p-2 hidden md:flex"
+        class="bg-background-secondary relative flex-col overflow-hidden md:rounded-2xl md:border md:border-white/[0.07] p-2.5 hidden md:flex"
         transition="[object Object]"
       >
-        <span
-          class="mb-4 flex flex-row items-center justify-end"
+        <div
+          class="mb-3 flex flex-row items-center gap-2 justify-between px-1"
         >
+          <div
+            class="min-w-0 flex-1 truncate"
+          >
+            <span
+              class="text-foreground-secondary text-xs font-semibold tracking-wide"
+            >
+              Tu espacio
+            </span>
+          </div>
           <button
-            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-10 justify-center top-2 px-2 right-1"
+            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-left"
             type="button"
@@ -206,13 +220,13 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               aria-hidden="true"
               class="lucide lucide-panel-left"
               fill="none"
-              height="24"
+              height="16"
               stroke="currentColor"
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="2"
               viewBox="0 0 24 24"
-              width="24"
+              width="16"
               xmlns="http://www.w3.org/2000/svg"
             >
               <rect
@@ -227,7 +241,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               />
             </svg>
           </button>
-        </span>
+        </div>
         <div
           class="flex flex-1 flex-col overflow-hidden"
         >
@@ -236,318 +250,336 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
             data-testid="sidebar-navigation"
           >
             <div
-              class="flex flex-1 flex-col gap-2 overflow-y-auto"
+              class="flex flex-1 flex-col gap-4 overflow-y-auto pr-0.5"
             >
-              <a
-                href="/dashboard"
+              <div
+                class="flex flex-col gap-1"
               >
-                <div>
-                  <div
-                    class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
-                    data-testid="sidebar-navigation-item"
-                  >
+                <span
+                  class="text-foreground-secondary/75 px-2.5 pb-1 text-[11px] font-semibold"
+                >
+                  Descubrir
+                </span>
+                <a
+                  href="/dashboard"
+                >
+                  <div>
                     <div
-                      class="flex size-8 shrink-0 items-center justify-center"
+                      class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
+                      data-testid="sidebar-navigation-item"
                     >
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-gauge"
-                        fill="none"
-                        height="24"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
+                      <div
+                        class="flex size-8 shrink-0 items-center justify-center"
                       >
-                        <path
-                          d="m12 14 4-4"
-                        />
-                        <path
-                          d="M3.34 19a10 10 0 1 1 17.32 0"
-                        />
-                      </svg>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-house"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"
+                          />
+                          <path
+                            d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                          />
+                        </svg>
+                      </div>
+                      <span
+                        class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+                      >
+                        Dashboard
+                      </span>
                     </div>
-                    <span
-                      class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
-                    >
-                      Dashboard
-                    </span>
                   </div>
-                </div>
-              </a>
-              <a
-                href="/favorites/albums"
+                </a>
+                <a
+                  href="/podcasts"
+                >
+                  <div>
+                    <div
+                      class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
+                      data-testid="sidebar-navigation-item"
+                    >
+                      <div
+                        class="flex size-8 shrink-0 items-center justify-center"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-mic-vocal"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"
+                          />
+                          <path
+                            d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5"
+                          />
+                          <circle
+                            cx="16"
+                            cy="7"
+                            r="5"
+                          />
+                        </svg>
+                      </div>
+                      <span
+                        class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+                      >
+                        Podcasts
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div
+                class="flex flex-col gap-1"
               >
-                <div>
-                  <div
-                    class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
-                    data-testid="sidebar-navigation-item"
-                  >
+                <span
+                  class="text-foreground-secondary/75 px-2.5 pb-1 text-[11px] font-semibold"
+                >
+                  Biblioteca
+                </span>
+                <a
+                  href="/favorites/tracks"
+                >
+                  <div>
                     <div
-                      class="flex size-8 shrink-0 items-center justify-center"
+                      class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
+                      data-testid="sidebar-navigation-item"
                     >
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-disc"
-                        fill="none"
-                        height="24"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
+                      <div
+                        class="flex size-8 shrink-0 items-center justify-center"
                       >
-                        <circle
-                          cx="12"
-                          cy="12"
-                          r="10"
-                        />
-                        <circle
-                          cx="12"
-                          cy="12"
-                          r="2"
-                        />
-                      </svg>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-heart"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+                          />
+                        </svg>
+                      </div>
+                      <span
+                        class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+                      >
+                        Favorite tracks
+                      </span>
                     </div>
-                    <span
-                      class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
-                    >
-                      Favorite albums
-                    </span>
                   </div>
-                </div>
-              </a>
-              <a
-                href="/favorites/tracks"
-              >
-                <div>
-                  <div
-                    class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
-                    data-testid="sidebar-navigation-item"
-                  >
+                </a>
+                <a
+                  href="/favorites/albums"
+                >
+                  <div>
                     <div
-                      class="flex size-8 shrink-0 items-center justify-center"
+                      class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
+                      data-testid="sidebar-navigation-item"
                     >
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-music"
-                        fill="none"
-                        height="24"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
+                      <div
+                        class="flex size-8 shrink-0 items-center justify-center"
                       >
-                        <path
-                          d="M9 18V5l12-2v13"
-                        />
-                        <circle
-                          cx="6"
-                          cy="18"
-                          r="3"
-                        />
-                        <circle
-                          cx="18"
-                          cy="16"
-                          r="3"
-                        />
-                      </svg>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-disc3 lucide-disc-3"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle
+                            cx="12"
+                            cy="12"
+                            r="10"
+                          />
+                          <path
+                            d="M6 12c0-1.7.7-3.2 1.8-4.2"
+                          />
+                          <circle
+                            cx="12"
+                            cy="12"
+                            r="2"
+                          />
+                          <path
+                            d="M18 12c0 1.7-.7 3.2-1.8 4.2"
+                          />
+                        </svg>
+                      </div>
+                      <span
+                        class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+                      >
+                        Favorite albums
+                      </span>
                     </div>
-                    <span
-                      class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
-                    >
-                      Favorite tracks
-                    </span>
                   </div>
-                </div>
-              </a>
-              <a
-                href="/favorites/artists"
-              >
-                <div>
-                  <div
-                    class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
-                    data-testid="sidebar-navigation-item"
-                  >
+                </a>
+                <a
+                  href="/favorites/artists"
+                >
+                  <div>
                     <div
-                      class="flex size-8 shrink-0 items-center justify-center"
+                      class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
+                      data-testid="sidebar-navigation-item"
                     >
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-user"
-                        fill="none"
-                        height="24"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
+                      <div
+                        class="flex size-8 shrink-0 items-center justify-center"
                       >
-                        <path
-                          d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
-                        />
-                        <circle
-                          cx="12"
-                          cy="7"
-                          r="4"
-                        />
-                      </svg>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-user"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+                          />
+                          <circle
+                            cx="12"
+                            cy="7"
+                            r="4"
+                          />
+                        </svg>
+                      </div>
+                      <span
+                        class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+                      >
+                        Favorite artists
+                      </span>
                     </div>
-                    <span
-                      class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
-                    >
-                      Favorite artists
-                    </span>
                   </div>
-                </div>
-              </a>
-              <a
-                href="/playlists"
-              >
-                <div>
-                  <div
-                    class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
-                    data-testid="sidebar-navigation-item"
-                  >
+                </a>
+                <a
+                  href="/playlists"
+                >
+                  <div>
                     <div
-                      class="flex size-8 shrink-0 items-center justify-center"
+                      class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
+                      data-testid="sidebar-navigation-item"
                     >
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-list-music"
-                        fill="none"
-                        height="24"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
+                      <div
+                        class="flex size-8 shrink-0 items-center justify-center"
                       >
-                        <path
-                          d="M21 15V6"
-                        />
-                        <path
-                          d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
-                        />
-                        <path
-                          d="M12 12H3"
-                        />
-                        <path
-                          d="M16 6H3"
-                        />
-                        <path
-                          d="M12 18H3"
-                        />
-                      </svg>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-list-music"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M21 15V6"
+                          />
+                          <path
+                            d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+                          />
+                          <path
+                            d="M12 12H3"
+                          />
+                          <path
+                            d="M16 6H3"
+                          />
+                          <path
+                            d="M12 18H3"
+                          />
+                        </svg>
+                      </div>
+                      <span
+                        class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+                      >
+                        Playlists
+                      </span>
                     </div>
-                    <span
-                      class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
-                    >
-                      Playlists
-                    </span>
                   </div>
-                </div>
-              </a>
-              <a
-                href="/podcasts"
-              >
-                <div>
-                  <div
-                    class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
-                    data-testid="sidebar-navigation-item"
-                  >
+                </a>
+                <a
+                  href="/history"
+                >
+                  <div>
                     <div
-                      class="flex size-8 shrink-0 items-center justify-center"
+                      class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 hover:bg-background-tertiary/70"
+                      data-testid="sidebar-navigation-item"
                     >
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-mic-vocal"
-                        fill="none"
-                        height="24"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
+                      <div
+                        class="flex size-8 shrink-0 items-center justify-center"
                       >
-                        <path
-                          d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"
-                        />
-                        <path
-                          d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5"
-                        />
-                        <circle
-                          cx="16"
-                          cy="7"
-                          r="5"
-                        />
-                      </svg>
-                    </div>
-                    <span
-                      class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
-                    >
-                      Podcasts
-                    </span>
-                  </div>
-                </div>
-              </a>
-              <a
-                href="/history"
-              >
-                <div>
-                  <div
-                    class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) hover:bg-background-secondary border-transparent"
-                    data-testid="sidebar-navigation-item"
-                  >
-                    <div
-                      class="flex size-8 shrink-0 items-center justify-center"
-                    >
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-history"
-                        fill="none"
-                        height="24"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-history"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                          />
+                          <path
+                            d="M3 3v5h5"
+                          />
+                          <path
+                            d="M12 7v5l4 2"
+                          />
+                        </svg>
+                      </div>
+                      <span
+                        class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
                       >
-                        <path
-                          d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
-                        />
-                        <path
-                          d="M3 3v5h5"
-                        />
-                        <path
-                          d="M12 7v5l4 2"
-                        />
-                      </svg>
+                        History
+                      </span>
                     </div>
-                    <span
-                      class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
-                    >
-                      History
-                    </span>
                   </div>
-                </div>
-              </a>
+                </a>
+              </div>
+            </div>
+            <div
+              class="mt-2 flex flex-col gap-1 border-t border-white/[0.06] pt-2.5"
+            >
               <a
                 aria-current="page"
                 class="active"
@@ -556,9 +588,13 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               >
                 <div>
                   <div
-                    class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) bg-primary border-border font-bold"
+                    class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border py-1 transition-colors duration-200 bg-primary border-white/[0.08] font-semibold"
                     data-testid="sidebar-navigation-item"
                   >
+                    <span
+                      aria-hidden="true"
+                      class="bg-primary absolute top-1/2 left-0 h-5 w-1 -translate-y-1/2 rounded-r-full"
+                    />
                     <div
                       class="flex size-8 shrink-0 items-center justify-center"
                     >
@@ -566,13 +602,13 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                         aria-hidden="true"
                         class="lucide lucide-cable"
                         fill="none"
-                        height="24"
+                        height="18"
                         stroke="currentColor"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         stroke-width="2"
                         viewBox="0 0 24 24"
-                        width="24"
+                        width="18"
                         xmlns="http://www.w3.org/2000/svg"
                       >
                         <path
@@ -599,65 +635,65 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                       </svg>
                     </div>
                     <span
-                      class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+                      class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
                     >
                       Sources
                     </span>
                   </div>
                 </div>
               </a>
-            </div>
-            <div>
-              <div
-                class="flex w-full items-center overflow-hidden rounded-md border-(length:--border-width) cursor-pointer hover:bg-background-secondary border-transparent"
-                data-testid="sidebar-navigation-item"
-                role="button"
-              >
+              <div>
                 <div
-                  class="flex size-8 shrink-0 items-center justify-center"
+                  class="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200 cursor-pointer hover:bg-background-tertiary/70"
+                  data-testid="sidebar-navigation-item"
+                  role="button"
                 >
-                  <svg
-                    aria-hidden="true"
-                    class="lucide lucide-settings"
-                    fill="none"
-                    height="24"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                    width="24"
-                    xmlns="http://www.w3.org/2000/svg"
+                  <div
+                    class="flex size-8 shrink-0 items-center justify-center"
                   >
-                    <path
-                      d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-                    />
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="3"
-                    />
-                  </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-settings"
+                      fill="none"
+                      height="18"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="18"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="3"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="truncate text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
+                  >
+                    Preferences
+                  </span>
                 </div>
-                <span
-                  class="text-sm whitespace-nowrap transition-opacity duration-150 opacity-100"
-                >
-                  Preferences
-                </span>
               </div>
             </div>
           </div>
         </div>
         <div
-          class="absolute top-0 bottom-0 w-1 cursor-col-resize transition-colors right-0"
+          class="hover:bg-primary/40 absolute top-3 bottom-3 w-1 cursor-col-resize rounded-full transition-colors right-0"
         />
       </div>
       <main
-        class="bg-background-secondary min-h-0 flex-1 overflow-y-auto aurora-content w-full min-w-0"
+        class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-2xl md:border md:border-white/[0.07] aurora-content w-full min-w-0"
         data-testid="player-workspace-main"
       >
         <div
-          class="bg-background relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start px-6 pt-6"
+          class="relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start bg-transparent px-5 pt-5 sm:px-7 sm:pt-6"
           data-testid="sources-view"
         >
           <h1
@@ -1109,14 +1145,14 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
       </main>
       <div
         animate="[object Object]"
-        class="bg-background-secondary border-border relative flex-col overflow-hidden border-l-(length:--border-width) p-2 hidden md:flex"
+        class="bg-background-secondary relative flex-col overflow-hidden md:rounded-2xl md:border md:border-white/[0.07] p-2.5 hidden md:flex"
         transition="[object Object]"
       >
-        <span
-          class="mb-4 flex flex-row items-center justify-start"
+        <div
+          class="mb-3 flex flex-row items-center gap-2 justify-between px-1"
         >
           <button
-            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-10 justify-center top-2 px-2 left-1"
+            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-right"
             type="button"
@@ -1125,13 +1161,13 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               aria-hidden="true"
               class="lucide lucide-panel-right"
               fill="none"
-              height="24"
+              height="16"
               stroke="currentColor"
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="2"
               viewBox="0 0 24 24"
-              width="24"
+              width="16"
               xmlns="http://www.w3.org/2000/svg"
             >
               <rect
@@ -1146,10 +1182,23 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               />
             </svg>
           </button>
+          <div
+            class="min-w-0 flex-1 truncate"
+          >
+            <div
+              class="flex items-center gap-2"
+            >
+              <span
+                class="text-foreground text-sm font-semibold"
+              >
+                Queue
+              </span>
+            </div>
+          </div>
           <span
-            class="flex flex-1 items-center justify-end gap-1"
+            class="flex shrink-0 items-center justify-end gap-1"
           />
-        </span>
+        </div>
         <div
           class="flex flex-1 flex-col overflow-hidden"
         >
@@ -1160,44 +1209,50 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               class="min-h-0 flex-1"
             >
               <div
-                class="flex h-full flex-col items-center justify-center gap-4 p-8 text-center transition-opacity duration-150 opacity-100"
+                class="flex h-full flex-col items-center justify-center gap-3.5 p-6 text-center transition-opacity duration-150 opacity-100"
                 data-testid="queue-empty-state"
               >
-                <svg
-                  aria-hidden="true"
-                  class="lucide lucide-music text-foreground-secondary opacity-50"
-                  fill="none"
-                  height="64"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                  width="64"
-                  xmlns="http://www.w3.org/2000/svg"
+                <div
+                  class="bg-card text-foreground-secondary flex size-14 items-center justify-center rounded-2xl border border-white/[0.06]"
                 >
-                  <path
-                    d="M9 18V5l12-2v13"
-                  />
-                  <circle
-                    cx="6"
-                    cy="18"
-                    r="3"
-                  />
-                  <circle
-                    cx="18"
-                    cy="16"
-                    r="3"
-                  />
-                </svg>
-                <div>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-music"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M9 18V5l12-2v13"
+                    />
+                    <circle
+                      cx="6"
+                      cy="18"
+                      r="3"
+                    />
+                    <circle
+                      cx="18"
+                      cy="16"
+                      r="3"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="max-w-[210px]"
+                >
                   <div
-                    class="text-foreground text-lg font-bold"
+                    class="text-foreground text-sm font-semibold"
                   >
                     Queue is empty
                   </div>
                   <div
-                    class="text-foreground-secondary mt-2 text-sm"
+                    class="text-foreground-secondary mt-1 text-xs leading-relaxed"
                   >
                     Add tracks to start playing
                   </div>
@@ -1207,59 +1262,27 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
           </div>
         </div>
         <div
-          class="absolute top-0 bottom-0 w-1 cursor-col-resize transition-colors left-0"
+          class="hover:bg-primary/40 absolute top-3 bottom-3 w-1 cursor-col-resize rounded-full transition-colors left-0"
         />
       </div>
     </div>
     <div
       class="flex shrink-0 flex-col"
     >
-      <div
-        class="w-full select-none"
-      >
-        <div
-          aria-disabled="false"
-          class="relative h-4 w-full cursor-pointer"
-          data-testid="player-seek-bar"
-        >
-          <div
-            class="absolute right-0 left-0 z-10 flex h-full flex-row items-center justify-between px-2 pt-0.5 text-xs leading-none"
-          >
-            <span
-              class="text-foreground tabular-nums"
-            >
-              0:00
-            </span>
-            <span
-              class="text-foreground tabular-nums"
-            >
-              0:00
-            </span>
-          </div>
-          <div
-            class="border-border bg-background-secondary absolute inset-0 border-t-(length:--border-width)"
-          >
-            <div
-              class="bg-primary h-full transition-none"
-              style="width: 0%;"
-            />
-          </div>
-        </div>
-      </div>
       <footer
-        class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-14 px-2 py-1.5 sm:h-16 sm:px-4 aurora-player"
+        class="bg-background-secondary border-border flex items-center border-t-(length:--border-width) h-auto min-h-[76px] px-3 py-2 sm:min-h-[82px] sm:px-5 sm:py-2.5 aurora-player"
       >
         <div
-          class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4"
+          class="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(200px,1fr)_minmax(300px,1.5fr)_minmax(180px,1fr)] sm:items-center sm:gap-5"
         >
           <div
             class="min-w-0 flex-1 sm:flex-initial"
           >
             <div
-              class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3"
+              class="flex min-w-0 flex-1 items-center gap-3 sm:gap-3.5"
             >
               <div
-                class="border-border bg-background-secondary size-9 shrink-0 overflow-hidden rounded-md border-(length:--border-width) sm:size-12"
+                class="bg-background-tertiary relative size-11 shrink-0 overflow-hidden rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.4)] ring-1 ring-white/10 sm:size-13"
               >
                 <div
                   class="text-foreground-secondary flex size-full items-center justify-center"
@@ -1269,13 +1292,13 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                     aria-hidden="true"
                     class="lucide lucide-music2 lucide-music-2"
                     fill="none"
-                    height="16"
+                    height="18"
                     stroke="currentColor"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     stroke-width="2"
                     viewBox="0 0 24 24"
-                    width="16"
+                    width="18"
                     xmlns="http://www.w3.org/2000/svg"
                   >
                     <circle
@@ -1293,7 +1316,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                 class="min-w-0 flex-1"
               >
                 <div
-                  class="text-foreground text-xs leading-tight font-bold break-words sm:text-sm"
+                  class="text-foreground truncate text-sm leading-tight font-semibold"
                   data-testid="now-playing-title"
                 >
                   Sin reproducir
@@ -1302,24 +1325,63 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
             </div>
           </div>
           <div
-            class="shrink-0 justify-self-center"
+            class="w-full min-w-0 justify-self-center"
           >
             <div
-              class="aurora-transport flex items-center gap-1"
+              class="aurora-player-center flex w-full max-w-[540px] flex-col items-center gap-1"
             >
               <div
-                class="flex items-center justify-center gap-1 sm:gap-2 aurora-playback-controls"
+                class="aurora-transport flex items-center gap-1"
               >
-                <div>
+                <div
+                  class="flex items-center justify-center gap-1 sm:gap-2 aurora-playback-controls"
+                >
+                  <div>
+                    <button
+                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                      data-headlessui-state=""
+                      data-testid="player-shuffle-button"
+                      type="button"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-shuffle"
+                        fill="none"
+                        height="16"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="16"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="m18 14 4 4-4 4"
+                        />
+                        <path
+                          d="m18 2 4 4-4 4"
+                        />
+                        <path
+                          d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"
+                        />
+                        <path
+                          d="M2 6h1.972a4 4 0 0 1 3.6 2.2"
+                        />
+                        <path
+                          d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"
+                        />
+                      </svg>
+                    </button>
+                  </div>
                   <button
                     class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
                     data-headlessui-state=""
-                    data-testid="player-shuffle-button"
                     type="button"
                   >
                     <svg
                       aria-hidden="true"
-                      class="lucide lucide-shuffle"
+                      class="lucide lucide-skip-back"
                       fill="none"
                       height="16"
                       stroke="currentColor"
@@ -1331,110 +1393,46 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <path
-                        d="m18 14 4 4-4 4"
+                        d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"
                       />
                       <path
-                        d="m18 2 4 4-4 4"
-                      />
-                      <path
-                        d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"
-                      />
-                      <path
-                        d="M2 6h1.972a4 4 0 0 1 3.6 2.2"
-                      />
-                      <path
-                        d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"
+                        d="M3 20V4"
                       />
                     </svg>
                   </button>
-                </div>
-                <button
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
-                  data-headlessui-state=""
-                  type="button"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="lucide lucide-skip-back"
-                    fill="none"
-                    height="16"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                    width="16"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"
-                    />
-                    <path
-                      d="M3 20V4"
-                    />
-                  </svg>
-                </button>
-                <button
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center shadow-none sm:size-10"
-                  data-headlessui-state=""
-                  data-testid="player-play-button"
-                  type="button"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="lucide lucide-play"
-                    fill="none"
-                    height="18"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                    width="18"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
-                    />
-                  </svg>
-                </button>
-                <button
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
-                  data-headlessui-state=""
-                  data-testid="player-next-button"
-                  type="button"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="lucide lucide-skip-forward"
-                    fill="none"
-                    height="16"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                    width="16"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M21 4v16"
-                    />
-                    <path
-                      d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"
-                    />
-                  </svg>
-                </button>
-                <div>
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="inline-flex cursor-pointer items-center whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
                     data-headlessui-state=""
-                    data-testid="player-repeat-button"
+                    data-testid="player-play-button"
                     type="button"
                   >
                     <svg
                       aria-hidden="true"
-                      class="lucide lucide-repeat"
+                      class="lucide lucide-play ml-0.5 fill-current"
+                      fill="none"
+                      height="18"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="18"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    data-headlessui-state=""
+                    data-testid="player-next-button"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-skip-forward"
                       fill="none"
                       height="16"
                       stroke="currentColor"
@@ -1446,131 +1444,235 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <path
-                        d="m17 2 4 4-4 4"
+                        d="M21 4v16"
                       />
                       <path
-                        d="M3 11v-1a4 4 0 0 1 4-4h14"
+                        d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"
+                      />
+                    </svg>
+                  </button>
+                  <div>
+                    <button
+                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                      data-headlessui-state=""
+                      data-testid="player-repeat-button"
+                      type="button"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-repeat"
+                        fill="none"
+                        height="16"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="16"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="m17 2 4 4-4 4"
+                        />
+                        <path
+                          d="M3 11v-1a4 4 0 0 1 4-4h14"
+                        />
+                        <path
+                          d="m7 22-4-4 4-4"
+                        />
+                        <path
+                          d="M21 13v1a4 4 0 0 1-4 4H3"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="aurora-cast-control"
+                >
+                  <button
+                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    data-headlessui-state=""
+                    data-testid="player-cast-button"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-airplay"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"
                       />
                       <path
-                        d="m7 22-4-4 4-4"
-                      />
-                      <path
-                        d="M21 13v1a4 4 0 0 1-4 4H3"
+                        d="m12 15 5 6H7Z"
                       />
                     </svg>
                   </button>
                 </div>
               </div>
               <div
-                class="aurora-cast-control"
+                class="flex w-full items-center gap-2.5 select-none"
               >
-                <button
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
-                  data-headlessui-state=""
-                  data-testid="player-cast-button"
-                  type="button"
+                <span
+                  class="text-foreground-secondary w-9 text-right text-[11px] font-medium tabular-nums"
                 >
-                  <svg
-                    aria-hidden="true"
-                    class="lucide lucide-airplay"
-                    fill="none"
-                    height="16"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                    width="16"
-                    xmlns="http://www.w3.org/2000/svg"
+                  0:00
+                </span>
+                <div
+                  aria-disabled="false"
+                  class="group relative flex h-5 flex-1 items-center cursor-pointer"
+                  data-testid="player-seek-bar"
+                >
+                  <div
+                    class="relative h-1.5 w-full overflow-hidden rounded-full bg-white/[0.12] transition-[height] duration-150 group-hover:h-2"
                   >
-                    <path
-                      d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"
+                    <div
+                      class="bg-primary h-full rounded-full transition-none"
+                      style="width: 0%;"
                     />
-                    <path
-                      d="m12 15 5 6H7Z"
-                    />
-                  </svg>
-                </button>
+                  </div>
+                  <div
+                    class="pointer-events-none absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-white shadow-[0_0_10px_rgba(20,216,163,0.65)] transition-transform duration-150 group-hover:scale-100"
+                    style="left: 0%;"
+                  />
+                </div>
+                <span
+                  class="text-foreground-secondary w-10 text-left text-[11px] font-medium tabular-nums"
+                >
+                  0:00
+                </span>
               </div>
             </div>
           </div>
           <div
-            class="hidden justify-self-end sm:block"
+            class="hidden justify-self-end sm:flex sm:items-center sm:gap-2"
           >
             <div
               class="flex items-center gap-2"
             >
-              <button
-                class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-10 justify-center"
-                data-headlessui-state=""
-                type="button"
-              >
-                <svg
-                  aria-hidden="true"
-                  class="lucide lucide-volume2 lucide-volume-2"
-                  fill="none"
-                  height="16"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                  width="16"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
-                  />
-                  <path
-                    d="M16 9a5 5 0 0 1 0 6"
-                  />
-                  <path
-                    d="M19.364 18.364a9 9 0 0 0 0-12.728"
-                  />
-                </svg>
-              </button>
               <div
-                class="w-24"
-                data-testid="player-volume-slider"
+                class="flex items-center gap-2"
               >
+                <button
+                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-10 justify-center"
+                  data-headlessui-state=""
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-volume2 lucide-volume-2"
+                    fill="none"
+                    height="16"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+                    />
+                    <path
+                      d="M16 9a5 5 0 0 1 0 6"
+                    />
+                    <path
+                      d="M19.364 18.364a9 9 0 0 0 0-12.728"
+                    />
+                  </svg>
+                </button>
                 <div
-                  class="flex w-full flex-col gap-2"
+                  class="w-24"
+                  data-testid="player-volume-slider"
                 >
                   <div
-                    class="relative h-6 w-full overscroll-contain"
+                    class="flex w-full flex-col gap-2"
                   >
                     <div
-                      class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
+                      class="relative h-6 w-full overscroll-contain"
                     >
                       <div
-                        class="border-border bg-background-input relative h-3 w-full rounded-md border-(length:--border-width)"
+                        class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
                       >
                         <div
-                          class="bg-primary absolute top-0 left-0 h-full rounded-l"
-                          style="width: 100%;"
-                        />
-                        <div
-                          class="border-border absolute top-1/2 -ml-2 h-5 w-5 -translate-y-1/2 rounded-full border-(length:--border-width) bg-white"
-                          style="left: 100%;"
-                        />
+                          class="relative h-1.5 w-full rounded-full bg-white/[0.14]"
+                        >
+                          <div
+                            class="bg-primary absolute top-0 left-0 h-full rounded-full"
+                            style="width: 100%;"
+                          />
+                          <div
+                            class="absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
+                            style="left: 100%;"
+                          />
+                        </div>
                       </div>
+                      <input
+                        aria-labelledby=":rg:-label"
+                        aria-valuemax="100"
+                        aria-valuemin="0"
+                        aria-valuenow="100"
+                        aria-valuetext="100"
+                        class="absolute inset-0 z-[1] h-6 w-full appearance-none opacity-0 cursor-pointer"
+                        id=":rg:"
+                        max="100"
+                        min="0"
+                        step="1"
+                        type="range"
+                        value="100"
+                      />
                     </div>
-                    <input
-                      aria-labelledby=":rg:-label"
-                      aria-valuemax="100"
-                      aria-valuemin="0"
-                      aria-valuenow="100"
-                      aria-valuetext="100"
-                      class="absolute inset-0 z-[1] h-6 w-full appearance-none opacity-0 cursor-pointer"
-                      id=":rg:"
-                      max="100"
-                      min="0"
-                      step="1"
-                      type="range"
-                      value="100"
-                    />
                   </div>
                 </div>
+              </div>
+              <div>
+                <button
+                  aria-label="Ocultar cola"
+                  aria-pressed="true"
+                  class="relative hidden h-9 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium transition-colors duration-200 md:inline-flex bg-primary/15 text-primary"
+                  data-testid="player-queue-toggle-button"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-list-music size-4"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M21 15V6"
+                    />
+                    <path
+                      d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+                    />
+                    <path
+                      d="M12 12H3"
+                    />
+                    <path
+                      d="M16 6H3"
+                    />
+                    <path
+                      d="M12 18H3"
+                    />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
@@ -1585,7 +1687,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="lucide lucide-gauge size-6"
+            class="lucide lucide-house size-6"
             fill="none"
             height="24"
             stroke="currentColor"
@@ -1597,16 +1699,16 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
             xmlns="http://www.w3.org/2000/svg"
           >
             <path
-              d="m12 14 4-4"
+              d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"
             />
             <path
-              d="M3.34 19a10 10 0 1 1 17.32 0"
+              d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
             />
           </svg>
           <span
             class="text-center text-[11px] leading-tight whitespace-nowrap sm:text-xs"
           >
-            Panel
+            Inicio
           </span>
         </a>
         <a
@@ -1676,7 +1778,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
           </span>
         </a>
         <button
-          class="flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 transition-all active:scale-95 text-primary scale-105 font-bold"
+          class="flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-colors active:scale-95 text-foreground-secondary hover:text-foreground"
         >
           <svg
             aria-hidden="true"

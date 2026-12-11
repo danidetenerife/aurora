@@ -28,11 +28,11 @@ export const useLayoutStore = create<LayoutState>()(
     (set) => ({
       leftSidebar: {
         isCollapsed: isMobileDevice,
-        width: 200,
+        width: 224,
       },
       rightSidebar: {
         isCollapsed: isMobileDevice,
-        width: 320,
+        width: 300,
       },
       toggleLeftSidebar: () =>
         set((state) => ({

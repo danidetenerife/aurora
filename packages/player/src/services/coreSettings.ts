@@ -103,7 +103,7 @@ export const CORE_SETTINGS: SettingDefinition[] = [
     description: 'preferences.playback.discoveryVariety.description',
     category: 'playback',
     kind: 'number',
-    default: 0.5,
+    default: 0.65,
     widget: {
       type: 'slider',
       min: 0,

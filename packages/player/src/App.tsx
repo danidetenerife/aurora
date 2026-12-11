@@ -22,7 +22,20 @@ const router = createRouter({
   defaultPreload: 'intent',
   defaultNotFoundComponent: () => <Navigate to="/dashboard" />,
 });
-export const defaultQueryClient = new QueryClient();
+const QUERY_STALE_TIME_MS = 5 * 60 * 1000;
+const QUERY_GC_TIME_MS = 30 * 60 * 1000;
+const IS_TEST_ENV = process.env.NODE_ENV === 'test';
+
+export const defaultQueryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: IS_TEST_ENV ? 0 : QUERY_STALE_TIME_MS,
+      gcTime: IS_TEST_ENV ? 0 : QUERY_GC_TIME_MS,
+      refetchOnWindowFocus: false,
+      retry: IS_TEST_ENV ? false : 1,
+    },
+  },
+});
 
 declare module '@tanstack/react-router' {
   interface Register {

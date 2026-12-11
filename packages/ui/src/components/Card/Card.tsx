@@ -1,9 +1,7 @@
-import { CassetteTape } from 'lucide-react';
+import { Disc3, Play } from 'lucide-react';
 import { FC, ReactNode } from 'react';
 
 import { cn } from '../../utils';
-import { Box } from '../Box';
-import { Button } from '../Button';
 import { ImageReveal } from '../ImageReveal';
 
 type CardProps = {
@@ -26,65 +24,80 @@ export const Card: FC<CardProps> = ({
   onClick,
   imageReveal = true,
   action,
-}) => (
-  <Button
-    as={action ? 'div' : 'button'}
-    data-testid="card"
-    size="flexible"
-    className={cn(
-      'flex w-full max-w-[11.5rem] flex-col items-stretch gap-2 p-2 text-left',
-      className,
-    )}
-    onClick={onClick}
-  >
-    <Box
-      variant="primary"
-      shadow="none"
-      className="relative aspect-square w-full items-center justify-center overflow-hidden p-0"
-    >
-      {action && (
-        <div
-          className="absolute top-2 right-2 z-10"
-          onClick={(event) => event.stopPropagation()}
-          onKeyDown={(event) => event.stopPropagation()}
-        >
-          {action}
-        </div>
-      )}
-      {image ?? (
-        <ImageReveal
-          enabled={imageReveal}
-          src={src}
-          alt={title}
-          className="absolute inset-0"
-          imgClassName="h-full w-full object-cover"
-          placeholder={
-            <CassetteTape
-              size={96}
-              absoluteStrokeWidth
-              className="opacity-20"
-            />
-          }
-        />
-      )}
-    </Box>
+}) => {
+  const Tag = action ? 'div' : 'button';
 
-    {(title || subtitle) && (
-      <div className="min-w-0">
-        {title && (
+  return (
+    <Tag
+      type={action ? undefined : 'button'}
+      role={action && onClick ? 'button' : undefined}
+      tabIndex={action && onClick ? 0 : undefined}
+      data-testid="card"
+      className={cn(
+        'group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]',
+        className,
+      )}
+      onClick={onClick}
+      onKeyDown={
+        action && onClick
+          ? (event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+    >
+      <div className="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.06]">
+        {action && (
           <div
-            data-testid="card-title"
-            className="text-foreground text-sm leading-snug font-bold break-normal [overflow-wrap:anywhere] whitespace-normal"
+            className="absolute top-2 right-2 z-20"
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => event.stopPropagation()}
           >
-            {title}
+            {action}
           </div>
         )}
-        {subtitle && (
-          <div className="text-foreground mt-0.5 text-xs leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal opacity-60">
-            {subtitle}
+        {image ?? (
+          <ImageReveal
+            enabled={imageReveal}
+            src={src}
+            alt={title}
+            className="absolute inset-0"
+            imgClassName="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            placeholder={
+              <Disc3
+                size={44}
+                className="text-foreground-secondary opacity-40"
+              />
+            }
+          />
+        )}
+        {onClick && (
+          <div className="bg-primary text-primary-foreground pointer-events-none absolute right-2.5 bottom-2.5 z-10 flex size-10 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-[0_8px_20px_rgba(20,216,163,0.4)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100">
+            <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
           </div>
         )}
       </div>
-    )}
-  </Button>
-);
+
+      {(title || subtitle) && (
+        <div className="min-w-0 px-0.5">
+          {title && (
+            <div
+              data-testid="card-title"
+              className="text-foreground line-clamp-2 text-sm leading-snug font-semibold break-normal [overflow-wrap:anywhere] whitespace-normal"
+            >
+              {title}
+            </div>
+          )}
+          {subtitle && (
+            <div className="text-foreground-secondary mt-1 line-clamp-1 text-xs leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal">
+              {subtitle}
+            </div>
+          )}
+        </div>
+      )}
+    </Tag>
+  );
+};

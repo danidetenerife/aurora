@@ -1,12 +1,15 @@
 import { useNavigate } from '@tanstack/react-router';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Disc3, ListMusic } from 'lucide-react';
 import { FC, useMemo } from 'react';
 
+import { useTranslation } from '@aurora/i18n';
 import { pickArtwork } from '@aurora/model';
 
-import { useQueueActions } from '../../../hooks/useQueueActions';
+import { playbackManager } from '../../../services/playback';
 import { useFavoritesStore } from '../../../stores/favoritesStore';
 import { usePlaylistStore } from '../../../stores/playlistStore';
+import { useProvidersStore } from '../../../stores/providersStore';
+import { useQueueStore } from '../../../stores/queueStore';
 
 type QuickCard = {
   id: string;
@@ -17,62 +20,31 @@ type QuickCard = {
   onClick: () => void;
 };
 
-const DEFAULT_QUICK_CARDS: Omit<QuickCard, 'onClick'>[] = [
-  {
-    id: 'quick-1',
-    title: 'Retorciendo palabras',
-    subtitle: 'Fangoria',
-    imageUrl:
-      'https://i.scdn.co/image/ab67616d0000b27387dc4e0b04a9910d54032d84',
-  },
-  {
-    id: 'quick-2',
-    title: 'Sólo TEMAZOS',
-    subtitle: 'Mix • 50 canciones',
-    imageUrl:
-      'https://i.scdn.co/image/ab67616d0000b27376c66cf1b046e7f722ffec7f',
-    isPlaylist: true,
-  },
-  {
-    id: 'quick-3',
-    title: 'Bésame en la Boca',
-    subtitle: 'Canción',
-    imageUrl:
-      'https://i.scdn.co/image/ab67616d0000b273820fa49c362be44d320294d7',
-  },
-  {
-    id: 'quick-4',
-    title: 'DON OMAR',
-    subtitle: 'Artista',
-    imageUrl:
-      'https://i.scdn.co/image/ab67616d0000b2730623e1e9c8e87498c8959d2a',
-  },
-  {
-    id: 'quick-5',
-    title: 'Ya pedo quién sabe',
-    subtitle: 'Grupo Frontera',
-    imageUrl:
-      'https://i.scdn.co/image/ab67616d0000b27341e8d47910901e19488d9e26',
-  },
-  {
-    id: 'quick-6',
-    title: 'CHRISTIAN NODAL',
-    subtitle: 'Artista',
-    imageUrl:
-      'https://i.scdn.co/image/ab67616d0000b273cc09673898a101b7a8a07c03',
-  },
-];
-
 export const QuickAccessWidget: FC = () => {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
-  const queue = useQueueActions();
   const playlistIndex = usePlaylistStore((state) => state.index);
-  const favoriteTracks = useFavoritesStore((state) => state.tracks);
+  const favoriteAlbums = useFavoritesStore((state) => state.albums);
+  const favoriteArtists = useFavoritesStore((state) => state.artists);
+  const currentItem = useQueueStore((state) => state.items[state.currentIndex]);
 
   const cards: QuickCard[] = useMemo(() => {
     const dynamicCards: QuickCard[] = [];
 
-    // Add user playlists
+    if (currentItem?.track) {
+      dynamicCards.push({
+        id: `resume-${currentItem.id}`,
+        title: currentItem.track.title,
+        subtitle:
+          currentItem.track.artists?.[0]?.name ||
+          t('hero.resumeListening', 'Seguir escuchando'),
+        imageUrl:
+          pickArtwork(currentItem.track.artwork, 'cover', 300)?.url ??
+          pickArtwork(currentItem.track.artwork, 'thumbnail', 160)?.url,
+        onClick: () => playbackManager.play(),
+      });
+    }
+
     for (const playlist of playlistIndex) {
       if (dynamicCards.length >= 6) {
         break;
@@ -94,117 +66,125 @@ export const QuickAccessWidget: FC = () => {
       });
     }
 
-    // Add user favorite tracks
-    for (const fav of favoriteTracks) {
-      if (dynamicCards.length >= 8) {
+    for (const albumEntry of favoriteAlbums) {
+      if (dynamicCards.length >= 6) {
         break;
       }
-      const track = fav.ref;
+      const album = albumEntry.ref;
+      const providerId =
+        album.source?.provider ||
+        useProvidersStore.getState().getActive('metadata') ||
+        'youtube-music';
       dynamicCards.push({
-        id: `fav-${track.source.id}`,
-        title: track.title,
-        subtitle: track.artists?.[0]?.name,
-        imageUrl: pickArtwork(track.artwork, 'cover', 300)?.url,
+        id: `alb-${album.source.id}`,
+        title: album.title,
+        subtitle: album.artists?.[0]?.name,
+        imageUrl: pickArtwork(album.artwork, 'cover', 300)?.url,
         onClick: () => {
-          queue.playTracks([track], 0);
+          void navigate({
+            to: '/album/$providerId/$albumId',
+            params: { providerId, albumId: album.source.id },
+          });
         },
       });
     }
 
-    // Fill with default quick cards if needed
-    for (const def of DEFAULT_QUICK_CARDS) {
+    for (const artistEntry of favoriteArtists) {
       if (dynamicCards.length >= 6) {
         break;
       }
+      const artist = artistEntry.ref;
+      const providerId =
+        artist.source?.provider ||
+        useProvidersStore.getState().getActive('metadata') ||
+        'youtube-music';
       dynamicCards.push({
-        ...def,
+        id: `art-${artist.source.id || artist.name}`,
+        title: artist.name,
+        subtitle: 'Artista',
+        imageUrl: pickArtwork(artist.artwork, 'cover', 300)?.url,
         onClick: () => {
           void navigate({
-            to: '/search',
-            search: { q: def.title },
+            to: '/artist/$providerId/$artistId',
+            params: {
+              providerId,
+              artistId: encodeURIComponent(artist.source?.id || artist.name),
+            },
           });
         },
       });
     }
 
     return dynamicCards;
-  }, [playlistIndex, favoriteTracks, queue, navigate]);
+  }, [
+    currentItem,
+    playlistIndex,
+    favoriteAlbums,
+    favoriteArtists,
+    navigate,
+    t,
+  ]);
+
+  if (cards.length === 0) {
+    return null;
+  }
 
   return (
-    <div className="flex flex-col gap-2.5">
-      {/* Header with data-testid="mobile-dashboard-greeting" */}
+    <section className="flex flex-col gap-3">
       <button
         type="button"
-        data-testid="mobile-dashboard-greeting"
         onClick={() => void navigate({ to: '/playlists' })}
-        className="flex w-full cursor-pointer items-center justify-between px-1 text-left transition-opacity focus:outline-none active:opacity-80"
+        className="focus-visible:outline-primary flex w-full cursor-pointer items-center justify-between rounded-lg px-1 text-left transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-80"
       >
-        <div className="flex flex-col">
-          <div className="flex items-center gap-1.5">
-            <div className="flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 text-[9px] font-black text-white select-none">
-              D
-            </div>
-            <span className="text-[11px] font-black tracking-wider text-zinc-400 uppercase select-none">
-              DANIEL DELGADO
-            </span>
-          </div>
-          <h2 className="mt-0.5 text-xl font-bold tracking-tight text-white select-none">
-            Acceso rápido
-          </h2>
-        </div>
-        <ChevronRight className="h-5 w-5 text-zinc-400 select-none" />
+        <h2 className="text-foreground text-lg leading-7 font-semibold tracking-tight select-none">
+          {t('hero.quickAccess', 'Acceso rápido')}
+        </h2>
+        <ChevronRight
+          className="text-foreground-secondary size-5 select-none"
+          aria-hidden="true"
+        />
       </button>
 
-      {/* 2-Row Horizontal Scrolling Grid */}
-      <div className="no-scrollbar grid snap-x snap-mandatory auto-cols-[145px] grid-flow-col grid-rows-2 gap-2.5 overflow-x-auto px-1 pb-1 select-none">
+      <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-1 select-none">
         {cards.map((card) => (
           <button
             key={card.id}
             type="button"
             onClick={card.onClick}
-            className="group relative flex h-28 w-full cursor-pointer snap-start flex-col justify-end overflow-hidden rounded-lg bg-zinc-900 text-left shadow-md ring-1 shadow-black/60 ring-white/10 transition-transform focus:outline-none active:scale-95"
+            className="border-border bg-background-secondary hover:bg-card focus-visible:outline-primary flex w-44 flex-none cursor-pointer snap-start items-center gap-2.5 rounded-xl border p-2 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
           >
-            {card.imageUrl ? (
-              <img
-                src={card.imageUrl}
-                alt={card.title}
-                className="absolute inset-0 h-full w-full object-cover brightness-75 transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-              />
-            ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950" />
-            )}
-
-            {/* Gradient overlay for title legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-
-            {card.isPlaylist && (
-              <div className="absolute top-2 left-2 flex items-center gap-1 rounded bg-black/60 px-1.5 py-0.5 backdrop-blur-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-                <span className="text-[9px] font-bold tracking-wider text-white uppercase">
-                  Mix
-                </span>
-              </div>
-            )}
-
-            <div className="relative z-10 p-2.5">
-              <div className="text-xs leading-tight font-bold break-words text-white drop-shadow-sm">
+            <div className="bg-background-tertiary size-11 shrink-0 overflow-hidden rounded">
+              {card.imageUrl ? (
+                <img
+                  src={card.imageUrl}
+                  alt={card.title}
+                  className="size-full object-cover"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <div className="text-foreground-secondary flex size-full items-center justify-center">
+                  {card.isPlaylist ? (
+                    <ListMusic className="size-4" aria-hidden="true" />
+                  ) : (
+                    <Disc3 className="size-4" aria-hidden="true" />
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="text-foreground truncate text-xs leading-4 font-semibold">
                 {card.title}
               </div>
               {card.subtitle && (
-                <div className="mt-0.5 text-[10px] leading-tight break-words text-zinc-300 drop-shadow-sm">
+                <div className="text-foreground-secondary mt-0.5 truncate text-xs leading-4 font-normal">
                   {card.subtitle}
                 </div>
               )}
             </div>
-
-            {/* Subtle red bottom indicator for playlists */}
-            {card.isPlaylist && (
-              <div className="absolute right-0 bottom-0 left-0 h-0.5 bg-red-600" />
-            )}
           </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 };

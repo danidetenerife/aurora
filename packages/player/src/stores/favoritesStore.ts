@@ -234,11 +234,13 @@ export const useFavoritesStore: UseBoundStore<StoreApi<FavoritesState>> =
         deletedKeys,
       });
       await saveToDisk();
-      try {
-        const { p2pSyncService } = await import('../services/p2pSyncService');
-        void p2pSyncService.pushLocalChangesToPc();
-      } catch {
-        // ignore
+      if (process.env.NODE_ENV !== 'test') {
+        try {
+          const { p2pSyncService } = await import('../services/p2pSyncService');
+          void p2pSyncService.pushLocalChangesToPc();
+        } catch {
+          // ignore
+        }
       }
     },
     isTrackFavorite: (

@@ -85,60 +85,103 @@ export const createDashboardProvider = (
 
     fetchTopTracks: async (): Promise<Track[]> => {
       try {
-        const favArtists = (await api?.Favorites?.getArtists?.()) || [];
-        const favTracks = (await api?.Favorites?.getTracks?.()) || [];
+        const [favArtists, favTracks] = await Promise.all([
+          api?.Favorites?.getArtists?.().catch(() => []) ?? Promise.resolve([]),
+          api?.Favorites?.getTracks?.().catch(() => []) ?? Promise.resolve([]),
+        ]);
+
+        const favoriteTrackIds = new Set<string>();
+        const favoriteSignatures = new Set<string>();
+        for (const favoriteTrack of favTracks) {
+          const sourceId = favoriteTrack.ref?.source?.id?.toLowerCase().trim();
+          if (sourceId) {
+            favoriteTrackIds.add(sourceId);
+          }
+          const primaryArtist = (favoriteTrack.ref?.artists?.[0]?.name ?? '')
+            .toLowerCase()
+            .trim();
+          const title = (favoriteTrack.ref?.title ?? '').toLowerCase().trim();
+          if (title) {
+            favoriteSignatures.add(`${primaryArtist}::${title}`);
+          }
+        }
+
+        const isSavedFavorite = (track: Track): boolean => {
+          const trackId = track.source?.id?.toLowerCase().trim();
+          if (trackId && favoriteTrackIds.has(trackId)) {
+            return true;
+          }
+          const primaryArtist = (track.artists?.[0]?.name ?? '')
+            .toLowerCase()
+            .trim();
+          const title = (track.title ?? '').toLowerCase().trim();
+          return Boolean(
+            title && favoriteSignatures.has(`${primaryArtist}::${title}`),
+          );
+        };
 
         const artistNames = favArtists
           .map((artistEntry) => artistEntry.ref?.name)
           .filter((name): name is string => Boolean(name));
 
-        if (
-          artistNames.length === 0 &&
-          favTracks.length === 0 &&
-          typeof client.getExplore === 'function'
-        ) {
-          try {
-            const explore = await client.getExplore();
-            if (explore.topTracks.length > 0) {
-              return explore.topTracks.map((song) =>
-                mapSongToTrack(song, 'youtube-music'),
-              );
-            }
-          } catch {
-            void 0;
-          }
-        }
-
-        const targetArtists =
-          artistNames.length > 0
-            ? artistNames
-            : ['The Weeknd', 'Dua Lipa', 'Bruno Mars', 'Coldplay'];
-
         const accumulatedSongs: Track[] = [];
+        const fallbackSongs: Track[] = [];
         const seenIds = new Set<string>();
 
-        for (const favoriteTrack of favTracks.slice(0, 5)) {
-          if (favoriteTrack.ref && favoriteTrack.ref.source) {
-            seenIds.add(favoriteTrack.ref.source.id);
-            accumulatedSongs.push(favoriteTrack.ref);
+        const pushTrack = (track: Track) => {
+          const idKey =
+            track.source?.id || `${track.artists?.[0]?.name}-${track.title}`;
+          if (seenIds.has(idKey)) {
+            return;
           }
-        }
+          seenIds.add(idKey);
+          if (isSavedFavorite(track)) {
+            fallbackSongs.push(track);
+          } else {
+            accumulatedSongs.push(track);
+          }
+        };
 
-        for (const artist of targetArtists.slice(0, 4)) {
+        if (typeof client.getExplore === 'function') {
           try {
-            const songs = await client.searchSongs(artist, 6);
-            for (const song of songs) {
-              if (!seenIds.has(song.id)) {
-                seenIds.add(song.id);
-                accumulatedSongs.push(mapSongToTrack(song, 'youtube-music'));
-              }
+            const explore = await client.getExplore();
+            for (const song of explore.topTracks) {
+              pushTrack(mapSongToTrack(song, 'youtube-music'));
             }
           } catch {
             void 0;
           }
         }
 
-        return accumulatedSongs;
+        if (
+          artistNames.length > 0 &&
+          typeof client.searchSongs === 'function'
+        ) {
+          const rotationIndex = Math.floor(Date.now() / (1000 * 60 * 10));
+          const offset = rotationIndex % artistNames.length;
+          const rotatedArtists = [
+            ...artistNames.slice(offset),
+            ...artistNames.slice(0, offset),
+          ].slice(0, 3);
+
+          const artistSongResults = await Promise.allSettled(
+            rotatedArtists.map((artist) => client.searchSongs(artist, 5)),
+          );
+          for (const result of artistSongResults) {
+            if (result.status !== 'fulfilled') {
+              continue;
+            }
+            for (const song of result.value) {
+              pushTrack(mapSongToTrack(song, 'youtube-music'));
+            }
+          }
+        }
+
+        if (accumulatedSongs.length >= 6) {
+          return accumulatedSongs.slice(0, 24);
+        }
+
+        return [...accumulatedSongs, ...fallbackSongs].slice(0, 24);
       } catch {
         return [];
       }
@@ -146,52 +189,58 @@ export const createDashboardProvider = (
 
     fetchNewReleases: async (): Promise<AlbumRef[]> => {
       try {
-        const favArtists = (await api?.Favorites?.getArtists?.()) || [];
+        const favArtists =
+          (await api?.Favorites?.getArtists?.().catch(() => [])) || [];
         const artistNames = favArtists
           .map((artistEntry) => artistEntry.ref?.name)
           .filter((name): name is string => Boolean(name));
 
-        if (
-          artistNames.length === 0 &&
-          typeof client.getExplore === 'function'
-        ) {
-          try {
-            const explore = await client.getExplore();
-            if (explore.newReleases.length > 0) {
-              return explore.newReleases.map((album) =>
-                mapAlbumToAlbumRef(album, 'youtube-music'),
-              );
-            }
-          } catch {
-            void 0;
-          }
-        }
-
-        const targetArtists =
-          artistNames.length > 0
-            ? artistNames
-            : ['The Weeknd', 'Dua Lipa', 'Coldplay'];
-
         const accumulatedAlbums: AlbumRef[] = [];
         const seenIds = new Set<string>();
 
-        for (const artist of targetArtists.slice(0, 6)) {
+        const pushAlbum = (album: AlbumRef) => {
+          if (!seenIds.has(album.source.id)) {
+            seenIds.add(album.source.id);
+            accumulatedAlbums.push(album);
+          }
+        };
+
+        if (typeof client.getExplore === 'function') {
           try {
-            const albums = await client.searchAlbums(artist, 3);
-            for (const album of albums) {
-              if (!seenIds.has(album.id)) {
-                seenIds.add(album.id);
-                accumulatedAlbums.push(
-                  mapAlbumToAlbumRef(album, 'youtube-music'),
-                );
-              }
+            const explore = await client.getExplore();
+            for (const album of explore.newReleases) {
+              pushAlbum(mapAlbumToAlbumRef(album, 'youtube-music'));
             }
           } catch {
             void 0;
           }
         }
 
-        return accumulatedAlbums;
+        if (
+          artistNames.length > 0 &&
+          typeof client.searchAlbums === 'function'
+        ) {
+          const rotationIndex = Math.floor(Date.now() / (1000 * 60 * 15));
+          const offset = rotationIndex % artistNames.length;
+          const rotatedArtists = [
+            ...artistNames.slice(offset),
+            ...artistNames.slice(0, offset),
+          ].slice(0, 4);
+
+          const albumResults = await Promise.allSettled(
+            rotatedArtists.map((artist) => client.searchAlbums(artist, 2)),
+          );
+          for (const result of albumResults) {
+            if (result.status !== 'fulfilled') {
+              continue;
+            }
+            for (const album of result.value) {
+              pushAlbum(mapAlbumToAlbumRef(album, 'youtube-music'));
+            }
+          }
+        }
+
+        return accumulatedAlbums.slice(0, 20);
       } catch {
         return [];
       }

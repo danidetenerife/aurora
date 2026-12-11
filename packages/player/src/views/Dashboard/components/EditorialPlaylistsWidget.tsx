@@ -111,9 +111,9 @@ export const EditorialPlaylistsWidget: FC<EditorialPlaylistsWidgetProps> = ({
                         ? () => navigateToPlaylist(entry.ref.source.url!)
                         : undefined
                     }
-                    className="group flex w-full cursor-pointer flex-col text-left transition-transform select-none focus:outline-none active:scale-95"
+                    className="group border-border bg-background-secondary hover:bg-card focus-visible:outline-primary flex w-full cursor-pointer flex-col rounded-2xl border p-2 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
                   >
-                    <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-zinc-900 shadow-md ring-1 shadow-black/60 ring-white/10">
+                    <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-lg">
                       <img
                         src={img}
                         alt={entry.ref.name}

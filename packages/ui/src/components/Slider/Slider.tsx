@@ -166,13 +166,13 @@ export const SliderTrack: FC = () => {
   const { percentage } = useSliderContext();
   return (
     <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2">
-      <div className="border-border bg-background-input relative h-3 w-full rounded-md border-(length:--border-width)">
+      <div className="relative h-1.5 w-full rounded-full bg-white/[0.14]">
         <div
-          className="bg-primary absolute top-0 left-0 h-full rounded-l"
+          className="bg-primary absolute top-0 left-0 h-full rounded-full"
           style={{ width: `${percentage}%` }}
         />
         <div
-          className="border-border absolute top-1/2 -ml-2 h-5 w-5 -translate-y-1/2 rounded-full border-(length:--border-width) bg-white"
+          className="absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
           style={{ left: `${percentage}%` }}
         />
       </div>

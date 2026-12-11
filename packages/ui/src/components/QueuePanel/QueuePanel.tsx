@@ -83,7 +83,7 @@ export const QueuePanel: FC<QueuePanelProps> = ({
       <div
         data-testid="queue-empty-state"
         className={cn(
-          'flex h-full flex-col items-center justify-center gap-4 p-8 text-center transition-opacity duration-150',
+          'flex h-full flex-col items-center justify-center gap-3.5 p-6 text-center transition-opacity duration-150',
           {
             'opacity-0': isCollapsed,
             'opacity-100': !isCollapsed,
@@ -91,16 +91,18 @@ export const QueuePanel: FC<QueuePanelProps> = ({
           classes?.empty,
         )}
       >
-        <Music size={64} className="text-foreground-secondary opacity-50" />
+        <div className="bg-card text-foreground-secondary flex size-14 items-center justify-center rounded-2xl border border-white/[0.06]">
+          <Music size={24} />
+        </div>
         {(labels?.emptyTitle || labels?.emptySubtitle) && (
-          <div>
+          <div className="max-w-[210px]">
             {labels?.emptyTitle && (
-              <div className="text-foreground text-lg font-bold">
+              <div className="text-foreground text-sm font-semibold">
                 {labels.emptyTitle}
               </div>
             )}
             {labels?.emptySubtitle && (
-              <div className="text-foreground-secondary mt-2 text-sm">
+              <div className="text-foreground-secondary mt-1 text-xs leading-relaxed">
                 {labels.emptySubtitle}
               </div>
             )}

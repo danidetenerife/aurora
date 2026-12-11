@@ -15,11 +15,22 @@ export const PlayerBarRoot: FC<PlayerBarRootProps> = ({
   right,
   className = '',
 }) => (
-  <BottomBar className={cn('h-14 px-2 py-1.5 sm:h-16 sm:px-4', className)}>
-    <div className="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4">
+  <BottomBar
+    className={cn(
+      'h-auto min-h-[76px] px-3 py-2 sm:min-h-[82px] sm:px-5 sm:py-2.5',
+      className,
+    )}
+  >
+    <div className="flex w-full items-center justify-between gap-2 sm:grid sm:grid-cols-[minmax(200px,1fr)_minmax(300px,1.5fr)_minmax(180px,1fr)] sm:items-center sm:gap-5">
       {left && <div className="min-w-0 flex-1 sm:flex-initial">{left}</div>}
-      {center && <div className="shrink-0 justify-self-center">{center}</div>}
-      {right && <div className="hidden justify-self-end sm:block">{right}</div>}
+      {center && (
+        <div className="w-full min-w-0 justify-self-center">{center}</div>
+      )}
+      {right && (
+        <div className="hidden justify-self-end sm:flex sm:items-center sm:gap-2">
+          {right}
+        </div>
+      )}
     </div>
   </BottomBar>
 );

@@ -19,7 +19,7 @@ const PlayerWorkspaceMain: FC<MainProps> = ({ children, className = '' }) => {
     <main
       data-testid="player-workspace-main"
       className={cn(
-        'bg-background-secondary min-h-0 w-full flex-1 overflow-y-auto',
+        'bg-background-secondary relative min-h-0 w-full flex-1 overflow-y-auto md:rounded-2xl md:border md:border-white/[0.07]',
         className,
       )}
     >
@@ -41,7 +41,7 @@ const PlayerWorkspaceImpl: FC<PlayerWorkspaceProps> = ({
   return (
     <div
       className={cn(
-        'bg-background-secondary relative flex h-full min-h-0 flex-1 overflow-hidden md:grid md:grid-cols-[auto_1fr_auto]',
+        'bg-background relative flex h-full min-h-0 flex-1 overflow-hidden md:grid md:grid-cols-[auto_1fr_auto] md:gap-2.5 md:px-2.5 md:pb-2.5',
         className,
       )}
     >

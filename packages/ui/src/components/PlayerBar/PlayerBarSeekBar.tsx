@@ -30,31 +30,25 @@ export const PlayerBarSeekBar: FC<PlayerSeekBarProps> = ({
   });
 
   return (
-    <div className={cn('w-full select-none', className)}>
+    <div
+      className={cn('flex w-full items-center gap-2.5 select-none', className)}
+    >
+      <span className="text-foreground-secondary w-9 text-right text-[11px] font-medium tabular-nums">
+        {formatTimeSeconds(elapsedSeconds)}
+      </span>
       <div
         ref={containerRef}
         data-testid="player-seek-bar"
-        className={cn('relative h-4 w-full', {
+        className={cn('group relative flex h-5 flex-1 items-center', {
           'pointer-events-none cursor-not-allowed': isLoading,
           'cursor-pointer': isInteractive,
         })}
         onClick={handleClick}
         aria-disabled={isLoading}
       >
-        <div className="absolute right-0 left-0 z-10 flex h-full flex-row items-center justify-between px-2 pt-0.5 text-xs leading-none">
-          <span className="text-foreground tabular-nums">
-            {formatTimeSeconds(elapsedSeconds)}
-          </span>
-          <span className="text-foreground tabular-nums">
-            {formatTimeSeconds(-Math.abs(remainingSeconds))}
-          </span>
-        </div>
         <div
           className={cn(
-            'border-border bg-background-secondary absolute inset-0 border-t-(length:--border-width)',
-            {
-              'overflow-hidden': isLoading,
-            },
+            'relative h-1.5 w-full overflow-hidden rounded-full bg-white/[0.12] transition-[height] duration-150 group-hover:h-2',
           )}
         >
           {isLoading && (
@@ -62,12 +56,21 @@ export const PlayerBarSeekBar: FC<PlayerSeekBarProps> = ({
           )}
           {!isLoading && (
             <div
-              className={cn('bg-primary h-full', 'transition-none')}
+              className="bg-primary h-full rounded-full transition-none"
               style={{ width: `${clamped}%` }}
             />
           )}
         </div>
+        {!isLoading && (
+          <div
+            className="pointer-events-none absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-white shadow-[0_0_10px_rgba(20,216,163,0.65)] transition-transform duration-150 group-hover:scale-100"
+            style={{ left: `${clamped}%` }}
+          />
+        )}
       </div>
+      <span className="text-foreground-secondary w-10 text-left text-[11px] font-medium tabular-nums">
+        {formatTimeSeconds(-Math.abs(remainingSeconds))}
+      </span>
     </div>
   );
 };

@@ -230,8 +230,8 @@ const Scrollbar: FC<BarProps> = ({
     >
       <div
         className={cn(
-          'bg-foreground/80 hover:bg-foreground cursor-pointer rounded-sm transition-opacity duration-200',
-          vertical ? 'w-2' : 'h-2',
+          'cursor-pointer rounded-full bg-white/20 transition-opacity duration-200 hover:bg-white/35',
+          vertical ? 'w-1.5' : 'h-1.5',
           show ? 'opacity-100' : 'opacity-0',
         )}
         style={{

@@ -159,8 +159,23 @@ const getShuffledIndex = (items: QueueItem[], currentIndex: number): number => {
       .filter((index) => index !== currentIndex);
   }
 
+  const currentArtist = normalizeQueueText(
+    currentItem?.track.artists?.[0]?.name,
+  );
+  const differentArtistIndices = currentArtist
+    ? availableIndices.filter(
+        (index) =>
+          normalizeQueueText(items[index]?.track.artists?.[0]?.name) !==
+          currentArtist,
+      )
+    : availableIndices;
+  const candidatePool =
+    differentArtistIndices.length > 0
+      ? differentArtistIndices
+      : availableIndices;
+
   const picked =
-    availableIndices[Math.floor(Math.random() * availableIndices.length)];
+    candidatePool[Math.floor(Math.random() * candidatePool.length)];
   return picked ?? currentIndex;
 };
 

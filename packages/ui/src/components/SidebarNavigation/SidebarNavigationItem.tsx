@@ -42,20 +42,26 @@ export const SidebarNavigationItem: FC<SidebarNavigationItemProps> = ({
             onClick={onClick}
             data-testid="sidebar-navigation-item"
             className={cn(
-              'flex w-full items-center overflow-hidden rounded-md border-(length:--border-width)',
+              'relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-transparent py-1 transition-colors duration-200',
               {
                 'cursor-pointer': onClick,
-                'bg-primary border-border font-bold': active,
-                'hover:bg-background-secondary border-transparent': !active,
+                'bg-primary border-white/[0.08] font-semibold': active,
+                'hover:bg-background-tertiary/70': !active,
               },
             )}
           >
+            {active && !isCompact && (
+              <span
+                aria-hidden="true"
+                className="bg-primary absolute top-1/2 left-0 h-5 w-1 -translate-y-1/2 rounded-r-full"
+              />
+            )}
             <div className="flex size-8 shrink-0 items-center justify-center">
               {icon}
             </div>
             <span
               className={cn(
-                'text-sm whitespace-nowrap transition-opacity duration-150',
+                'truncate text-sm whitespace-nowrap transition-opacity duration-150',
                 {
                   'opacity-0': isCompact,
                   'opacity-100': !isCompact,

@@ -524,13 +524,13 @@
 }
 
 .aurora-mobile-page-rows tr[data-active-track='true'] {
-  background-color: rgba(16, 185, 129, 0.15) !important;
-  border-left: 3px solid #10b981 !important;
+  background-color: rgba(20, 216, 163, 0.12) !important;
+  border-radius: 12px;
 }
 
 .aurora-mobile-page-rows tr[data-active-track='true'] button span:first-child {
-  color: #10b981 !important;
-  font-weight: 700 !important;
+  color: #14d8a3 !important;
+  font-weight: 600 !important;
 }
 
 .aurora-mobile-page-rows td {

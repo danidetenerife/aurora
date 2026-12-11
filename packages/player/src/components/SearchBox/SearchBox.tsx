@@ -38,7 +38,7 @@ export const SearchBox: FC = () => {
         <button
           type="submit"
           aria-label={t('placeholder')}
-          className="text-foreground-secondary hover:text-foreground absolute top-1/2 left-2.5 z-10 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-colors"
+          className="text-foreground-secondary hover:text-foreground absolute top-1/2 left-3.5 z-10 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-colors"
         >
           <Search className="size-4" />
         </button>
@@ -57,7 +57,7 @@ export const SearchBox: FC = () => {
           onBlur={closePopover}
           placeholder={t('placeholder')}
           tone="secondary"
-          className="h-8 pr-8 pl-9"
+          className="h-10 rounded-full pr-9 pl-10"
         />
         {query.length > 0 && (
           <Button
@@ -65,7 +65,7 @@ export const SearchBox: FC = () => {
             data-testid="search-box-clear"
             variant="text"
             onClick={clear}
-            className="absolute top-1/2 right-1 z-10 size-6 -translate-y-1/2 justify-center p-0"
+            className="absolute top-1/2 right-2 z-10 size-6 -translate-y-1/2 justify-center rounded-full p-0"
           >
             <X className="size-4" />
           </Button>

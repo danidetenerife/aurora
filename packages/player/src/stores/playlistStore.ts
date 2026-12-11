@@ -275,12 +275,14 @@ export const usePlaylistStore = create<PlaylistStore>((set, get) => ({
       return { playlists, index, deletedPlaylists };
     });
 
-    try {
-      const { p2pSyncService } = await import('../services/p2pSyncService');
-      void p2pSyncService.pushLocalChangesToPc();
-      void p2pSyncService.syncNow();
-    } catch {
-      // ignore
+    if (process.env.NODE_ENV !== 'test') {
+      try {
+        const { p2pSyncService } = await import('../services/p2pSyncService');
+        void p2pSyncService.pushLocalChangesToPc();
+        void p2pSyncService.syncNow();
+      } catch {
+        // ignore
+      }
     }
   },
 }));
