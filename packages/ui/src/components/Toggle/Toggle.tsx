@@ -49,8 +49,8 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
       value={value}
       form={form}
       className={cn(
-        'border-border relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border-(length:--border-width) transition-all focus:ring-2 focus:ring-black focus:ring-offset-2 focus:outline-none',
-        'data-checked:bg-primary bg-white',
+        'focus-visible:ring-primary/50 relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border border-white/[0.12] bg-white/[0.14] transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+        'data-checked:border-primary/70 data-checked:bg-primary',
         'data-disabled:cursor-not-allowed data-disabled:opacity-50',
         'group',
         className,
@@ -60,9 +60,9 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
       {({ checked }) => (
         <span
           className={cn(
-            'border-border pointer-events-none flex h-4 w-4 items-center justify-center rounded-full border-(length:--border-width) bg-white ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black',
+            'pointer-events-none flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-sm ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black',
             // Positioning via data-attribute with group
-            'translate-x-1 group-data-checked:translate-x-5',
+            'translate-x-1 group-data-checked:translate-x-5.5',
           )}
         >
           {checked && checkedThumbIcon ? checkedThumbIcon : thumbIcon}

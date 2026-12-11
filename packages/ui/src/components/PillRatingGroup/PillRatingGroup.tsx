@@ -5,7 +5,7 @@ import { FC, MouseEvent } from 'react';
 import { cn } from '../../utils';
 
 const pillVariants = cva(
-  'border-border bg-card inline-flex items-center rounded-full border-(length:--border-width) transition-colors',
+  'bg-card/90 inline-flex items-center rounded-full border border-white/[0.08] transition-colors',
   {
     variants: {
       size: {

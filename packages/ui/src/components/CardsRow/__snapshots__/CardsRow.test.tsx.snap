@@ -21,46 +21,50 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       class="flex items-center gap-2"
     >
       <div
-        class="flex w-full flex-col gap-2"
+        class="w-56 sm:w-64"
       >
         <div
-          class="border-border inline-flex w-full items-stretch overflow-hidden rounded-md border-(length:--border-width) has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-black has-[:focus-visible]:ring-offset-2"
+          class="flex w-full flex-col gap-2"
         >
-          <input
-            class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-black focus-visible:outline-none bg-background h-9 text-sm border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-full"
-            data-headlessui-state=""
-            data-testid="cards-row-filter"
-            id="input-:r0:"
-            placeholder="Filter cards..."
-            type="text"
-            value=""
-          />
           <div
-            class="bg-primary border-border flex items-center gap-2 border-l-(length:--border-width) px-3 text-sm"
+            class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
           >
-            <button
-              class="text-foreground-secondary hover:text-foreground cursor-pointer"
-              data-testid="cards-row-clear-filter"
-              type="button"
+            <input
+              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-[#131722] h-9 text-sm border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-full"
+              data-headlessui-state=""
+              data-testid="cards-row-filter"
+              id="input-:r0:"
+              placeholder="Filter cards..."
+              type="text"
+              value=""
+            />
+            <div
+              class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
             >
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-funnel"
-                fill="none"
-                height="14"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-                width="14"
-                xmlns="http://www.w3.org/2000/svg"
+              <button
+                class="text-foreground-secondary hover:text-foreground cursor-pointer"
+                data-testid="cards-row-clear-filter"
+                type="button"
               >
-                <path
-                  d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"
-                />
-              </svg>
-            </button>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-funnel"
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"
+                  />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -68,7 +72,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
         class="flex items-center gap-1.5"
       >
         <button
-          class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) justify-center size-8 rounded-full"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border hover:brightness-110 justify-center size-8 rounded-full"
           data-headlessui-state=""
           data-testid="cards-row-scroll-left"
           type="button"
@@ -92,7 +96,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
           </svg>
         </button>
         <button
-          class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) justify-center size-8 rounded-full"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border hover:brightness-110 justify-center size-8 rounded-full"
           data-headlessui-state=""
           data-testid="cards-row-scroll-right"
           type="button"

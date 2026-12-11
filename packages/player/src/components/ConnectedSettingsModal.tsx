@@ -109,28 +109,28 @@ export const ConnectedSettingsModal: FC = () => {
       <div
         role="dialog"
         aria-modal="true"
-        className="fixed inset-0 z-[75] flex flex-col bg-[#030303] pt-[max(2.25rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] text-white"
+        className="fixed inset-0 z-[75] flex flex-col bg-[#07080C] pt-[max(2.25rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] text-white"
         data-testid="mobile-settings-modal"
       >
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#10131B]/90 px-4 py-3 backdrop-blur-xl">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={close}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-transform active:scale-95"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.06] text-white transition-transform active:scale-95"
               aria-label="Volver"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <h1 className="text-xl font-black tracking-tight text-white select-none">
+            <h1 className="font-heading text-xl font-bold tracking-tight text-white select-none">
               Ajustes
             </h1>
           </div>
           <button
             type="button"
             onClick={close}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-white active:scale-95"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-white/[0.08] hover:text-white active:scale-95"
             aria-label="Cerrar"
           >
             <X className="h-5 w-5" />
@@ -138,7 +138,7 @@ export const ConnectedSettingsModal: FC = () => {
         </div>
 
         {/* Tab Pills */}
-        <div className="no-scrollbar flex shrink-0 items-center gap-2 overflow-x-auto border-b border-white/10 px-4 py-2.5 select-none">
+        <div className="no-scrollbar flex shrink-0 items-center gap-2 overflow-x-auto border-b border-white/[0.07] bg-[#10131B]/65 px-4 py-2.5 select-none">
           {tabs.map((tab) => {
             const isActive = tab.id === currentTabId;
             return (
@@ -147,10 +147,10 @@ export const ConnectedSettingsModal: FC = () => {
                 type="button"
                 data-testid={`settings-tab-${tab.id}`}
                 onClick={() => setActiveTab(tab.id as SettingsTab)}
-                className={`flex-none cursor-pointer rounded-lg px-3.5 py-1.5 text-sm font-medium transition-all active:scale-95 ${
+                className={`flex-none cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-all active:scale-95 ${
                   isActive
-                    ? 'bg-white font-bold text-zinc-950 shadow-sm'
-                    : 'border border-white/10 bg-white/[0.08] text-white/80'
+                    ? 'bg-primary text-primary-foreground shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
+                    : 'border border-white/[0.08] bg-white/[0.05] text-white/75 hover:bg-white/[0.09] hover:text-white'
                 }`}
               >
                 {tab.label}

@@ -73,10 +73,10 @@ export const MobileFavoritesTabs: FC<MobileFavoritesTabsProps> = ({
             aria-selected={isActive}
             data-testid={`mobile-favorites-tab-${tab.id}`}
             onClick={() => void navigate({ to: tab.to, replace: true })}
-            className={`flex flex-none cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-all active:scale-95 ${
+            className={`flex flex-none cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all active:scale-95 ${
               isActive
-                ? 'border border-white bg-white font-bold text-zinc-950 shadow-xs'
-                : 'border border-white/10 bg-white/[0.08] text-white/90 hover:bg-white/[0.14]'
+                ? 'border-foreground bg-foreground text-background border font-semibold shadow-xs'
+                : 'bg-card/85 text-foreground-secondary hover:text-foreground border border-white/[0.08] hover:bg-white/[0.08]'
             }`}
           >
             <Icon className="size-4" />

@@ -61,7 +61,10 @@ export const PodcastDetail: FC = () => {
   }
 
   return (
-    <ScrollableArea className="bg-background" data-testid="podcast-detail-view">
+    <ScrollableArea
+      className="bg-transparent"
+      data-testid="podcast-detail-view"
+    >
       <PodcastDetailHeader podcast={podcast} />
 
       <div className="px-1 py-3 sm:px-6 sm:py-6">

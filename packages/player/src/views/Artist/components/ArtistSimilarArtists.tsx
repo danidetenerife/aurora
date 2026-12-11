@@ -42,9 +42,11 @@ export const ArtistSimilarArtists: FC<ArtistSimilarArtistsProps> = ({
 
   return (
     !isEmpty(artists) && (
-      <div className="flex flex-col">
-        <h2 className="mb-2 text-lg font-semibold">{t('similar')}</h2>
-        <ul className="divide-border bg-primary border-border divide-y-(length:--border-width) border border-(length:--border-width)">
+      <div className="flex flex-col gap-3">
+        <h2 className="font-heading text-foreground text-xl font-semibold tracking-tight">
+          {t('similar')}
+        </h2>
+        <ul className="bg-card/80 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.07]">
           {artists!.slice(0, 5).map((a) => {
             const thumb = pickArtwork(a.artwork, 'thumbnail', 64);
             const avatar = thumb ?? pickArtwork(a.artwork, 'avatar', 64);
@@ -53,18 +55,19 @@ export const ArtistSimilarArtists: FC<ArtistSimilarArtistsProps> = ({
                 <Link
                   to="/artist/$providerId/$artistId"
                   params={{ providerId, artistId: a.source.id }}
-                  className="flex items-center gap-3"
+                  className="flex items-center gap-3 px-3.5 py-2.5 transition-colors hover:bg-white/[0.05]"
                 >
                   {avatar ? (
                     <img
                       src={avatar.url}
                       alt={a.name}
-                      className="h-10 w-10 object-cover"
+                      referrerPolicy="no-referrer"
+                      className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-white/10"
                     />
                   ) : (
-                    <div className="h-10 w-10" />
+                    <div className="bg-background-tertiary h-10 w-10 shrink-0 rounded-full" />
                   )}
-                  <span className="leading-snug break-normal [overflow-wrap:anywhere] whitespace-normal">
+                  <span className="text-foreground text-sm leading-snug font-medium break-normal [overflow-wrap:anywhere] whitespace-normal">
                     {a.name}
                   </span>
                 </Link>

@@ -25,8 +25,9 @@ export const SelectOption: FC<SelectOptionProps> = ({
       {({ focus, selected }) => (
         <div
           className={cn(
-            'text-foreground cursor-pointer p-1',
-            focus && 'outline-border outline-2',
+            'text-foreground cursor-pointer rounded-xl px-2.5 py-2 text-sm transition-colors',
+            focus && 'bg-white/[0.08]',
+            selected && 'text-primary font-semibold',
             classes?.root,
           )}
           onMouseDown={(e) => e.preventDefault()}

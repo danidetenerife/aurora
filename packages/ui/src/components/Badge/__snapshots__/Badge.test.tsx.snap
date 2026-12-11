@@ -9,56 +9,56 @@ exports[`Badge > (Snapshot) renders all variants 1`] = `
       class="flex gap-2"
     >
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full bg-accent-green"
+        class="inline-flex items-center justify-center border whitespace-nowrap size-2.5 rounded-full border-transparent bg-accent-green"
       />
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full bg-accent-cyan"
+        class="inline-flex items-center justify-center border whitespace-nowrap size-2.5 rounded-full border-transparent bg-accent-cyan"
       />
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full bg-accent-orange"
+        class="inline-flex items-center justify-center border whitespace-nowrap size-2.5 rounded-full border-transparent bg-accent-orange"
       />
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full bg-accent-red"
+        class="inline-flex items-center justify-center border whitespace-nowrap size-2.5 rounded-full border-transparent bg-accent-red"
       />
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full bg-accent-yellow"
-      />
-    </div>
-    <div
-      class="flex gap-2"
-    >
-      <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full animate-pulse bg-accent-green"
-      />
-      <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full animate-pulse bg-accent-cyan"
+        class="inline-flex items-center justify-center border whitespace-nowrap size-2.5 rounded-full border-transparent bg-accent-yellow"
       />
     </div>
     <div
       class="flex gap-2"
     >
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-green text-foreground"
+        class="inline-flex items-center justify-center border whitespace-nowrap size-2.5 rounded-full border-transparent animate-pulse bg-accent-green"
+      />
+      <span
+        class="inline-flex items-center justify-center border whitespace-nowrap size-2.5 rounded-full border-transparent animate-pulse bg-accent-cyan"
+      />
+    </div>
+    <div
+      class="flex gap-2"
+    >
+      <span
+        class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-green/30 bg-accent-green/14 text-accent-green"
       >
         NEW
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+        class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
       >
         Update
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-orange text-foreground"
+        class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-orange/30 bg-accent-orange/14 text-accent-orange"
       >
         Beta
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-red text-foreground"
+        class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-red/30 bg-accent-red/14 text-accent-red"
       >
         Error
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-yellow text-foreground"
+        class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-yellow/30 bg-accent-yellow/14 text-accent-yellow"
       >
         Warning
       </span>
@@ -67,7 +67,7 @@ exports[`Badge > (Snapshot) renders all variants 1`] = `
       class="flex gap-2"
     >
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold animate-pulse bg-accent-green text-foreground"
+        class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold animate-pulse border-accent-green/30 bg-accent-green/14 text-accent-green"
       >
         Live
       </span>
@@ -76,10 +76,10 @@ exports[`Badge > (Snapshot) renders all variants 1`] = `
       class="flex gap-2"
     >
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full bg-accent-green"
+        class="inline-flex items-center justify-center border whitespace-nowrap size-2.5 rounded-full border-transparent bg-accent-green"
       />
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground custom-class"
+        class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan custom-class"
       >
         Custom
       </span>

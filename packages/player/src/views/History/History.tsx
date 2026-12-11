@@ -16,6 +16,7 @@ export const History: FC = () => {
         selectedIndex={selectedTab}
         onChange={setSelectedTab}
         className="flex flex-1 flex-col overflow-hidden"
+        listClassName="mx-4 md:mx-6"
         panelsClassName="flex-1 overflow-hidden"
         panelClassName="flex flex-1 overflow-hidden"
         items={[

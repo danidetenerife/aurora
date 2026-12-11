@@ -39,8 +39,10 @@ export const ArtistPopularTracks: FC<ArtistPopularTracksProps> = ({
   }
 
   return (
-    <div className="flex flex-col">
-      <h2 className="mb-2 text-lg font-semibold">{t('popularTracks')}</h2>
+    <div className="flex flex-col gap-3">
+      <h2 className="font-heading text-foreground text-xl font-semibold tracking-tight">
+        {t('popularTracks')}
+      </h2>
       <ConnectedTrackTable
         tracks={tracks ?? []}
         features={{ filterable: false, playAll: true, addAllToQueue: true }}

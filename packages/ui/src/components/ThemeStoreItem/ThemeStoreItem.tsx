@@ -81,13 +81,13 @@ export const ThemeStoreItem: FC<ThemeStoreItemProps> = ({
         <Box
           variant="tertiary"
           shadow="none"
-          className="relative flex-1 flex-row items-center justify-between gap-4"
+          className="relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#10141e]/92 p-3.5 backdrop-blur-md"
         >
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex items-center gap-2">
               <h3
                 data-testid="theme-store-item-name"
-                className="text-foreground text-base font-bold"
+                className="font-heading text-foreground text-base font-bold"
               >
                 {name}
               </h3>
@@ -112,19 +112,27 @@ export const ThemeStoreItem: FC<ThemeStoreItemProps> = ({
           </div>
           <div className="shrink-0">
             {isInstalling ? (
-              <Button disabled className="w-28">
+              <Button
+                disabled
+                variant="secondary"
+                className="w-28 rounded-full"
+              >
                 <Loader size="sm" />
                 <span className="ml-2">{installing}</span>
               </Button>
             ) : isInstalled ? (
-              <Button disabled className="w-28">
+              <Button
+                disabled
+                variant="secondary"
+                className="w-28 rounded-full opacity-70"
+              >
                 <Check size={16} />
                 <span className="ml-2">{installed}</span>
               </Button>
             ) : (
               <Button
                 onClick={onInstall}
-                className="w-28"
+                className="w-28 rounded-full"
                 data-testid="theme-store-item-install"
               >
                 <Download size={16} />
@@ -138,6 +146,7 @@ export const ThemeStoreItem: FC<ThemeStoreItemProps> = ({
         <div className="flex flex-col gap-2">
           <Tooltip content={isActive ? active : apply}>
             <Button
+              variant={isActive ? 'default' : 'secondary'}
               size="icon-sm"
               disabled={isActive}
               onClick={onApply}

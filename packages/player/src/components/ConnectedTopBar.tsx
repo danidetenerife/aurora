@@ -71,11 +71,11 @@ export const ConnectedTopBar: FC = () => {
               className="text-foreground-secondary hover:bg-background-tertiary hover:text-foreground relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
               aria-label="Notificaciones"
             >
-              <Bell className="h-5 w-5" />
+              <Bell className="pointer-events-none h-5 w-5" />
               {unreadNotifications && (
                 <span
-                  aria-label="Notificaciones sin leer"
-                  className="bg-primary ring-background-secondary absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full ring-2"
+                  aria-hidden="true"
+                  className="bg-primary ring-background-secondary pointer-events-none absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full ring-2"
                 />
               )}
             </button>
@@ -124,11 +124,11 @@ export const ConnectedTopBar: FC = () => {
           className="text-foreground-secondary hover:bg-background-tertiary hover:text-foreground relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.06] bg-white/[0.03] transition-colors duration-200 active:scale-[0.97]"
           aria-label="Notificaciones"
         >
-          <Bell className="h-4 w-4" />
+          <Bell className="pointer-events-none h-4 w-4" />
           {unreadNotifications && (
             <span
-              aria-label="Notificaciones sin leer"
-              className="bg-primary ring-background absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
+              aria-hidden="true"
+              className="bg-primary ring-background pointer-events-none absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
             />
           )}
         </button>

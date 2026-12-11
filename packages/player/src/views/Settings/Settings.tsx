@@ -21,7 +21,11 @@ export const Settings = () => {
         {groups.map((group) => (
           <SettingsSection
             key={group.name}
-            title={t(`${group.name}.title`, group.name)}
+            title={
+              group.name === 'general' && !isCapacitorEnvironment()
+                ? ''
+                : t(`${group.name}.title`, group.name)
+            }
             settings={group.settings}
           />
         ))}

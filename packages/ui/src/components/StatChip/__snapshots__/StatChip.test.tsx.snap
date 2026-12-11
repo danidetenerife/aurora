@@ -3,22 +3,22 @@
 exports[`StatChip > (Snapshot) renders with icon 1`] = `
 <div>
   <div
-    class="border-border bg-background text-foreground shadow-shadow flex items-center gap-2 rounded-md border-(length:--border-width) px-2 py-1"
+    class="bg-card/85 text-foreground rounded-2xl border border-white/[0.07] px-4 py-3 shadow-[0_10px_26px_-14px_rgba(0,0,0,0.55)] grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-0.5"
   >
     <span
-      class="shrink-0"
+      class="bg-primary/12 text-primary row-span-2 flex size-9 shrink-0 items-center justify-center rounded-xl"
     >
       <svg
         data-testid="test-icon"
       />
     </span>
     <span
-      class="font-heading text-foreground text-lg font-extrabold"
+      class="font-heading text-foreground text-xl leading-tight font-semibold tabular-nums"
     >
       42
     </span>
     <span
-      class="text-foreground-secondary text-xs font-bold tracking-wide uppercase"
+      class="text-foreground-secondary text-xs font-medium"
     >
       Tracks
     </span>
@@ -29,15 +29,15 @@ exports[`StatChip > (Snapshot) renders with icon 1`] = `
 exports[`StatChip > (Snapshot) renders with value and label 1`] = `
 <div>
   <div
-    class="border-border bg-background text-foreground shadow-shadow flex items-center gap-2 rounded-md border-(length:--border-width) px-2 py-1"
+    class="bg-card/85 text-foreground rounded-2xl border border-white/[0.07] px-4 py-3 shadow-[0_10px_26px_-14px_rgba(0,0,0,0.55)] flex flex-col gap-0.5"
   >
     <span
-      class="font-heading text-foreground text-lg font-extrabold"
+      class="font-heading text-foreground text-xl leading-tight font-semibold tabular-nums"
     >
       1952
     </span>
     <span
-      class="text-foreground-secondary text-xs font-bold tracking-wide uppercase"
+      class="text-foreground-secondary text-xs font-medium"
     >
       Year
     </span>

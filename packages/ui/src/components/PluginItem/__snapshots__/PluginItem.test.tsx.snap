@@ -7,14 +7,14 @@ exports[`PluginItem > (Snapshot) renders disabled state 1`] = `
   >
     <div
       aria-busy="false"
-      class="border-border text-foreground h-full w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow opacity-30 relative flex flex-1 cursor-default flex-col gap-2 overflow-hidden p-3 transition-opacity duration-250 sm:p-4"
+      class="text-foreground h-full w-full shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] opacity-50 bg-card/85 relative flex flex-1 cursor-default flex-col gap-3 overflow-hidden rounded-2xl border border-white/[0.07] p-3.5 transition-all duration-200 hover:border-white/[0.12] sm:p-4"
       data-testid="plugin-item"
     >
       <div
         class="flex w-full items-start gap-3"
       >
         <div
-          class="border-border text-foreground flex rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow h-10 w-10 shrink-0 items-center justify-center overflow-hidden p-0 sm:h-12 sm:w-12"
+          class="text-foreground flex transition-colors shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.04] p-0 sm:h-12 sm:w-12"
         >
           <svg
             aria-hidden="true"
@@ -51,7 +51,7 @@ exports[`PluginItem > (Snapshot) renders disabled state 1`] = `
             class="flex items-start justify-between gap-2"
           >
             <h3
-              class="text-foreground inline-flex flex-wrap items-baseline gap-1.5 text-base leading-tight font-bold select-none sm:text-lg"
+              class="font-heading text-foreground inline-flex flex-wrap items-baseline gap-1.5 text-base leading-tight font-bold select-none sm:text-lg"
             >
               <span
                 data-testid="plugin-name"
@@ -59,7 +59,7 @@ exports[`PluginItem > (Snapshot) renders disabled state 1`] = `
                 Disabled Plugin
               </span>
               <span
-                class="text-foreground-secondary text-xs font-normal select-none sm:text-sm"
+                class="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm"
               >
                 <span
                   class="mr-1 opacity-60"
@@ -75,7 +75,7 @@ exports[`PluginItem > (Snapshot) renders disabled state 1`] = `
             </h3>
           </div>
           <p
-            class="text-foreground mt-1.5 text-xs leading-relaxed select-none sm:text-sm"
+            class="text-foreground-secondary mt-1.5 text-xs leading-relaxed select-none sm:text-sm"
             data-testid="plugin-description"
           >
             This plugin is currently disabled.
@@ -83,7 +83,7 @@ exports[`PluginItem > (Snapshot) renders disabled state 1`] = `
         </div>
       </div>
       <div
-        class="border-border/40 mt-1 flex items-center justify-between border-t pt-2"
+        class="mt-1 flex items-center justify-between border-t border-white/[0.06] pt-2.5"
       >
         <span
           class="text-foreground-secondary flex flex-wrap items-center gap-1.5 text-xs font-normal sm:text-sm"
@@ -105,7 +105,7 @@ exports[`PluginItem > (Snapshot) renders rightAccessory content 1`] = `
   >
     <div
       aria-busy="false"
-      class="border-border text-foreground h-full w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow relative flex flex-1 cursor-default flex-col gap-2 overflow-hidden p-3 transition-opacity duration-250 sm:p-4"
+      class="text-foreground h-full w-full shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] bg-card/85 relative flex flex-1 cursor-default flex-col gap-3 overflow-hidden rounded-2xl border border-white/[0.07] p-3.5 transition-all duration-200 hover:border-white/[0.12] sm:p-4"
       data-testid="plugin-item"
     >
       <div
@@ -118,7 +118,7 @@ exports[`PluginItem > (Snapshot) renders rightAccessory content 1`] = `
             class="flex items-start justify-between gap-2"
           >
             <h3
-              class="text-foreground inline-flex flex-wrap items-baseline gap-1.5 text-base leading-tight font-bold select-none sm:text-lg"
+              class="font-heading text-foreground inline-flex flex-wrap items-baseline gap-1.5 text-base leading-tight font-bold select-none sm:text-lg"
             >
               <span
                 data-testid="plugin-name"
@@ -126,7 +126,7 @@ exports[`PluginItem > (Snapshot) renders rightAccessory content 1`] = `
                 Accessory Plugin
               </span>
               <span
-                class="text-foreground-secondary text-xs font-normal select-none sm:text-sm"
+                class="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm"
               >
                 <span
                   class="mr-1 opacity-60"
@@ -149,7 +149,7 @@ exports[`PluginItem > (Snapshot) renders rightAccessory content 1`] = `
             </div>
           </div>
           <p
-            class="text-foreground mt-1.5 text-xs leading-relaxed select-none sm:text-sm"
+            class="text-foreground-secondary mt-1.5 text-xs leading-relaxed select-none sm:text-sm"
             data-testid="plugin-description"
           >
             Has accessory on the right.
@@ -157,7 +157,7 @@ exports[`PluginItem > (Snapshot) renders rightAccessory content 1`] = `
         </div>
       </div>
       <div
-        class="border-border/40 mt-1 flex items-center justify-between border-t pt-2"
+        class="mt-1 flex items-center justify-between border-t border-white/[0.06] pt-2.5"
       >
         <span
           class="text-foreground-secondary flex flex-wrap items-center gap-1.5 text-xs font-normal sm:text-sm"
@@ -179,14 +179,14 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
   >
     <div
       aria-busy="false"
-      class="text-foreground h-full w-full rounded-md border-(length:--border-width) bg-accent-orange/30 shadow-shadow ring-accent-orange ring-2 select-none ring-inset relative flex flex-1 cursor-default flex-col gap-2 overflow-hidden p-3 transition-opacity duration-250 sm:p-4 border-accent-red"
+      class="text-foreground h-full w-full shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] ring-accent-orange/70 ring-1 select-none ring-inset bg-card/85 relative flex flex-1 cursor-default flex-col gap-3 overflow-hidden rounded-2xl border p-3.5 transition-all duration-200 hover:border-white/[0.12] sm:p-4 border-accent-red"
       data-testid="plugin-item"
     >
       <div
         class="flex w-full items-start gap-3"
       >
         <div
-          class="border-border text-foreground flex rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow h-10 w-10 shrink-0 items-center justify-center overflow-hidden p-0 sm:h-12 sm:w-12"
+          class="text-foreground flex transition-colors shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.04] p-0 sm:h-12 sm:w-12"
         >
           <svg
             aria-hidden="true"
@@ -223,7 +223,7 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
             class="flex items-start justify-between gap-2"
           >
             <h3
-              class="text-foreground inline-flex flex-wrap items-baseline gap-1.5 text-base leading-tight font-bold select-none sm:text-lg"
+              class="font-heading text-foreground inline-flex flex-wrap items-baseline gap-1.5 text-base leading-tight font-bold select-none sm:text-lg"
             >
               <span
                 data-testid="plugin-name"
@@ -231,7 +231,7 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
                 YouTube Music
               </span>
               <span
-                class="text-foreground-secondary text-xs font-normal select-none sm:text-sm"
+                class="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm"
               >
                 <span
                   class="mr-1 opacity-60"
@@ -247,7 +247,7 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
             </h3>
           </div>
           <p
-            class="text-foreground mt-1.5 text-xs leading-relaxed select-none sm:text-sm"
+            class="text-foreground-secondary mt-1.5 text-xs leading-relaxed select-none sm:text-sm"
             data-testid="plugin-description"
           >
             Stream music directly from YouTube Music with full search and playlist support.
@@ -255,14 +255,14 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
         </div>
       </div>
       <div
-        class="border-border/40 mt-1 flex items-center justify-between border-t pt-2"
+        class="mt-1 flex items-center justify-between border-t border-white/[0.06] pt-2.5"
       >
         <span
           class="text-foreground-secondary flex flex-wrap items-center gap-1.5 text-xs font-normal sm:text-sm"
           data-testid="plugin-version"
         >
           <span
-            class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-purple text-foreground"
+            class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-purple/30 bg-accent-purple/14 text-accent-purple"
           >
             200ms
           </span>
@@ -271,7 +271,7 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
           class="flex shrink-0 items-center gap-1.5"
         >
           <button
-            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center"
             data-headlessui-state=""
             data-testid="plugin-action-view-details"
             type="button"
@@ -302,19 +302,19 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
         </div>
       </div>
       <div
-        class="border-border text-foreground flex h-full w-full rounded-md border-(length:--border-width) p-4 bg-background-secondary shadow-none flex-row items-center justify-start gap-1 px-2 py-1 text-xs"
+        class="text-foreground flex h-full w-full p-4 transition-colors shadow-none border-accent-orange/25 bg-accent-orange/[0.08] flex-row items-center justify-start gap-2 rounded-xl border px-3 py-2 text-xs"
       >
         <svg
           aria-hidden="true"
-          class="lucide lucide-triangle-alert"
+          class="lucide lucide-triangle-alert text-accent-orange shrink-0"
           fill="none"
-          height="16"
-          stroke="var(--accent-orange)"
+          height="15"
+          stroke="currentColor"
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-width="2"
           viewBox="0 0 24 24"
-          width="16"
+          width="15"
           xmlns="http://www.w3.org/2000/svg"
         >
           <path
@@ -327,7 +327,9 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
             d="M12 17h.01"
           />
         </svg>
-        Loaded with errors
+        <span>
+          Loaded with errors
+        </span>
       </div>
     </div>
   </div>

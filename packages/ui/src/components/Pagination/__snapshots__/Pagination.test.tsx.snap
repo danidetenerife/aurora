@@ -8,7 +8,7 @@ exports[`Pagination > (Snapshot) renders a middle page with ellipses on both sid
 >
   <button
     aria-label="Previous page"
-    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground border-(length:--border-width) hover:shadow-none size-8 justify-center"
+    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center"
     data-headlessui-state=""
     type="button"
   >
@@ -32,7 +32,7 @@ exports[`Pagination > (Snapshot) renders a middle page with ellipses on both sid
   </button>
   <button
     aria-label="Page 1"
-    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-(length:--border-width) text-sm font-medium transition-colors text-foreground hover:bg-foreground/10 border-transparent bg-transparent"
+    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-all text-foreground-secondary hover:text-foreground border-transparent bg-transparent hover:bg-white/[0.08]"
     data-testid="pagination-item"
     type="button"
   >
@@ -47,7 +47,7 @@ exports[`Pagination > (Snapshot) renders a middle page with ellipses on both sid
   </span>
   <button
     aria-label="Page 11"
-    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-(length:--border-width) text-sm font-medium transition-colors text-foreground hover:bg-foreground/10 border-transparent bg-transparent"
+    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-all text-foreground-secondary hover:text-foreground border-transparent bg-transparent hover:bg-white/[0.08]"
     data-testid="pagination-item"
     type="button"
   >
@@ -56,7 +56,7 @@ exports[`Pagination > (Snapshot) renders a middle page with ellipses on both sid
   <button
     aria-current="page"
     aria-label="Page 12"
-    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-(length:--border-width) text-sm font-medium transition-colors bg-primary text-foreground border-border"
+    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-all bg-primary text-primary-foreground border-primary/40 shadow-[0_4px_12px_rgba(20,216,163,0.28)]"
     data-testid="pagination-item"
     type="button"
   >
@@ -64,7 +64,7 @@ exports[`Pagination > (Snapshot) renders a middle page with ellipses on both sid
   </button>
   <button
     aria-label="Page 13"
-    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-(length:--border-width) text-sm font-medium transition-colors text-foreground hover:bg-foreground/10 border-transparent bg-transparent"
+    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-all text-foreground-secondary hover:text-foreground border-transparent bg-transparent hover:bg-white/[0.08]"
     data-testid="pagination-item"
     type="button"
   >
@@ -79,7 +79,7 @@ exports[`Pagination > (Snapshot) renders a middle page with ellipses on both sid
   </span>
   <button
     aria-label="Page 24"
-    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-(length:--border-width) text-sm font-medium transition-colors text-foreground hover:bg-foreground/10 border-transparent bg-transparent"
+    class="inline-flex size-8 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-all text-foreground-secondary hover:text-foreground border-transparent bg-transparent hover:bg-white/[0.08]"
     data-testid="pagination-item"
     type="button"
   >
@@ -87,7 +87,7 @@ exports[`Pagination > (Snapshot) renders a middle page with ellipses on both sid
   </button>
   <button
     aria-label="Next page"
-    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground border-(length:--border-width) hover:shadow-none size-8 justify-center"
+    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center"
     data-headlessui-state=""
     type="button"
   >

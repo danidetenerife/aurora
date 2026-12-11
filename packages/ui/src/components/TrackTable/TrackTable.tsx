@@ -144,7 +144,7 @@ export function TrackTable<T extends Track = Track>({
             <table
               role="table"
               className={cn(
-                'border-border relative w-full table-fixed border-(length:--border-width)',
+                'bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]',
                 classes?.root,
               )}
             >
@@ -154,7 +154,7 @@ export function TrackTable<T extends Track = Track>({
                     <tr
                       key={headerGroup.id}
                       role="row"
-                      className="border-border bg-primary border-b-(length:--border-width)"
+                      className="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
                     >
                       {headerGroup.headers.map((header) =>
                         flexRender(header.column.columnDef.header, {

@@ -54,7 +54,7 @@ export const PluginStoreItem: FC<PluginStoreItemProps> = ({
       data-testid="plugin-store-item"
       variant="tertiary"
       className={cn(
-        'flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:gap-4',
+        'bg-card/85 flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] p-4 transition-colors hover:border-white/[0.13] sm:flex-row sm:items-center sm:gap-4',
         className,
       )}
       {...props}
@@ -64,15 +64,15 @@ export const PluginStoreItem: FC<PluginStoreItemProps> = ({
           <img
             src={icon}
             alt=""
-            className="h-12 w-12 shrink-0 rounded object-contain"
+            className="h-12 w-12 shrink-0 rounded-xl border border-white/[0.08] bg-white/[0.04] object-contain p-1"
             draggable={false}
           />
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg">
+            <h3 className="font-heading text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg">
               <span data-testid="plugin-store-item-name">{name}</span>
-              <span className="text-foreground-secondary text-xs font-normal select-none sm:text-sm">
+              <span className="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm">
                 <span className="mr-1 opacity-60">{by}</span>
                 <span data-testid="plugin-store-item-author">{author}</span>
               </span>
@@ -103,17 +103,27 @@ export const PluginStoreItem: FC<PluginStoreItemProps> = ({
 
       <div className="flex shrink-0 items-center justify-end sm:justify-start">
         {isInstalling ? (
-          <Button disabled size="sm" className="w-28">
+          <Button
+            disabled
+            variant="secondary"
+            size="sm"
+            className="w-28 rounded-full"
+          >
             <Loader size="sm" />
             <span className="ml-2">{installing}</span>
           </Button>
         ) : isInstalled ? (
-          <Button disabled size="sm" className="w-28 opacity-60">
+          <Button
+            disabled
+            variant="secondary"
+            size="sm"
+            className="w-28 rounded-full opacity-70"
+          >
             <Check size={16} />
             <span className="ml-2">{installed}</span>
           </Button>
         ) : (
-          <Button onClick={onInstall} size="sm" className="w-28">
+          <Button onClick={onInstall} size="sm" className="w-28 rounded-full">
             <Download size={16} />
             <span className="ml-2">{install}</span>
           </Button>

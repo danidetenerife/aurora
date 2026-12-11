@@ -31,7 +31,7 @@ export const PlaylistImport: FC = () => {
 
   return (
     <ScrollableArea
-      className="bg-background"
+      className="bg-transparent"
       data-testid="playlist-import-view"
     >
       {playlist && (

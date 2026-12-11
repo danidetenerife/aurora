@@ -28,7 +28,7 @@ export const LockedReasonMessage: FC<LockedReasonMessageProps> = ({
         <ProviderPill
           Icon={HeadphonesIcon}
           color="cyan"
-          className="mx-1 align-middle"
+          className="ml-1 align-middle"
         />
       ),
     }}

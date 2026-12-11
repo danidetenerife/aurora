@@ -34,14 +34,23 @@ export const ProviderKindSection: FC<ProviderKindSectionProps> = ({
   }));
 
   return (
-    <div data-testid={`sources-section-${kind}`} className="mb-6 px-2">
-      <h3 className="text-foreground mb-1 flex items-center gap-2 text-sm font-semibold">
-        <Icon size={14} />
-        {t(kind)}
-      </h3>
-      <p className="text-foreground-secondary mb-2 text-sm">
-        {t(`${kind}Description`)}
-      </p>
+    <div
+      data-testid={`sources-section-${kind}`}
+      className="bg-card/85 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5 transition-colors hover:border-white/[0.12]"
+    >
+      <div className="flex items-start gap-3">
+        <div className="bg-primary/12 text-primary flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.06]">
+          <Icon size={17} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-heading text-foreground text-base font-bold tracking-tight">
+            {t(kind)}
+          </h3>
+          <p className="text-foreground-secondary mt-0.5 text-sm leading-relaxed">
+            {t(`${kind}Description`)}
+          </p>
+        </div>
+      </div>
       {providers.length ? (
         <Select
           options={options}
@@ -51,7 +60,7 @@ export const ProviderKindSection: FC<ProviderKindSectionProps> = ({
         />
       ) : (
         <p
-          className="text-foreground-secondary text-sm italic"
+          className="text-foreground-secondary rounded-xl border border-dashed border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 text-sm italic"
           data-testid="no-providers-message"
         >
           {t('noProviders')}
@@ -59,7 +68,7 @@ export const ProviderKindSection: FC<ProviderKindSectionProps> = ({
       )}
       {lockedReason && (
         <p
-          className="text-foreground-secondary mt-4 text-sm leading-relaxed"
+          className="text-foreground-secondary rounded-xl border border-white/[0.06] bg-white/[0.03] px-3.5 py-2.5 text-sm leading-relaxed"
           data-testid="locked-reason"
         >
           {lockedReason}
@@ -68,7 +77,7 @@ export const ProviderKindSection: FC<ProviderKindSectionProps> = ({
       {warnings?.map((warning) => (
         <p
           key={warning.providerName}
-          className="text-foreground-secondary mt-2 text-sm"
+          className="border-accent-orange/25 bg-accent-orange/[0.08] text-foreground-secondary rounded-xl border px-3.5 py-2 text-sm"
           data-testid={`provider-warning-${warning.providerName}`}
         >
           {warning.message}

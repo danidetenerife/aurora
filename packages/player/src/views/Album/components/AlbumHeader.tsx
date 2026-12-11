@@ -49,7 +49,20 @@ export const AlbumHeader: FC<AlbumHeaderProps> = ({ providerId, albumId }) => {
   const trackCount = album.tracks?.length ?? 0;
 
   return (
-    <div className="border-border bg-primary shadow-shadow relative mx-6 mt-6 flex flex-col gap-6 rounded-md border-(length:--border-width) p-6 md:flex-row">
+    <div className="aurora-hero-stage relative mx-6 mt-6 flex flex-col gap-6 overflow-hidden rounded-3xl border border-white/[0.09] p-6 sm:p-7 md:flex-row md:items-end">
+      {cover && (
+        <img
+          src={cover.url}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          className="pointer-events-none absolute inset-0 size-full scale-125 object-cover opacity-22 blur-3xl saturate-150"
+        />
+      )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1018]/92 via-[#0f1420]/80 to-[#0e121c]/55"
+      />
       <ConnectedFavoriteButton
         type="album"
         source={{ provider: providerId, id: albumId }}
@@ -64,23 +77,27 @@ export const AlbumHeader: FC<AlbumHeaderProps> = ({ providerId, albumId }) => {
           })),
           artwork: album.artwork,
         }}
-        className="bg-background border-border absolute top-4 right-4 z-10 rounded-md border-(length:--border-width)"
+        className="absolute top-4 right-4 z-20 rounded-full border border-white/[0.12] bg-white/[0.07] backdrop-blur-md hover:bg-white/[0.14]"
         data-testid="album-favorite-button"
       />
       {cover && (
         <img
           src={cover.url}
           alt={album.title}
-          className="border-border shadow-shadow h-60 w-60 rounded-md border-(length:--border-width) object-cover select-none"
+          referrerPolicy="no-referrer"
+          className="relative z-10 h-52 w-52 shrink-0 rounded-2xl border border-white/[0.12] object-cover shadow-[0_18px_44px_rgba(0,0,0,0.65)] select-none sm:h-60 sm:w-60"
         />
       )}
 
-      <div className="flex flex-1 flex-col gap-4">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="font-heading text-5xl font-extrabold tracking-tight">
+          <span className="text-primary inline-flex w-fit items-center rounded-full border border-white/[0.1] bg-white/[0.06] px-3 py-0.5 text-xs font-semibold backdrop-blur-md">
+            Álbum
+          </span>
+          <h1 className="aurora-hero-heading font-heading text-3xl leading-tight font-semibold tracking-tight sm:text-5xl">
             {album.title}
           </h1>
-          <div className="text-text-secondary block text-lg">
+          <div className="text-foreground-secondary block text-base sm:text-lg">
             by{' '}
             {album.artists.map((artist, index) => (
               <span key={artist.name}>
@@ -89,7 +106,7 @@ export const AlbumHeader: FC<AlbumHeaderProps> = ({ providerId, albumId }) => {
                   <Link
                     to="/artist/$providerId/$artistId"
                     params={{ providerId, artistId: artist.source.id }}
-                    className="text-foreground hover:underline"
+                    className="text-foreground font-semibold hover:underline"
                   >
                     {artist.name}
                   </Link>

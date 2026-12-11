@@ -33,22 +33,23 @@ export const PlaylistActions: FC<PlaylistActionsProps> = ({
   };
 
   return (
-    <div className={cn('flex items-center gap-2', className)}>
+    <div className={cn('flex items-center gap-2.5', className)}>
       <Button
-        variant="secondary"
         onClick={handlePlayAll}
         data-testid="play-all-button"
+        className="rounded-full px-5 shadow-[0_8px_22px_rgba(20,216,163,0.22)]"
       >
-        <PlayIcon size={16} />
+        <PlayIcon size={16} className="fill-current" />
         {t('play')}
       </Button>
       <Popover
         className="relative"
-        panelClassName="bg-background px-0 py-0"
+        panelClassName="p-0"
         trigger={
           <Button
             variant="secondary"
             size="icon"
+            className="rounded-full"
             data-testid="playlist-actions-button"
           >
             <EllipsisVerticalIcon size={16} />

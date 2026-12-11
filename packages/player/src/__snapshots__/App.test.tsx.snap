@@ -39,7 +39,7 @@ exports[`App > should render snapshot 1`] = `
             class="flex flex-row items-center gap-2"
           >
             <button
-              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-8 justify-center"
               data-disabled=""
               data-headlessui-state="disabled"
               disabled=""
@@ -64,7 +64,7 @@ exports[`App > should render snapshot 1`] = `
               </svg>
             </button>
             <button
-              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-8 justify-center"
               data-disabled=""
               data-headlessui-state="disabled"
               disabled=""
@@ -132,7 +132,7 @@ exports[`App > should render snapshot 1`] = `
               <input
                 autocapitalize="none"
                 autocorrect="off"
-                class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background border-(length:--border-width) h-10 rounded-full pr-9 pl-10"
+                class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-[#131722] text-sm border border-white/[0.09] h-10 rounded-full pr-9 pl-10"
                 data-headlessui-state=""
                 data-testid="search-box"
                 enterkeyhint="search"
@@ -156,7 +156,7 @@ exports[`App > should render snapshot 1`] = `
           >
             <svg
               aria-hidden="true"
-              class="lucide lucide-bell h-4 w-4"
+              class="lucide lucide-bell pointer-events-none h-4 w-4"
               fill="none"
               height="24"
               stroke="currentColor"
@@ -175,8 +175,8 @@ exports[`App > should render snapshot 1`] = `
               />
             </svg>
             <span
-              aria-label="Notificaciones sin leer"
-              class="bg-primary ring-background absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
+              aria-hidden="true"
+              class="bg-primary ring-background pointer-events-none absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
             />
           </button>
           <button
@@ -211,7 +211,7 @@ exports[`App > should render snapshot 1`] = `
             </span>
           </div>
           <button
-            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.12] size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-left"
             type="button"
@@ -708,7 +708,7 @@ exports[`App > should render snapshot 1`] = `
                 data-testid="dashboard-empty-state"
               >
                 <div
-                  class="text-foreground"
+                  class="bg-card/90 text-primary/90 flex size-16 items-center justify-center rounded-2xl border border-white/[0.08] shadow-[0_12px_28px_-12px_rgba(0,0,0,0.65)]"
                 >
                   <svg
                     aria-hidden="true"
@@ -754,22 +754,24 @@ exports[`App > should render snapshot 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="flex flex-col gap-1"
+                  class="flex max-w-md flex-col gap-1.5"
                 >
                   <h3
-                    class="text-foreground text-lg font-bold"
+                    class="font-heading text-foreground text-xl font-semibold tracking-tight"
                   >
                     Welcome to Aurora
                   </h3>
                   <p
-                    class="text-foreground text-sm opacity-60"
+                    class="text-foreground-secondary text-sm leading-relaxed"
                   >
                     Install a plugin to see top tracks, new releases, and recommendations here.
                   </p>
                 </div>
-                <div>
+                <div
+                  class="pt-1"
+                >
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-10 px-4 py-2 text-sm"
                     data-headlessui-state=""
                     data-testid="dashboard-empty-state-action"
                     type="button"
@@ -791,7 +793,7 @@ exports[`App > should render snapshot 1`] = `
           class="mb-3 flex flex-row items-center gap-2 justify-between px-1"
         >
           <button
-            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.12] size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-right"
             type="button"
@@ -977,7 +979,7 @@ exports[`App > should render snapshot 1`] = `
                 >
                   <div>
                     <button
-                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                       data-headlessui-state=""
                       data-testid="player-shuffle-button"
                       type="button"
@@ -1014,7 +1016,7 @@ exports[`App > should render snapshot 1`] = `
                     </button>
                   </div>
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     type="button"
                   >
@@ -1040,7 +1042,7 @@ exports[`App > should render snapshot 1`] = `
                     </svg>
                   </button>
                   <button
-                    class="inline-flex cursor-pointer items-center whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border hover:brightness-110 size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-play-button"
                     type="button"
@@ -1064,7 +1066,7 @@ exports[`App > should render snapshot 1`] = `
                     </svg>
                   </button>
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-next-button"
                     type="button"
@@ -1092,7 +1094,7 @@ exports[`App > should render snapshot 1`] = `
                   </button>
                   <div>
                     <button
-                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                       data-headlessui-state=""
                       data-testid="player-repeat-button"
                       type="button"
@@ -1130,7 +1132,7 @@ exports[`App > should render snapshot 1`] = `
                   class="aurora-cast-control"
                 >
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-cast-button"
                     type="button"
@@ -1202,7 +1204,7 @@ exports[`App > should render snapshot 1`] = `
                 class="flex items-center gap-2"
               >
                 <button
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-10 justify-center"
+                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-10 justify-center"
                   data-headlessui-state=""
                   type="button"
                 >

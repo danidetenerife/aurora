@@ -44,7 +44,7 @@ export const MobileAccountSheet: FC = () => {
       {/* Backdrop */}
       <div
         data-testid="account-sheet-backdrop"
-        className="animate-in fade-in fixed inset-0 z-[70] bg-black/70 backdrop-blur-xs duration-200"
+        className="animate-in fade-in fixed inset-0 z-[70] bg-black/75 backdrop-blur-md duration-200"
         onClick={close}
       />
 
@@ -54,7 +54,7 @@ export const MobileAccountSheet: FC = () => {
         aria-modal="true"
         aria-label="Cuenta y Perfil de Usuario"
         data-testid="account-sheet"
-        className="animate-in slide-in-from-bottom fixed inset-x-0 bottom-0 z-[70] flex max-h-[90vh] flex-col rounded-t-3xl border-t-2 border-white/10 bg-[#0c0f14] p-5 pb-[max(2.5rem,calc(env(safe-area-inset-bottom,0px)+2rem))] text-white shadow-2xl duration-300 select-none md:inset-auto md:top-1/2 md:left-1/2 md:w-full md:max-w-md md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl md:border md:border-white/10 md:pb-6"
+        className="animate-in slide-in-from-bottom fixed inset-x-0 bottom-0 z-[70] flex max-h-[90vh] flex-col rounded-t-3xl border-t border-white/[0.1] bg-[#10141e]/96 p-5 pb-[max(2.5rem,calc(env(safe-area-inset-bottom,0px)+2rem))] text-white shadow-[0_24px_70px_rgba(0,0,0,0.68)] backdrop-blur-2xl duration-300 select-none md:inset-auto md:top-1/2 md:left-1/2 md:w-full md:max-w-md md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl md:border md:border-white/[0.1] md:pb-6"
       >
         {/* Grab handle (mobile) */}
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-white/20 md:hidden" />
@@ -67,24 +67,24 @@ export const MobileAccountSheet: FC = () => {
           <button
             type="button"
             onClick={close}
-            className="flex size-8 cursor-pointer items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-white active:scale-95"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/[0.06] text-zinc-300 transition-colors hover:bg-white/[0.12] hover:text-white active:scale-95"
             aria-label="Cerrar perfil"
           >
-            <X className="size-5" />
+            <X className="size-4" />
           </button>
         </div>
 
         {/* Profile Card Header */}
-        <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.07] to-white/[0.02] p-4">
-          <div className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-orange-600 to-rose-600 text-xl font-black text-white shadow-lg ring-2 shadow-orange-500/20 ring-white/30">
+        <div className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-gradient-to-r from-[#14D8A3]/12 via-white/[0.05] to-white/[0.02] p-4">
+          <div className="bg-primary text-primary-foreground relative flex size-14 shrink-0 items-center justify-center rounded-full text-xl font-black shadow-[0_8px_22px_rgba(20,216,163,0.3)] ring-2 ring-white/20">
             {userName.charAt(0).toUpperCase()}
-            <span className="absolute right-0 bottom-0 size-3.5 rounded-full bg-emerald-500 ring-2 ring-[#0c0f14]" />
+            <span className="bg-primary absolute right-0 bottom-0 size-3.5 rounded-full ring-2 ring-[#10141e]" />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-base font-black tracking-tight text-white">
+            <h2 className="font-heading truncate text-base font-bold tracking-tight text-white">
               {userName}
             </h2>
-            <p className="truncate text-xs font-medium text-emerald-400">
+            <p className="text-primary truncate text-xs font-semibold">
               Modo Local & P2P Activo
             </p>
             <p className="mt-0.5 truncate text-[11px] text-zinc-400">

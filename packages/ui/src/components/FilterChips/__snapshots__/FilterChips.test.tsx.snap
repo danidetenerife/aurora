@@ -9,7 +9,7 @@ exports[`FilterChips > (Snapshot) renders multi-select mode 1`] = `
 >
   <button
     aria-checked="true"
-    class="border-border inline-flex cursor-pointer items-center justify-center rounded-full border-(length:--border-width) px-3 py-1 text-sm font-medium transition-colors bg-foreground text-background"
+    class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] border-foreground bg-foreground text-background shadow-sm"
     role="checkbox"
     type="button"
   >
@@ -17,7 +17,7 @@ exports[`FilterChips > (Snapshot) renders multi-select mode 1`] = `
   </button>
   <button
     aria-checked="true"
-    class="border-border inline-flex cursor-pointer items-center justify-center rounded-full border-(length:--border-width) px-3 py-1 text-sm font-medium transition-colors bg-foreground text-background"
+    class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] border-foreground bg-foreground text-background shadow-sm"
     role="checkbox"
     type="button"
   >
@@ -25,7 +25,7 @@ exports[`FilterChips > (Snapshot) renders multi-select mode 1`] = `
   </button>
   <button
     aria-checked="false"
-    class="border-border inline-flex cursor-pointer items-center justify-center rounded-full border-(length:--border-width) px-3 py-1 text-sm font-medium transition-colors text-foreground hover:bg-foreground/10 bg-transparent"
+    class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
     role="checkbox"
     type="button"
   >
@@ -43,7 +43,7 @@ exports[`FilterChips > (Snapshot) renders single-select mode 1`] = `
 >
   <button
     aria-checked="true"
-    class="border-border inline-flex cursor-pointer items-center justify-center rounded-full border-(length:--border-width) px-3 py-1 text-sm font-medium transition-colors bg-foreground text-background"
+    class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] border-foreground bg-foreground text-background shadow-sm"
     role="radio"
     type="button"
   >
@@ -51,7 +51,7 @@ exports[`FilterChips > (Snapshot) renders single-select mode 1`] = `
   </button>
   <button
     aria-checked="false"
-    class="border-border inline-flex cursor-pointer items-center justify-center rounded-full border-(length:--border-width) px-3 py-1 text-sm font-medium transition-colors text-foreground hover:bg-foreground/10 bg-transparent"
+    class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
     role="radio"
     type="button"
   >
@@ -59,7 +59,7 @@ exports[`FilterChips > (Snapshot) renders single-select mode 1`] = `
   </button>
   <button
     aria-checked="false"
-    class="border-border inline-flex cursor-pointer items-center justify-center rounded-full border-(length:--border-width) px-3 py-1 text-sm font-medium transition-colors text-foreground hover:bg-foreground/10 bg-transparent"
+    class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
     role="radio"
     type="button"
   >

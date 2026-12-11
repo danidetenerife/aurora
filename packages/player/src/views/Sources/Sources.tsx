@@ -44,7 +44,10 @@ export const Sources: FC = () => {
   return (
     <ViewShell data-testid="sources-view" title={t('title')}>
       <div className="flex h-full w-full items-start justify-center">
-        <ScrollableArea className="max-w-120 flex-1 gap-4 overflow-hidden">
+        <ScrollableArea
+          className="w-full max-w-3xl flex-1 overflow-hidden"
+          viewportClassName="flex flex-col gap-4 px-4 pb-10 md:px-6"
+        >
           <ProviderKindSection
             kind="metadata"
             Icon={SearchIcon}
@@ -79,16 +82,18 @@ export const Sources: FC = () => {
               providersHost.setActive('discovery', providerId)
             }
           />
-          <ProviderInfoSection
-            kind="dashboard"
-            Icon={GaugeIcon}
-            color="purple"
-          />
-          <ProviderInfoSection
-            kind="playlists"
-            Icon={ListMusicIcon}
-            color="green"
-          />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ProviderInfoSection
+              kind="dashboard"
+              Icon={GaugeIcon}
+              color="purple"
+            />
+            <ProviderInfoSection
+              kind="playlists"
+              Icon={ListMusicIcon}
+              color="green"
+            />
+          </div>
         </ScrollableArea>
       </div>
     </ViewShell>

@@ -19,7 +19,7 @@ exports[`Popover > (Snapshot) renders menu with a section and a footer 1`] = `
         id="headlessui-popover-button-:rl:"
       >
         <button
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-10 px-4 py-2 text-sm"
           data-headlessui-state="hover"
           data-hover=""
           type="button"
@@ -51,7 +51,7 @@ exports[`Popover > (Snapshot) renders menu with a section and a footer 1`] = `
       />
       <div
         animate="[object Object]"
-        class="text-foreground bg-primary border-border rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none translate-y-0"
+        class="text-foreground rounded-2xl border border-white/[0.1] bg-[#131825]/96 px-3 py-2 leading-5 shadow-[0_18px_42px_rgba(0,0,0,0.65)] backdrop-blur-xl select-none translate-y-0"
         data-anchor="bottom center"
         data-floating-ui-focusable=""
         data-headlessui-state="open"
@@ -145,7 +145,7 @@ exports[`Popover > (Snapshot) renders menu with items 1`] = `
         id="headlessui-popover-button-:rf:"
       >
         <button
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-10 px-4 py-2 text-sm"
           data-headlessui-state="hover"
           data-hover=""
           type="button"
@@ -177,7 +177,7 @@ exports[`Popover > (Snapshot) renders menu with items 1`] = `
       />
       <div
         animate="[object Object]"
-        class="text-foreground bg-primary border-border rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none translate-y-0"
+        class="text-foreground rounded-2xl border border-white/[0.1] bg-[#131825]/96 px-3 py-2 leading-5 shadow-[0_18px_42px_rgba(0,0,0,0.65)] backdrop-blur-xl select-none translate-y-0"
         data-anchor="bottom center"
         data-floating-ui-focusable=""
         data-headlessui-state="open"
@@ -258,7 +258,7 @@ exports[`Popover > (Snapshot) renders with all props 1`] = `
         id="headlessui-popover-button-:r2:"
       >
         <button
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-10 px-4 py-2 text-sm"
           data-headlessui-state="hover"
           data-hover=""
           type="button"
@@ -290,7 +290,7 @@ exports[`Popover > (Snapshot) renders with all props 1`] = `
       />
       <div
         animate="[object Object]"
-        class="text-foreground bg-primary border-border rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none translate-x-2 -translate-y-2"
+        class="text-foreground rounded-2xl border border-white/[0.1] bg-[#131825]/96 px-3 py-2 leading-5 shadow-[0_18px_42px_rgba(0,0,0,0.65)] backdrop-blur-xl select-none translate-x-2 -translate-y-2"
         data-anchor="left center"
         data-floating-ui-focusable=""
         data-headlessui-state="open"
@@ -332,7 +332,7 @@ exports[`Popover > (Snapshot) renders with backdrop 1`] = `
         id="headlessui-popover-button-:r8:"
       >
         <button
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-10 px-4 py-2 text-sm"
           data-headlessui-state="hover"
           data-hover=""
           type="button"
@@ -364,7 +364,7 @@ exports[`Popover > (Snapshot) renders with backdrop 1`] = `
       />
       <div
         animate="[object Object]"
-        class="text-foreground bg-primary border-border rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none"
+        class="text-foreground rounded-2xl border border-white/[0.1] bg-[#131825]/96 px-3 py-2 leading-5 shadow-[0_18px_42px_rgba(0,0,0,0.65)] backdrop-blur-xl select-none"
         data-headlessui-state="open"
         data-open=""
         exit="[object Object]"

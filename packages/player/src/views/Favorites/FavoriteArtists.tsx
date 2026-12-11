@@ -51,12 +51,13 @@ const ArtistCard: FC<ArtistCardProps> = ({
     );
   }
   return (
-    <div className="group relative w-42">
+    <div className="group relative w-full max-w-[12.25rem]">
       <Card
         title={name}
+        subtitle="Artista"
         src={resolvedSrc}
         onClick={onClick}
-        className="border-border/60 bg-background-secondary hover:bg-background-tertiary w-full"
+        className="w-full [&_img]:rounded-full [&>div:first-child]:rounded-full"
       />
       <button
         type="button"
@@ -67,9 +68,9 @@ const ArtistCard: FC<ArtistCardProps> = ({
         }}
         title={removeLabel}
         aria-label={removeLabel}
-        className="hover:bg-accent-red absolute top-3.5 right-3.5 z-20 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white opacity-0 shadow-md backdrop-blur-md transition-all group-hover:opacity-100 hover:scale-110 focus-visible:opacity-100 active:scale-95"
+        className="hover:bg-accent-red absolute top-3.5 right-3.5 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/70 text-white opacity-0 shadow-md backdrop-blur-md transition-all group-hover:opacity-100 hover:scale-105 focus-visible:opacity-100 active:scale-95"
       >
-        <Trash2 size={13} />
+        <Trash2 size={14} />
       </button>
     </div>
   );
@@ -100,15 +101,22 @@ export const FavoriteArtists: FC = () => {
       <MobileFavoritesTabs activeTab="artists" />
       {sortedArtists.length === 0 ? (
         <EmptyState
-          icon={<User size={48} />}
+          icon={<User size={34} />}
           title={t('artists.empty')}
           description={t('artists.emptyDescription')}
           className="flex-1"
         />
       ) : (
-        <div className="relative flex h-full min-h-0 w-full flex-col gap-2">
-          <div className="flex shrink-0 items-center justify-between">
-            <span className="text-sm font-semibold">{t('artists.title')}</span>
+        <div className="relative flex h-full min-h-0 w-full flex-col gap-4">
+          <div className="flex shrink-0 items-center justify-between rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 py-2.5">
+            <div className="flex items-center gap-2.5">
+              <span className="text-foreground text-sm font-semibold">
+                {t('artists.title')}
+              </span>
+              <span className="text-foreground-secondary rounded-full border border-white/[0.08] bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium tabular-nums">
+                {sortedArtists.length}
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -118,7 +126,7 @@ export const FavoriteArtists: FC = () => {
               title={t('artists.clearAll', 'Borrar todos')}
               className="text-accent-red hover:bg-accent-red/15 focus-visible:outline-accent-red pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2"
             >
-              <Trash2 size={17} />
+              <Trash2 size={16} />
             </button>
           </div>
           <ArtistCollection

@@ -20,7 +20,7 @@ exports[`Dialog > (Snapshot) renders open dialog 1`] = `
   >
     <div
       aria-hidden="true"
-      class="fixed inset-0 bg-black/40"
+      class="fixed inset-0 bg-black/65 backdrop-blur-sm"
       data-headlessui-state="open"
       data-open=""
     />
@@ -35,14 +35,14 @@ exports[`Dialog > (Snapshot) renders open dialog 1`] = `
       transition="[object Object]"
     >
       <div
-        class="border-border bg-background shadow-shadow relative w-full max-w-md rounded-md border-(length:--border-width) p-6"
+        class="relative w-full max-w-md rounded-3xl border border-white/[0.1] bg-[#10141e]/96 p-6 shadow-[0_24px_64px_rgba(0,0,0,0.72)] backdrop-blur-2xl"
         data-headlessui-state="open"
         data-open=""
         id="headlessui-dialog-panel-:r6:"
       >
         <button
           aria-label="Close"
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground hover:shadow-none size-8 justify-center border-border/40 absolute top-2.5 right-2.5 z-30 border shadow-sm"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border hover:border-white/[0.18] size-8 justify-center text-foreground-secondary hover:text-foreground absolute top-3.5 right-3.5 z-30 rounded-full border-white/[0.08] bg-white/[0.06] hover:bg-white/[0.12]"
           data-headlessui-state=""
           data-testid="dialog-x-close"
           type="button"

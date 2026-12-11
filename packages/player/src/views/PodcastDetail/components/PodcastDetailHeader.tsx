@@ -49,7 +49,20 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
   };
 
   return (
-    <div className="border-border bg-primary shadow-shadow relative mx-3 mt-3 flex flex-col gap-4 rounded-xl border-(length:--border-width) p-4 text-black sm:mx-6 sm:mt-6 sm:gap-6 sm:p-6 md:flex-row">
+    <div className="aurora-hero-stage relative mx-3 mt-3 flex flex-col gap-5 overflow-hidden rounded-3xl border border-white/[0.09] p-5 sm:mx-6 sm:mt-6 sm:gap-6 sm:p-7 md:flex-row md:items-end">
+      {coverUrl && (
+        <img
+          src={coverUrl}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          className="pointer-events-none absolute inset-0 size-full scale-125 object-cover opacity-22 blur-3xl saturate-150"
+        />
+      )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1018]/92 via-[#0f1420]/80 to-[#0e121c]/55"
+      />
       <button
         type="button"
         data-testid="podcast-back-button"
@@ -60,17 +73,17 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
             void navigate({ to: '/podcasts' });
           }
         }}
-        className="bg-background border-border hover:bg-background/80 absolute top-4 left-4 z-10 flex size-9 cursor-pointer items-center justify-center rounded-lg border-(length:--border-width) text-white transition-colors"
+        className="absolute top-4 left-4 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.07] text-white backdrop-blur-md transition-colors hover:bg-white/[0.15]"
         aria-label={t('podcastBrowser:back')}
       >
-        <ArrowLeft size={18} className="text-white" />
+        <ArrowLeft size={17} />
       </button>
 
       <button
         type="button"
         data-testid="podcast-favorite-button"
         onClick={handleToggleFavorite}
-        className="bg-background border-border hover:bg-background/80 absolute top-4 right-4 z-10 flex size-9 cursor-pointer items-center justify-center rounded-lg border-(length:--border-width) text-white transition-colors"
+        className="absolute top-4 right-4 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.07] text-white backdrop-blur-md transition-colors hover:bg-white/[0.15]"
         aria-label={t(
           isFavorite
             ? 'podcastBrowser:removeFavorite'
@@ -78,14 +91,14 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
         )}
       >
         <Heart
-          size={18}
+          size={17}
           className={
             isFavorite ? 'text-accent-red fill-accent-red' : 'text-white'
           }
         />
       </button>
 
-      <div className="flex shrink-0 justify-center pt-8 sm:pt-0">
+      <div className="relative z-10 flex shrink-0 justify-center pt-10 sm:pt-0">
         {coverUrl ? (
           <img
             src={coverUrl}
@@ -94,30 +107,30 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
             onError={() => {
               setFailedUrls((prev) => ({ ...prev, [coverUrl]: true }));
             }}
-            className="border-border shadow-shadow size-28 rounded-xl border-(length:--border-width) object-cover sm:size-48 md:size-56"
+            className="size-32 rounded-2xl border border-white/[0.12] object-cover shadow-[0_18px_42px_rgba(0,0,0,0.65)] sm:size-48 md:size-54"
           />
         ) : (
-          <div className="border-border bg-background text-foreground shadow-shadow flex size-28 items-center justify-center rounded-xl border-(length:--border-width) sm:size-48 md:size-56">
-            <Mic2 size={40} className="text-foreground/40" />
+          <div className="bg-card text-foreground-secondary flex size-32 items-center justify-center rounded-2xl border border-white/[0.1] sm:size-48 md:size-54">
+            <Mic2 size={40} className="opacity-50" />
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-4">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-extrabold tracking-wider !text-black uppercase">
+          <span className="text-primary inline-flex w-fit items-center rounded-full border border-white/[0.1] bg-white/[0.06] px-3 py-0.5 text-xs font-semibold backdrop-blur-md">
             {podcast.source === 'youtube-music'
               ? 'YouTube Music Podcast'
               : 'Podcast'}
           </span>
-          <h1 className="font-heading text-xl font-black tracking-tight break-words !text-black sm:text-4xl md:text-5xl">
+          <h1 className="aurora-hero-heading font-heading text-2xl leading-tight font-semibold tracking-tight break-words sm:text-4xl">
             {podcast.title}
           </h1>
-          <p className="text-sm font-bold break-words !text-neutral-950 sm:text-base">
+          <p className="text-foreground text-sm font-medium break-words sm:text-base">
             {podcast.publisher}
           </p>
           {podcast.description && (
-            <p className="text-xs leading-relaxed font-semibold break-words whitespace-pre-line !text-neutral-950 sm:text-sm">
+            <p className="text-foreground-secondary line-clamp-3 max-w-2xl text-xs leading-relaxed break-words whitespace-pre-line sm:text-sm">
               {podcast.description}
             </p>
           )}
@@ -129,21 +142,16 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
               type="button"
               variant="default"
               data-testid="podcast-play-button"
-              className="bg-background text-foreground hover:bg-background/90 flex cursor-pointer items-center gap-2 font-bold"
+              className="flex cursor-pointer items-center gap-2 rounded-full px-5"
               onClick={handlePlayLatest}
             >
-              <Play size={18} fill="currentColor" />
+              <Play size={16} fill="currentColor" />
               <span>{t('podcastBrowser:playLatest')}</span>
             </Button>
           )}
 
           <StatChip
-            className="border-border bg-background shadow-shadow text-white"
-            value={
-              <span className="font-extrabold text-white">
-                {podcast.episodes.length}
-              </span>
-            }
+            value={podcast.episodes.length}
             label={t('common:misc.episodes', { defaultValue: 'Episodios' })}
           />
         </div>

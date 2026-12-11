@@ -18,7 +18,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
   >
     <div
       aria-hidden="true"
-      class="fixed inset-0 bg-black/40"
+      class="fixed inset-0 bg-black/65 backdrop-blur-sm"
       data-headlessui-state="open"
       data-open=""
     />
@@ -33,14 +33,14 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
       transition="[object Object]"
     >
       <div
-        class="border-border bg-background shadow-shadow relative rounded-md border-(length:--border-width) aurora-settings-panel flex h-[92vh] max-h-[900px] w-[95vw] max-w-6xl min-w-0 flex-row overflow-hidden p-0 max-sm:flex-col sm:h-[80vh] sm:w-[80vw]"
+        class="relative rounded-3xl border border-white/[0.1] bg-[#10141e]/96 shadow-[0_24px_64px_rgba(0,0,0,0.72)] backdrop-blur-2xl aurora-settings-panel flex h-[92vh] max-h-[900px] w-[95vw] max-w-6xl min-w-0 flex-row overflow-hidden p-0 max-sm:flex-col sm:h-[80vh] sm:w-[80vw]"
         data-headlessui-state="open"
         data-open=""
         id="headlessui-dialog-panel-:r9:"
       >
         <button
           aria-label="Close"
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground hover:shadow-none size-8 justify-center border-border/40 absolute top-2.5 right-2.5 z-30 border shadow-sm"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border hover:border-white/[0.18] size-8 justify-center text-foreground-secondary hover:text-foreground absolute top-3.5 right-3.5 z-30 rounded-full border-white/[0.08] bg-white/[0.06] hover:bg-white/[0.12]"
           data-headlessui-state=""
           data-testid="dialog-x-close"
           type="button"
@@ -67,20 +67,20 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
           </svg>
         </button>
         <nav
-          class="border-border scrollbar-none flex w-60 shrink-0 flex-col gap-2 overflow-y-auto border-r-(length:--border-width) p-4 max-sm:w-full max-sm:flex-row max-sm:overflow-x-auto max-sm:border-r-0 max-sm:border-b-(length:--border-width) max-sm:p-2 max-sm:pr-16"
+          class="scrollbar-none flex w-60 shrink-0 flex-col gap-2 overflow-y-auto border-r border-white/[0.07] bg-[#0b0e16]/85 p-4 max-sm:w-full max-sm:flex-row max-sm:overflow-x-auto max-sm:border-r-0 max-sm:border-b max-sm:p-2 max-sm:pr-16"
         >
           <div
-            class="flex w-full flex-col items-stretch gap-1.5 max-sm:w-auto max-sm:flex-row max-sm:items-center"
+            class="flex w-full flex-col items-stretch gap-1 max-sm:w-auto max-sm:flex-row max-sm:items-center"
           >
             <button
-              class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 py-2 w-full shrink-0 justify-start gap-2.5 px-3 text-sm font-medium whitespace-nowrap"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm whitespace-nowrap text-foreground border border-white/[0.09] bg-gradient-to-r from-[#14d8a3]/18 to-white/[0.05] font-semibold hover:bg-gradient-to-r hover:from-[#14d8a3]/22 hover:to-white/[0.07]"
               data-headlessui-state="hover"
               data-hover=""
               data-testid="settings-tab-general"
               type="button"
             >
               <span
-                class="shrink-0"
+                class="shrink-0 text-primary"
               >
                 <svg
                   aria-hidden="true"
@@ -120,13 +120,13 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
               </span>
             </button>
             <button
-              class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 py-2 w-full shrink-0 justify-start gap-2.5 px-3 text-sm font-medium whitespace-nowrap"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-white/[0.05]"
               data-headlessui-state=""
               data-testid="settings-tab-sync"
               type="button"
             >
               <span
-                class="shrink-0"
+                class="shrink-0 "
               >
                 <svg
                   aria-hidden="true"
@@ -156,13 +156,13 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
               </span>
             </button>
             <button
-              class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 py-2 w-full shrink-0 justify-start gap-2.5 px-3 text-sm font-medium whitespace-nowrap"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-white/[0.05]"
               data-headlessui-state=""
               data-testid="settings-tab-plugins"
               type="button"
             >
               <span
-                class="shrink-0"
+                class="shrink-0 "
               >
                 <svg
                   aria-hidden="true"
@@ -196,13 +196,13 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
               </span>
             </button>
             <button
-              class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 py-2 w-full shrink-0 justify-start gap-2.5 px-3 text-sm font-medium whitespace-nowrap"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-white/[0.05]"
               data-headlessui-state=""
               data-testid="settings-tab-logs"
               type="button"
             >
               <span
-                class="shrink-0"
+                class="shrink-0 "
               >
                 <svg
                   aria-hidden="true"
@@ -238,13 +238,13 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
               </span>
             </button>
             <button
-              class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 py-2 w-full shrink-0 justify-start gap-2.5 px-3 text-sm font-medium whitespace-nowrap"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-white/[0.05]"
               data-headlessui-state=""
               data-testid="settings-tab-whats-new"
               type="button"
             >
               <span
-                class="shrink-0"
+                class="shrink-0 "
               >
                 <svg
                   aria-hidden="true"
@@ -283,7 +283,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
             </button>
           </div>
           <div
-            class="border-border/40 mt-auto w-full border-t-(length:--border-width) pt-4 max-sm:hidden"
+            class="mt-auto w-full border-t border-white/[0.07] pt-4 max-sm:hidden"
           >
             <div
               class="flex flex-col items-center gap-2"
@@ -293,7 +293,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
               >
                 <div>
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                     data-headlessui-state=""
                     type="button"
                   >
@@ -317,7 +317,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
               <span
                 class="cursor-text text-xs select-all"
               >
-                v1.48.83 (2468a19)
+                v1.48.84 (e046a0a)
               </span>
             </div>
           </div>
@@ -329,7 +329,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
             class="relative flex h-full min-h-0 w-full flex-1 flex-col items-start justify-start bg-transparent px-5 pt-5 sm:px-7 sm:pt-6"
           >
             <h1
-              class="mb-6 flex w-full flex-0 flex-row text-center text-3xl font-bold"
+              class="aurora-hero-heading font-heading mb-5 flex w-full flex-0 flex-row text-left text-3xl font-semibold tracking-tight sm:text-4xl"
               data-testid="title"
             >
               General
@@ -345,71 +345,62 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                   class="w-full max-w-2xl space-y-6 pb-8"
                 >
                   <section
-                    class="mb-6 flex w-full flex-col items-start justify-start"
+                    class="mb-6 flex w-full flex-col"
                   >
-                    <h2
-                      class="mb-3 flex w-full flex-0 flex-row text-left text-2xl font-bold"
-                    >
-                      General
-                    </h2>
                     <div
-                      class="flex w-full flex-1 flex-col"
+                      class="bg-card/80 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5"
                     >
                       <div
-                        class="flex flex-col gap-6"
+                        class="relative flex w-full flex-col gap-2"
                       >
-                        <div
-                          class="relative flex w-full flex-col gap-2"
+                        <label
+                          class="text-foreground text-sm font-semibold"
+                          for="select-:ra:"
+                          id="select-:ra:-label"
                         >
-                          <label
-                            class="text-foreground text-sm font-semibold"
-                            for="select-:ra:"
-                            id="select-:ra:-label"
+                          Language
+                        </label>
+                        <button
+                          aria-expanded="false"
+                          aria-haspopup="listbox"
+                          class="bg-card/90 text-foreground hover:bg-background-tertiary focus-visible:border-primary/60 focus-visible:ring-primary/25 relative flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/[0.1] text-left transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 px-3 py-2 text-sm"
+                          data-headlessui-state=""
+                          id="select-:ra:"
+                          type="button"
+                        >
+                          <span
+                            class="block truncate"
                           >
-                            Language
-                          </label>
-                          <button
-                            aria-expanded="false"
-                            aria-haspopup="listbox"
-                            class="border-border bg-primary text-foreground relative flex w-full items-center justify-between rounded-md border-(length:--border-width) text-left transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 px-3 py-2 text-sm"
-                            data-headlessui-state=""
-                            id="select-:ra:"
-                            type="button"
+                            English
+                          </span>
+                          <span
+                            class="flex items-center"
                           >
-                            <span
-                              class="block truncate"
+                            <svg
+                              aria-hidden="true"
+                              class="lucide lucide-chevron-down text-foreground transition-transform"
+                              fill="none"
+                              height="16"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              viewBox="0 0 24 24"
+                              width="16"
+                              xmlns="http://www.w3.org/2000/svg"
                             >
-                              English
-                            </span>
-                            <span
-                              class="flex items-center"
-                            >
-                              <svg
-                                aria-hidden="true"
-                                class="lucide lucide-chevron-down text-foreground transition-transform"
-                                fill="none"
-                                height="16"
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                viewBox="0 0 24 24"
-                                width="16"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="m6 9 6 6 6-6"
-                                />
-                              </svg>
-                            </span>
-                          </button>
-                          <p
-                            class="text-foreground-secondary text-sm select-none"
-                            id="select-:ra:-description"
-                          >
-                            Select your preferred language
-                          </p>
-                        </div>
+                              <path
+                                d="m6 9 6 6 6-6"
+                              />
+                            </svg>
+                          </span>
+                        </button>
+                        <p
+                          class="text-foreground-secondary text-sm select-none"
+                          id="select-:ra:-description"
+                        >
+                          Select your preferred language
+                        </p>
                       </div>
                     </div>
                   </section>
@@ -417,7 +408,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                     class="mb-6 flex w-full flex-col items-start justify-start"
                   >
                     <h2
-                      class="mb-3 flex w-full flex-0 flex-row text-left text-2xl font-bold"
+                      class="font-heading text-foreground mb-3.5 flex w-full flex-0 flex-row text-left text-xl font-semibold tracking-tight sm:text-2xl"
                     >
                       History
                     </h2>
@@ -425,18 +416,32 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                       class="flex w-full flex-1 flex-col"
                     >
                       <div
-                        class="flex flex-col gap-6"
+                        class="bg-card/80 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5"
                       >
                         <div
-                          class="flex flex-col gap-2"
+                          class="flex items-start justify-between gap-4"
                         >
                           <div
-                            class="flex items-center gap-3"
+                            class="min-w-0 flex-1 space-y-1"
+                          >
+                            <span
+                              class="text-foreground block text-sm font-semibold"
+                            >
+                              Record listening history
+                            </span>
+                            <p
+                              class="text-foreground-secondary text-xs leading-relaxed select-none sm:text-sm"
+                            >
+                              Keep a local record of the music you play.
+                            </p>
+                          </div>
+                          <div
+                            class="shrink-0 pt-0.5"
                           >
                             <button
                               aria-checked="true"
                               aria-label="Record listening history"
-                              class="border-border relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border-(length:--border-width) transition-all focus:ring-2 focus:ring-black focus:ring-offset-2 focus:outline-none data-checked:bg-primary bg-white data-disabled:cursor-not-allowed data-disabled:opacity-50 group"
+                              class="focus-visible:ring-primary/50 relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border border-white/[0.12] bg-white/[0.14] transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none data-checked:border-primary/70 data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 group"
                               data-checked=""
                               data-headlessui-state="checked"
                               id="headlessui-switch-:rh:"
@@ -445,20 +450,10 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                               type="button"
                             >
                               <span
-                                class="border-border pointer-events-none flex h-4 w-4 items-center justify-center rounded-full border-(length:--border-width) bg-white ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black translate-x-1 group-data-checked:translate-x-5"
+                                class="pointer-events-none flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-sm ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black translate-x-1 group-data-checked:translate-x-5.5"
                               />
                             </button>
-                            <span
-                              class="text-foreground text-sm font-semibold"
-                            >
-                              Record listening history
-                            </span>
                           </div>
-                          <p
-                            class="text-foreground-secondary text-sm select-none"
-                          >
-                            Keep a local record of the music you play.
-                          </p>
                         </div>
                       </div>
                     </div>
@@ -467,7 +462,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                     class="mb-6 flex w-full flex-col items-start justify-start"
                   >
                     <h2
-                      class="mb-3 flex w-full flex-0 flex-row text-left text-2xl font-bold"
+                      class="font-heading text-foreground mb-3.5 flex w-full flex-0 flex-row text-left text-xl font-semibold tracking-tight sm:text-2xl"
                     >
                       Playback
                     </h2>
@@ -475,7 +470,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                       class="flex w-full flex-1 flex-col"
                     >
                       <div
-                        class="flex flex-col gap-6"
+                        class="bg-card/80 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5"
                       >
                         <div
                           class="px-2"
@@ -561,7 +556,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                             Skip duration
                           </label>
                           <input
-                            class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background-input h-10 rounded-md border-(length:--border-width)"
+                            class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-background-input h-10 text-sm rounded-xl border border-white/[0.09]"
                             data-headlessui-state=""
                             id="input-:rj:"
                             inputmode="numeric"
@@ -586,7 +581,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                             Crossfade
                           </label>
                           <input
-                            class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background-input h-10 rounded-md border-(length:--border-width)"
+                            class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-background-input h-10 text-sm rounded-xl border border-white/[0.09]"
                             data-headlessui-state=""
                             id="input-:rl:"
                             inputmode="numeric"
@@ -611,7 +606,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                             Stream expiry time
                           </label>
                           <input
-                            class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background-input h-10 rounded-md border-(length:--border-width)"
+                            class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-background-input h-10 text-sm rounded-xl border border-white/[0.09]"
                             data-headlessui-state=""
                             id="input-:rn:"
                             inputmode="numeric"
@@ -636,7 +631,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                             Stream resolution retries
                           </label>
                           <input
-                            class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background-input h-10 rounded-md border-(length:--border-width)"
+                            class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-background-input h-10 text-sm rounded-xl border border-white/[0.09]"
                             data-headlessui-state=""
                             id="input-:rp:"
                             inputmode="numeric"
@@ -657,7 +652,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                     class="mb-6 flex w-full flex-col items-start justify-start"
                   >
                     <h2
-                      class="mb-3 flex w-full flex-0 flex-row text-left text-2xl font-bold"
+                      class="font-heading text-foreground mb-3.5 flex w-full flex-0 flex-row text-left text-xl font-semibold tracking-tight sm:text-2xl"
                     >
                       Plugins
                     </h2>
@@ -665,18 +660,32 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                       class="flex w-full flex-1 flex-col"
                     >
                       <div
-                        class="flex flex-col gap-6"
+                        class="bg-card/80 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5"
                       >
                         <div
-                          class="flex flex-col gap-2"
+                          class="flex items-start justify-between gap-4"
                         >
                           <div
-                            class="flex items-center gap-3"
+                            class="min-w-0 flex-1 space-y-1"
+                          >
+                            <span
+                              class="text-foreground block text-sm font-semibold"
+                            >
+                              Auto-update plugins
+                            </span>
+                            <p
+                              class="text-foreground-secondary text-xs leading-relaxed select-none sm:text-sm"
+                            >
+                              Automatically download and install new versions of store plugins on startup
+                            </p>
+                          </div>
+                          <div
+                            class="shrink-0 pt-0.5"
                           >
                             <button
                               aria-checked="true"
                               aria-label="Auto-update plugins"
-                              class="border-border relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border-(length:--border-width) transition-all focus:ring-2 focus:ring-black focus:ring-offset-2 focus:outline-none data-checked:bg-primary bg-white data-disabled:cursor-not-allowed data-disabled:opacity-50 group"
+                              class="focus-visible:ring-primary/50 relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border border-white/[0.12] bg-white/[0.14] transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none data-checked:border-primary/70 data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 group"
                               data-checked=""
                               data-headlessui-state="checked"
                               id="headlessui-switch-:rr:"
@@ -685,20 +694,10 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                               type="button"
                             >
                               <span
-                                class="border-border pointer-events-none flex h-4 w-4 items-center justify-center rounded-full border-(length:--border-width) bg-white ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black translate-x-1 group-data-checked:translate-x-5"
+                                class="pointer-events-none flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-sm ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black translate-x-1 group-data-checked:translate-x-5.5"
                               />
                             </button>
-                            <span
-                              class="text-foreground text-sm font-semibold"
-                            >
-                              Auto-update plugins
-                            </span>
                           </div>
-                          <p
-                            class="text-foreground-secondary text-sm select-none"
-                          >
-                            Automatically download and install new versions of store plugins on startup
-                          </p>
                         </div>
                       </div>
                     </div>
@@ -707,7 +706,7 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                     class="mb-6 flex w-full flex-col items-start justify-start"
                   >
                     <h2
-                      class="mb-3 flex w-full flex-0 flex-row text-left text-2xl font-bold"
+                      class="font-heading text-foreground mb-3.5 flex w-full flex-0 flex-row text-left text-xl font-semibold tracking-tight sm:text-2xl"
                     >
                       Updates
                     </h2>
@@ -715,18 +714,32 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                       class="flex w-full flex-1 flex-col"
                     >
                       <div
-                        class="flex flex-col gap-6"
+                        class="bg-card/80 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5"
                       >
                         <div
-                          class="flex flex-col gap-2"
+                          class="flex items-start justify-between gap-4"
                         >
                           <div
-                            class="flex items-center gap-3"
+                            class="min-w-0 flex-1 space-y-1"
+                          >
+                            <span
+                              class="text-foreground block text-sm font-semibold"
+                            >
+                              Check for updates
+                            </span>
+                            <p
+                              class="text-foreground-secondary text-xs leading-relaxed select-none sm:text-sm"
+                            >
+                              Automatically check for new versions on startup
+                            </p>
+                          </div>
+                          <div
+                            class="shrink-0 pt-0.5"
                           >
                             <button
                               aria-checked="true"
                               aria-label="Check for updates"
-                              class="border-border relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border-(length:--border-width) transition-all focus:ring-2 focus:ring-black focus:ring-offset-2 focus:outline-none data-checked:bg-primary bg-white data-disabled:cursor-not-allowed data-disabled:opacity-50 group"
+                              class="focus-visible:ring-primary/50 relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border border-white/[0.12] bg-white/[0.14] transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none data-checked:border-primary/70 data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 group"
                               data-checked=""
                               data-headlessui-state="checked"
                               id="headlessui-switch-:rs:"
@@ -735,31 +748,35 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                               type="button"
                             >
                               <span
-                                class="border-border pointer-events-none flex h-4 w-4 items-center justify-center rounded-full border-(length:--border-width) bg-white ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black translate-x-1 group-data-checked:translate-x-5"
+                                class="pointer-events-none flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-sm ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black translate-x-1 group-data-checked:translate-x-5.5"
                               />
                             </button>
-                            <span
-                              class="text-foreground text-sm font-semibold"
-                            >
-                              Check for updates
-                            </span>
                           </div>
-                          <p
-                            class="text-foreground-secondary text-sm select-none"
-                          >
-                            Automatically check for new versions on startup
-                          </p>
                         </div>
                         <div
-                          class="flex flex-col gap-2"
+                          class="flex items-start justify-between gap-4"
                         >
                           <div
-                            class="flex items-center gap-3"
+                            class="min-w-0 flex-1 space-y-1"
+                          >
+                            <span
+                              class="text-foreground block text-sm font-semibold"
+                            >
+                              Auto-install updates
+                            </span>
+                            <p
+                              class="text-foreground-secondary text-xs leading-relaxed select-none sm:text-sm"
+                            >
+                              Download and install updates automatically when available
+                            </p>
+                          </div>
+                          <div
+                            class="shrink-0 pt-0.5"
                           >
                             <button
                               aria-checked="false"
                               aria-label="Auto-install updates"
-                              class="border-border relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border-(length:--border-width) transition-all focus:ring-2 focus:ring-black focus:ring-offset-2 focus:outline-none data-checked:bg-primary bg-white data-disabled:cursor-not-allowed data-disabled:opacity-50 group"
+                              class="focus-visible:ring-primary/50 relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border border-white/[0.12] bg-white/[0.14] transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none data-checked:border-primary/70 data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 group"
                               data-headlessui-state=""
                               id="headlessui-switch-:rt:"
                               role="switch"
@@ -767,20 +784,10 @@ exports[`Settings view > (Snapshot) renders the settings view 1`] = `
                               type="button"
                             >
                               <span
-                                class="border-border pointer-events-none flex h-4 w-4 items-center justify-center rounded-full border-(length:--border-width) bg-white ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black translate-x-1 group-data-checked:translate-x-5"
+                                class="pointer-events-none flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-sm ring-0 transition-transform [&>svg]:fill-white dark:[&>svg]:fill-black translate-x-1 group-data-checked:translate-x-5.5"
                               />
                             </button>
-                            <span
-                              class="text-foreground text-sm font-semibold"
-                            >
-                              Auto-install updates
-                            </span>
                           </div>
-                          <p
-                            class="text-foreground-secondary text-sm select-none"
-                          >
-                            Download and install updates automatically when available
-                          </p>
                         </div>
                       </div>
                     </div>

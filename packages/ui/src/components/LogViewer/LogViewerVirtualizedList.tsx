@@ -25,7 +25,7 @@ const LogViewerVirtualizedListImpl: FC = () => {
       ref={parentRef}
       role="log"
       aria-label="Log entries"
-      className="border-border bg-background-input flex-1 overflow-auto rounded-md border-(length:--border-width)"
+      className="bg-card/85 flex-1 overflow-auto rounded-2xl border border-white/[0.08]"
     >
       {filteredLogs.length === 0 ? (
         <div

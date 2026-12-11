@@ -110,12 +110,12 @@
     "albums": {
       "title": "Álbumes favoritos",
       "empty": "No tienes álbumes favoritos aún",
-      "emptyDescription": "Los Álbumes que marques como favoritos aparecerán aquí"
+      "emptyDescription": "Los álbumes que marques como favoritos aparecerán aquí"
     },
     "tracks": {
       "title": "Canciones favoritas",
       "empty": "No tienes música favorita aún",
-      "emptyDescription": "La música que marques como favorita aparecerán aquí"
+      "emptyDescription": "La música que marques como favorita aparecerá aquí"
     },
     "artists": {
       "title": "Artistas favoritos",

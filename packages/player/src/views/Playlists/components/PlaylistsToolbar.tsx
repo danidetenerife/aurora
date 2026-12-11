@@ -32,18 +32,18 @@ export const PlaylistsToolbar: FC<PlaylistsToolbarProps> = ({
   const { openCreateDialog } = useCreatePlaylistContext();
 
   return (
-    <div className="aurora-playlists-toolbar mb-4 flex flex-wrap items-center gap-2">
+    <div className="aurora-playlists-toolbar mb-5 flex flex-wrap items-center gap-2.5">
       <Button
         onClick={openCreateDialog}
         data-testid="create-playlist-button"
-        className="h-auto min-h-10 min-w-0 gap-2 whitespace-normal"
+        className="h-auto min-h-10 min-w-0 gap-2 rounded-full px-4 whitespace-normal"
       >
         <Plus size={16} className="shrink-0" />
         {t('create')}
       </Button>
       <ImportPlaylistMenu />
       {hasPlaylists && (
-        <div className="ml-auto flex min-w-0 flex-wrap items-center gap-2">
+        <div className="ml-auto flex min-w-0 flex-wrap items-center gap-2.5">
           <PlaylistSortSelect
             sortBy={sortBy}
             onSortByChange={onSortByChange}
@@ -57,13 +57,7 @@ export const PlaylistsToolbar: FC<PlaylistsToolbarProps> = ({
               onChange={(event) => onFilterChange(event.target.value)}
               placeholder={t('filterPlaylists')}
               data-testid="filter-playlists-input"
-              endAddon={
-                <FilterIcon
-                  className="h-4 w-4"
-                  aria-hidden="true"
-                  strokeWidth={3}
-                />
-              }
+              endAddon={<FilterIcon className="h-4 w-4" aria-hidden="true" />}
             />
           </div>
         </div>

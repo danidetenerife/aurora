@@ -4,12 +4,12 @@ import { ComponentProps, forwardRef } from 'react';
 import { cn } from '../../utils';
 
 const textareaVariants = cva(
-  'border-border text-foreground placeholder:text-foreground-secondary w-full resize-y rounded-md border-(length:--border-width) px-3 py-2 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none',
+  'text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/35 w-full resize-y rounded-xl border border-white/[0.09] px-3.5 py-2.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none',
   {
     variants: {
       tone: {
-        primary: 'bg-background-input',
-        secondary: 'bg-background',
+        primary: 'bg-card/90',
+        secondary: 'bg-white/[0.04]',
       },
     },
     defaultVariants: {

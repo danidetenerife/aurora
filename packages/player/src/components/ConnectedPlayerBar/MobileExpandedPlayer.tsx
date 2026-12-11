@@ -259,7 +259,7 @@ export const MobileExpandedPlayer: FC = () => {
   return (
     <div
       data-testid="mobile-expanded-player"
-      className="from-background-secondary via-background to-background fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-gradient-to-b px-5 pt-10 pb-10 select-none landscape:px-8 landscape:pt-4 landscape:pb-4"
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#10131B] via-[#090B11] to-[#07080C] px-5 pt-10 pb-10 select-none landscape:px-8 landscape:pt-4 landscape:pb-4"
     >
       {hasValidArtwork && artwork?.url && (
         <div

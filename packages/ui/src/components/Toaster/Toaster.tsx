@@ -53,21 +53,21 @@ const ToasterImpl: FC<ToasterProps> = ({
         unstyled: true,
         classNames: {
           toast:
-            'bg-background text-foreground border-border border-(length:--border-width) font-bold shadow-shadow rounded-md text-sm flex items-center gap-2 p-4 w-80 [&:has(button)]:justify-between select-none z-50',
-          description: 'font-normal',
+            'bg-[#131825]/95 text-foreground border border-white/[0.12] font-medium shadow-[0_18px_42px_rgba(0,0,0,0.55)] backdrop-blur-xl rounded-2xl text-sm flex items-center gap-2.5 px-4 py-3.5 w-80 [&:has(button)]:justify-between select-none z-50',
+          description: 'font-normal text-foreground-secondary text-xs',
           actionButton:
-            'font-normal border-(length:--border-width) text-sm h-6 px-2 bg-primary text-foreground border-border rounded-md shrink-0',
+            'font-semibold text-xs h-7 px-3 bg-primary text-primary-foreground rounded-full shrink-0 cursor-pointer hover:brightness-105',
           cancelButton:
-            'font-normal border-(length:--border-width) text-sm h-6 px-2 bg-background-secondary text-foreground border-border rounded-md shrink-0',
+            'font-medium text-xs h-7 px-3 bg-white/[0.08] text-foreground border border-white/[0.1] rounded-full shrink-0 cursor-pointer hover:bg-white/[0.12]',
           loading:
             '[&[data-sonner-toast]_[data-icon]]:flex [&[data-sonner-toast]_[data-icon]]:size-4 [&[data-sonner-toast]_[data-icon]]:relative [&[data-sonner-toast]_[data-icon]]:justify-start [&[data-sonner-toast]_[data-icon]]:items-center [&[data-sonner-toast]_[data-icon]]:flex-shrink-0',
           success:
-            '!bg-accent-green !text-foreground !border-(length:--border-width) !border-border',
+            '!bg-[#0d1f1b]/95 !text-foreground !border !border-primary/40 [&_[data-icon]]:text-primary',
           error:
-            '!bg-accent-red !text-foreground !border-(length:--border-width) !border-border',
+            '!bg-[#231216]/95 !text-foreground !border !border-accent-red/45 [&_[data-icon]]:text-accent-red',
           warning:
-            '!bg-accent-orange !text-foreground !border-(length:--border-width) !border-border',
-          info: '!bg-accent-cyan !text-foreground !border-(length:--border-width) !border-border',
+            '!bg-[#241a10]/95 !text-foreground !border !border-accent-orange/45 [&_[data-icon]]:text-accent-orange',
+          info: '!bg-[#101c26]/95 !text-foreground !border !border-accent-cyan/40 [&_[data-icon]]:text-accent-cyan',
         },
       }}
     />

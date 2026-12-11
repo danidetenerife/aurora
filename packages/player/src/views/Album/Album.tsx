@@ -95,7 +95,7 @@ export const Album: FC<AlbumProps> = () => {
   if (isWaitingForProviders) {
     return (
       <ScrollableArea
-        className="bg-background flex items-center justify-center"
+        className="flex items-center justify-center bg-transparent"
         data-testid="album-view"
       >
         <Loader2 size={40} className="text-primary animate-spin opacity-60" />
@@ -106,11 +106,11 @@ export const Album: FC<AlbumProps> = () => {
   if (!provider) {
     return (
       <ScrollableArea
-        className="bg-background flex flex-col items-center justify-center"
+        className="flex flex-col items-center justify-center bg-transparent"
         data-testid="album-view"
       >
         <EmptyState
-          icon={<Radio size={48} />}
+          icon={<Radio size={34} />}
           title="Información no disponible"
           description={`No se encontró información para "${decodeURIComponent(albumId)}".`}
           className="flex-1"
@@ -120,7 +120,7 @@ export const Album: FC<AlbumProps> = () => {
   }
 
   return (
-    <ScrollableArea className="bg-background" data-testid="album-view">
+    <ScrollableArea className="bg-transparent" data-testid="album-view">
       <AlbumHeader providerId={providerId} albumId={albumId} />
       <div className="h-full p-6">
         <AlbumTrackList providerId={providerId} albumId={albumId} />

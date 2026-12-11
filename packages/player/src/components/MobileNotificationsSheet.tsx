@@ -37,7 +37,7 @@ export const MobileNotificationsSheet: FC = () => {
     switch (type) {
       case 'music':
         return (
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+          <div className="bg-primary/15 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
             <Music className="size-5" />
           </div>
         );
@@ -78,7 +78,7 @@ export const MobileNotificationsSheet: FC = () => {
       {/* Backdrop */}
       <div
         data-testid="notifications-backdrop"
-        className="animate-in fade-in fixed inset-0 z-[70] bg-black/70 backdrop-blur-xs duration-200"
+        className="animate-in fade-in fixed inset-0 z-[70] bg-black/75 backdrop-blur-md duration-200"
         onClick={close}
       />
 
@@ -88,18 +88,18 @@ export const MobileNotificationsSheet: FC = () => {
         aria-modal="true"
         aria-label="Centro de notificaciones"
         data-testid="notifications-sheet"
-        className="animate-in slide-in-from-bottom fixed inset-x-0 bottom-0 z-[70] flex max-h-[85vh] flex-col rounded-t-3xl border-t-2 border-white/10 bg-[#0c0f14] p-5 pb-[max(2.5rem,calc(env(safe-area-inset-bottom,0px)+2rem))] text-white shadow-2xl duration-300 select-none md:inset-auto md:top-1/2 md:left-1/2 md:w-full md:max-w-md md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl md:border md:border-white/10 md:pb-6"
+        className="animate-in slide-in-from-bottom fixed inset-x-0 bottom-0 z-[70] flex max-h-[85vh] flex-col rounded-t-3xl border-t border-white/[0.1] bg-[#10141e]/96 p-5 pb-[max(2.5rem,calc(env(safe-area-inset-bottom,0px)+2rem))] text-white shadow-[0_24px_70px_rgba(0,0,0,0.68)] backdrop-blur-2xl duration-300 select-none md:inset-auto md:top-1/2 md:left-1/2 md:w-full md:max-w-md md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl md:border md:border-white/[0.1] md:pb-6"
       >
         {/* Grab Handle (mobile) */}
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-white/20 md:hidden" />
 
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+            <div className="bg-primary/15 text-primary flex size-8 items-center justify-center rounded-full">
               <Bell className="size-4" />
             </div>
-            <h2 className="text-lg font-bold tracking-tight text-white">
+            <h2 className="font-heading text-lg font-bold tracking-tight text-white">
               Notificaciones
             </h2>
           </div>
@@ -109,7 +109,7 @@ export const MobileNotificationsSheet: FC = () => {
               <button
                 type="button"
                 onClick={clearAll}
-                className="flex size-8 cursor-pointer items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-white active:scale-95"
+                className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-300 transition-colors hover:bg-white/[0.12] hover:text-white active:scale-95"
                 title="Limpiar todas"
                 aria-label="Limpiar todas las notificaciones"
               >
@@ -119,10 +119,10 @@ export const MobileNotificationsSheet: FC = () => {
             <button
               type="button"
               onClick={close}
-              className="flex size-8 cursor-pointer items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-white active:scale-95"
+              className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-300 transition-colors hover:bg-white/[0.12] hover:text-white active:scale-95"
               aria-label="Cerrar notificaciones"
             >
-              <X className="size-5" />
+              <X className="size-4" />
             </button>
           </div>
         </div>
@@ -134,8 +134,8 @@ export const MobileNotificationsSheet: FC = () => {
             onClick={() => setFilter('all')}
             className={`cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-all active:scale-95 ${
               filter === 'all'
-                ? 'bg-white text-zinc-950 shadow-sm'
-                : 'border border-white/10 bg-white/5 text-zinc-300'
+                ? 'bg-primary text-primary-foreground shadow-[0_4px_12px_rgba(20,216,163,0.28)]'
+                : 'border border-white/[0.08] bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08]'
             }`}
           >
             Todas
@@ -145,8 +145,8 @@ export const MobileNotificationsSheet: FC = () => {
             onClick={() => setFilter('music')}
             className={`cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-all active:scale-95 ${
               filter === 'music'
-                ? 'bg-white text-zinc-950 shadow-sm'
-                : 'border border-white/10 bg-white/5 text-zinc-300'
+                ? 'bg-primary text-primary-foreground shadow-[0_4px_12px_rgba(20,216,163,0.28)]'
+                : 'border border-white/[0.08] bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08]'
             }`}
           >
             Música
@@ -156,8 +156,8 @@ export const MobileNotificationsSheet: FC = () => {
             onClick={() => setFilter('update')}
             className={`cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-all active:scale-95 ${
               filter === 'update'
-                ? 'bg-white text-zinc-950 shadow-sm'
-                : 'border border-white/10 bg-white/5 text-zinc-300'
+                ? 'bg-primary text-primary-foreground shadow-[0_4px_12px_rgba(20,216,163,0.28)]'
+                : 'border border-white/[0.08] bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08]'
             }`}
           >
             Actualizaciones

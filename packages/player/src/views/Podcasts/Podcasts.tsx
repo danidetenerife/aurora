@@ -13,12 +13,12 @@ import { usePodcastStore } from '../../stores/podcastStore';
 const PodcastCardSkeleton: FC = () => (
   <div
     data-testid="podcast-card-skeleton"
-    className="border-border bg-background-secondary flex min-w-0 animate-pulse items-center gap-3 rounded-xl border p-3"
+    className="bg-card/80 flex min-w-0 animate-pulse items-center gap-3.5 rounded-2xl border border-white/[0.06] p-3"
   >
-    <div className="bg-background-tertiary size-16 shrink-0 rounded-lg" />
+    <div className="size-16 shrink-0 rounded-xl bg-white/[0.08]" />
     <div className="flex min-w-0 flex-1 flex-col gap-2">
-      <div className="bg-background-tertiary h-4 w-40 rounded" />
-      <div className="bg-background-tertiary h-3 w-24 rounded" />
+      <div className="h-4 w-3/4 rounded-md bg-white/[0.08]" />
+      <div className="h-3 w-1/2 rounded-md bg-white/[0.06]" />
     </div>
   </div>
 );
@@ -33,14 +33,14 @@ const PodcastCardCover: FC<{ src?: string }> = ({ src }) => {
         alt=""
         referrerPolicy="no-referrer"
         onError={() => setHasError(true)}
-        className="size-16 shrink-0 rounded-lg object-cover"
+        className="size-16 shrink-0 rounded-xl object-cover ring-1 ring-white/[0.08] transition-transform duration-300 group-hover:scale-[1.04]"
       />
     );
   }
 
   return (
-    <div className="bg-background border-border flex size-16 shrink-0 items-center justify-center rounded-lg border">
-      <Mic2 className="size-8 opacity-50" />
+    <div className="bg-background-tertiary flex size-16 shrink-0 items-center justify-center rounded-xl border border-white/[0.08]">
+      <Mic2 className="text-foreground-secondary size-7 opacity-50" />
     </div>
   );
 };
@@ -91,31 +91,35 @@ export const Podcasts: FC = () => {
       <div
         key={podcast.id}
         data-testid="podcast-card"
-        className="border-border bg-background-secondary flex min-w-0 items-center gap-3 rounded-xl border p-3"
+        className="group bg-card/85 hover:bg-background-tertiary/90 flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.06] p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.65)]"
       >
         <button
           aria-label={t('open', { name: podcast.name })}
           onClick={() => handleOpenPodcast(podcast)}
-          className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
+          className="flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 text-left"
         >
           <PodcastCardCover src={coverArt} />
           <span className="min-w-0 flex-1">
-            <strong className="text-foreground block text-sm font-bold break-words whitespace-normal">
+            <strong className="text-foreground line-clamp-2 block text-sm leading-snug font-semibold break-words whitespace-normal">
               {podcast.name}
             </strong>
-            <span className="text-foreground-secondary block text-xs break-words whitespace-normal opacity-75">
+            <span className="text-foreground-secondary mt-0.5 line-clamp-1 block text-xs break-words whitespace-normal">
               {podcast.publisher}
             </span>
           </span>
         </button>
         <button
-          className="hover:text-accent-red flex size-11 shrink-0 cursor-pointer items-center justify-center"
+          className="hover:text-accent-red flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/[0.06]"
           aria-label={t(favorite ? 'removeFavorite' : 'addFavorite')}
           onClick={() => void toggleFavorite(podcast)}
         >
           <Heart
-            size={20}
-            className={favorite ? 'text-accent-red fill-accent-red' : ''}
+            size={18}
+            className={
+              favorite
+                ? 'text-accent-red fill-accent-red'
+                : 'text-foreground-secondary'
+            }
           />
         </button>
       </div>
@@ -123,45 +127,57 @@ export const Podcasts: FC = () => {
   };
 
   return (
-    <ViewShell data-testid="podcasts-view">
-      <section className="flex w-full min-w-0 flex-col gap-4">
+    <ViewShell data-testid="podcasts-view" title="Podcasts">
+      <section className="@container flex w-full min-w-0 flex-col gap-6 pb-12">
         {favorites.length > 0 && (
-          <>
-            <h2 className="text-sm font-semibold">{t('favorites')}</h2>
-            <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-3">
+            <h2 className="font-heading text-foreground text-xl font-semibold tracking-tight">
+              {t('favorites')}
+            </h2>
+            <div className="grid grid-cols-1 gap-3 @[620px]:grid-cols-2 @[980px]:grid-cols-3">
               {favorites.map(renderShow)}
             </div>
-          </>
-        )}
-        <h2 className="text-sm font-semibold">{t('available')}</h2>
-        {isLoading && (
-          <div className="flex flex-col gap-2">
-            {Array.from({ length: 6 }, (_, index) => (
-              <PodcastCardSkeleton key={`skeleton-${index}`} />
-            ))}
           </div>
         )}
-        {isError && (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-12 text-center">
-            <p className="text-accent-red text-sm font-medium">
-              {t('loadError', { defaultValue: 'Unable to load podcasts' })}
-            </p>
-            <Button variant="default" onClick={() => void refetch()}>
-              {t('retry', { defaultValue: 'Retry' })}
-            </Button>
-          </div>
-        )}
-        {!isLoading && !isError && catalog.length === 0 && (
-          <div
-            data-testid="empty-state"
-            className="text-foreground-secondary py-12 text-center text-sm"
-          >
-            {t('empty', { defaultValue: 'No podcasts found' })}
-          </div>
-        )}
-        {!isLoading && !isError && catalog.length > 0 && (
-          <div className="flex flex-col gap-2">{catalog.map(renderShow)}</div>
-        )}
+        <div className="flex flex-col gap-3">
+          <h2 className="font-heading text-foreground text-xl font-semibold tracking-tight">
+            {t('available')}
+          </h2>
+          {isLoading && (
+            <div className="grid grid-cols-1 gap-3 @[620px]:grid-cols-2 @[980px]:grid-cols-3">
+              {Array.from({ length: 6 }, (_, index) => (
+                <PodcastCardSkeleton key={`skeleton-${index}`} />
+              ))}
+            </div>
+          )}
+          {isError && (
+            <div className="bg-card/80 flex flex-1 flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.07] py-12 text-center">
+              <p className="text-accent-red text-sm font-medium">
+                {t('loadError', { defaultValue: 'Unable to load podcasts' })}
+              </p>
+              <Button
+                variant="default"
+                className="rounded-full"
+                onClick={() => void refetch()}
+              >
+                {t('retry', { defaultValue: 'Retry' })}
+              </Button>
+            </div>
+          )}
+          {!isLoading && !isError && catalog.length === 0 && (
+            <div
+              data-testid="empty-state"
+              className="text-foreground-secondary bg-card/70 rounded-2xl border border-white/[0.06] py-12 text-center text-sm"
+            >
+              {t('empty', { defaultValue: 'No podcasts found' })}
+            </div>
+          )}
+          {!isLoading && !isError && catalog.length > 0 && (
+            <div className="grid grid-cols-1 gap-3 @[620px]:grid-cols-2 @[980px]:grid-cols-3">
+              {catalog.map(renderShow)}
+            </div>
+          )}
+        </div>
       </section>
     </ViewShell>
   );

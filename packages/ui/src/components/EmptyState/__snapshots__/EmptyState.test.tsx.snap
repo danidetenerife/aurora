@@ -9,7 +9,7 @@ exports[`EmptyState > (Snapshot) renders all size variants 1`] = `
     data-testid="empty-state"
   >
     <div
-      class="text-foreground"
+      class="bg-card/90 text-primary/90 flex size-16 items-center justify-center rounded-2xl border border-white/[0.08] shadow-[0_12px_28px_-12px_rgba(0,0,0,0.65)]"
     >
       <svg
         aria-hidden="true"
@@ -35,15 +35,15 @@ exports[`EmptyState > (Snapshot) renders all size variants 1`] = `
       </svg>
     </div>
     <div
-      class="flex flex-col gap-1"
+      class="flex max-w-md flex-col gap-1.5"
     >
       <h3
-        class="text-foreground text-lg font-bold"
+        class="font-heading text-foreground text-xl font-semibold tracking-tight"
       >
         Small size
       </h3>
       <p
-        class="text-foreground text-sm opacity-60"
+        class="text-foreground-secondary text-sm leading-relaxed"
       >
         Compact empty state
       </p>
@@ -54,7 +54,7 @@ exports[`EmptyState > (Snapshot) renders all size variants 1`] = `
     data-testid="empty-state"
   >
     <div
-      class="text-foreground"
+      class="bg-card/90 text-primary/90 flex size-16 items-center justify-center rounded-2xl border border-white/[0.08] shadow-[0_12px_28px_-12px_rgba(0,0,0,0.65)]"
     >
       <svg
         aria-hidden="true"
@@ -80,15 +80,15 @@ exports[`EmptyState > (Snapshot) renders all size variants 1`] = `
       </svg>
     </div>
     <div
-      class="flex flex-col gap-1"
+      class="flex max-w-md flex-col gap-1.5"
     >
       <h3
-        class="text-foreground text-lg font-bold"
+        class="font-heading text-foreground text-xl font-semibold tracking-tight"
       >
         Default size
       </h3>
       <p
-        class="text-foreground text-sm opacity-60"
+        class="text-foreground-secondary text-sm leading-relaxed"
       >
         Standard empty state
       </p>
@@ -99,7 +99,7 @@ exports[`EmptyState > (Snapshot) renders all size variants 1`] = `
     data-testid="empty-state"
   >
     <div
-      class="text-foreground"
+      class="bg-card/90 text-primary/90 flex size-16 items-center justify-center rounded-2xl border border-white/[0.08] shadow-[0_12px_28px_-12px_rgba(0,0,0,0.65)]"
     >
       <svg
         aria-hidden="true"
@@ -125,15 +125,15 @@ exports[`EmptyState > (Snapshot) renders all size variants 1`] = `
       </svg>
     </div>
     <div
-      class="flex flex-col gap-1"
+      class="flex max-w-md flex-col gap-1.5"
     >
       <h3
-        class="text-foreground text-lg font-bold"
+        class="font-heading text-foreground text-xl font-semibold tracking-tight"
       >
         Large size
       </h3>
       <p
-        class="text-foreground text-sm opacity-60"
+        class="text-foreground-secondary text-sm leading-relaxed"
       >
         Spacious empty state
       </p>
@@ -148,7 +148,7 @@ exports[`EmptyState > (Snapshot) renders with action button 1`] = `
   data-testid="empty-state"
 >
   <div
-    class="text-foreground"
+    class="bg-card/90 text-primary/90 flex size-16 items-center justify-center rounded-2xl border border-white/[0.08] shadow-[0_12px_28px_-12px_rgba(0,0,0,0.65)]"
   >
     <svg
       aria-hidden="true"
@@ -187,22 +187,24 @@ exports[`EmptyState > (Snapshot) renders with action button 1`] = `
     </svg>
   </div>
   <div
-    class="flex flex-col gap-1"
+    class="flex max-w-md flex-col gap-1.5"
   >
     <h3
-      class="text-foreground text-lg font-bold"
+      class="font-heading text-foreground text-xl font-semibold tracking-tight"
     >
       Connection failed
     </h3>
     <p
-      class="text-foreground text-sm opacity-60"
+      class="text-foreground-secondary text-sm leading-relaxed"
     >
       Could not reach the server.
     </p>
   </div>
-  <div>
+  <div
+    class="pt-1"
+  >
     <button
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-10 px-4 py-2 text-sm"
       data-headlessui-state=""
       type="button"
     >
@@ -218,7 +220,7 @@ exports[`EmptyState > (Snapshot) renders with icon 1`] = `
   data-testid="empty-state"
 >
   <div
-    class="text-foreground"
+    class="bg-card/90 text-primary/90 flex size-16 items-center justify-center rounded-2xl border border-white/[0.08] shadow-[0_12px_28px_-12px_rgba(0,0,0,0.65)]"
   >
     <svg
       aria-hidden="true"
@@ -242,15 +244,15 @@ exports[`EmptyState > (Snapshot) renders with icon 1`] = `
     </svg>
   </div>
   <div
-    class="flex flex-col gap-1"
+    class="flex max-w-md flex-col gap-1.5"
   >
     <h3
-      class="text-foreground text-lg font-bold"
+      class="font-heading text-foreground text-xl font-semibold tracking-tight"
     >
       Your inbox is empty
     </h3>
     <p
-      class="text-foreground text-sm opacity-60"
+      class="text-foreground-secondary text-sm leading-relaxed"
     >
       New messages will appear here.
     </p>
@@ -264,15 +266,15 @@ exports[`EmptyState > (Snapshot) renders with title and description 1`] = `
   data-testid="empty-state"
 >
   <div
-    class="flex flex-col gap-1"
+    class="flex max-w-md flex-col gap-1.5"
   >
     <h3
-      class="text-foreground text-lg font-bold"
+      class="font-heading text-foreground text-xl font-semibold tracking-tight"
     >
       No plugins installed
     </h3>
     <p
-      class="text-foreground text-sm opacity-60"
+      class="text-foreground-secondary text-sm leading-relaxed"
     >
       Browse the store to find plugins for your music player.
     </p>
@@ -286,10 +288,10 @@ exports[`EmptyState > (Snapshot) renders with title only 1`] = `
   data-testid="empty-state"
 >
   <div
-    class="flex flex-col gap-1"
+    class="flex max-w-md flex-col gap-1.5"
   >
     <h3
-      class="text-foreground text-lg font-bold"
+      class="font-heading text-foreground text-xl font-semibold tracking-tight"
     >
       No items found
     </h3>

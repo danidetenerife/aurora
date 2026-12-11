@@ -5,13 +5,13 @@ import { cn } from '../../utils';
 import { PageItem } from './paginationRange';
 
 const pageVariants = cva(
-  'inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-(length:--border-width) text-sm font-medium transition-colors',
+  'inline-flex size-8 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-all',
   {
     variants: {
       selected: {
-        true: 'bg-primary text-foreground border-border',
+        true: 'bg-primary text-primary-foreground border-primary/40 shadow-[0_4px_12px_rgba(20,216,163,0.28)]',
         false:
-          'text-foreground hover:bg-foreground/10 border-transparent bg-transparent',
+          'text-foreground-secondary hover:text-foreground border-transparent bg-transparent hover:bg-white/[0.08]',
       },
     },
     defaultVariants: {

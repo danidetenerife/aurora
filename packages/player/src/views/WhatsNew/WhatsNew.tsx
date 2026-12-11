@@ -32,7 +32,7 @@ export const WhatsNew = () => {
         ))}
         {!showAll && hiddenCount > 0 && (
           <button
-            className="hover:text-foreground cursor-pointer py-4 text-center text-sm font-semibold text-emerald-400 transition-colors"
+            className="text-primary hover:text-primary/80 cursor-pointer py-4 text-center text-sm font-semibold transition-colors"
             onClick={() => setShowAll(true)}
           >
             {t('seeMore', { count: hiddenCount })}
@@ -44,7 +44,7 @@ export const WhatsNew = () => {
 
   return (
     <ViewShell title={t('title')}>
-      <div className="flex w-full flex-col pr-4 pl-2">
+      <div className="flex w-full max-w-2xl flex-col px-4 pb-8 md:px-6">
         {visibleEntries.map((entry, index) => (
           <TimelineEntry
             key={index}
@@ -55,7 +55,7 @@ export const WhatsNew = () => {
         ))}
         {!showAll && hiddenCount > 0 && (
           <button
-            className="hover:text-foreground cursor-pointer py-4 text-sm transition-colors"
+            className="text-primary hover:text-primary/80 cursor-pointer py-4 text-sm font-semibold transition-colors"
             onClick={() => setShowAll(true)}
           >
             {t('seeMore', { count: hiddenCount })}

@@ -5,32 +5,34 @@ import { ComponentPropsWithoutRef, forwardRef } from 'react';
 import { cn } from '../../utils';
 
 const buttonVariants = cva(
-  'inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50',
+  'focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       variant: {
         default:
-          'text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none',
+          'text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110',
         secondary:
-          'border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground border-(length:--border-width) hover:shadow-none',
+          'bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18]',
         tertiary:
-          'border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background-secondary text-foreground border-(length:--border-width) hover:shadow-none',
+          'text-foreground border border-white/[0.08] bg-white/[0.05] hover:bg-white/[0.1]',
         noShadow:
-          'text-foreground bg-primary border-border border-(length:--border-width)',
-        text: 'text-foreground bg-transparent',
-        ghost: 'border border-current bg-transparent hover:bg-black/10',
+          'text-primary-foreground bg-primary border-primary/80 border hover:brightness-110',
+        text: 'text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06]',
+        ghost:
+          'text-foreground border border-white/[0.12] bg-transparent hover:bg-white/[0.07]',
       },
       size: {
-        default: 'h-10 px-4 py-2',
-        sm: 'h-9 px-3',
-        xs: 'h-8 px-2 text-sm',
-        lg: 'h-11 px-8',
+        default: 'h-10 px-4 py-2 text-sm',
+        sm: 'h-9 px-3.5 text-sm',
+        xs: 'h-8 px-2.5 text-xs',
+        lg: 'h-11 px-6 text-sm',
         icon: 'size-10 justify-center',
         'icon-sm': 'size-8 justify-center',
         flexible: 'h-auto',
       },
       intent: {
-        danger: 'bg-accent-red',
+        danger:
+          'bg-accent-red/90 border-accent-red/70 hover:bg-accent-red text-white shadow-none',
       },
     },
     defaultVariants: {

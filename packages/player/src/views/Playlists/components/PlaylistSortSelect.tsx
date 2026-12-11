@@ -30,21 +30,21 @@ export const PlaylistSortSelect: FC<PlaylistSortSelectProps> = ({
   ];
 
   return (
-    <div className="border-border inline-flex items-stretch overflow-hidden rounded-md border-(length:--border-width)">
+    <div className="bg-card/85 inline-flex items-stretch overflow-hidden rounded-xl border border-white/[0.08]">
       <div className="w-48" data-testid="sort-playlists">
         <Select
-          className="rounded-none border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="rounded-none border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
           options={options}
           value={sortBy}
           onValueChange={(value) => onSortByChange(value as PlaylistSortBy)}
         />
       </div>
       <Button
-        variant="noShadow"
+        variant="ghost"
         size="flexible"
         onClick={onToggleSortDirection}
         data-testid="sort-direction-button"
-        className="border-border justify-center rounded-none border-0 border-l-(length:--border-width) px-3"
+        className="justify-center rounded-none border-0 border-l border-white/[0.08] px-3 hover:bg-white/[0.07]"
       >
         {sortDirection === 'asc' && (
           <ArrowUpNarrowWide size={16} absoluteStrokeWidth />

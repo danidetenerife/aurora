@@ -9,6 +9,6 @@ export const DialogOverlayBackdrop: FC = () => (
     exit={{ opacity: 0 }}
     transition={{ duration: 0.15 }}
   >
-    <DialogBackdrop className="fixed inset-0 bg-black/40" />
+    <DialogBackdrop className="fixed inset-0 bg-black/65 backdrop-blur-sm" />
   </motion.div>
 );

@@ -2,7 +2,7 @@
 
 exports[`PluginStoreItem > (Snapshot) renders default state 1`] = `
 <div
-  class="border-border text-foreground h-full w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+  class="text-foreground h-full w-full shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] bg-card/85 flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] p-4 transition-colors hover:border-white/[0.13] sm:flex-row sm:items-center sm:gap-4"
   data-testid="plugin-store-item"
 >
   <div
@@ -15,7 +15,7 @@ exports[`PluginStoreItem > (Snapshot) renders default state 1`] = `
         class="flex flex-wrap items-center gap-2"
       >
         <h3
-          class="text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
+          class="font-heading text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
         >
           <span
             data-testid="plugin-store-item-name"
@@ -23,7 +23,7 @@ exports[`PluginStoreItem > (Snapshot) renders default state 1`] = `
             YouTube Music
           </span>
           <span
-            class="text-foreground-secondary text-xs font-normal select-none sm:text-sm"
+            class="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm"
           >
             <span
               class="mr-1 opacity-60"
@@ -38,12 +38,12 @@ exports[`PluginStoreItem > (Snapshot) renders default state 1`] = `
           </span>
         </h3>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Streaming
         </span>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Metadata
         </span>
@@ -60,7 +60,7 @@ exports[`PluginStoreItem > (Snapshot) renders default state 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-9 px-3 w-28"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
       data-headlessui-state=""
       type="button"
     >
@@ -99,7 +99,7 @@ exports[`PluginStoreItem > (Snapshot) renders default state 1`] = `
 
 exports[`PluginStoreItem > (Snapshot) renders installed state 1`] = `
 <div
-  class="border-border text-foreground h-full w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+  class="text-foreground h-full w-full shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] bg-card/85 flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] p-4 transition-colors hover:border-white/[0.13] sm:flex-row sm:items-center sm:gap-4"
   data-testid="plugin-store-item"
 >
   <div
@@ -112,7 +112,7 @@ exports[`PluginStoreItem > (Snapshot) renders installed state 1`] = `
         class="flex flex-wrap items-center gap-2"
       >
         <h3
-          class="text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
+          class="font-heading text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
         >
           <span
             data-testid="plugin-store-item-name"
@@ -120,7 +120,7 @@ exports[`PluginStoreItem > (Snapshot) renders installed state 1`] = `
             YouTube Music
           </span>
           <span
-            class="text-foreground-secondary text-xs font-normal select-none sm:text-sm"
+            class="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm"
           >
             <span
               class="mr-1 opacity-60"
@@ -135,12 +135,12 @@ exports[`PluginStoreItem > (Snapshot) renders installed state 1`] = `
           </span>
         </h3>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Streaming
         </span>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Metadata
         </span>
@@ -157,7 +157,7 @@ exports[`PluginStoreItem > (Snapshot) renders installed state 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-9 px-3 w-28 opacity-60"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] h-9 px-3.5 text-sm w-28 rounded-full opacity-70"
       data-disabled=""
       data-headlessui-state="disabled"
       disabled=""
@@ -192,7 +192,7 @@ exports[`PluginStoreItem > (Snapshot) renders installed state 1`] = `
 
 exports[`PluginStoreItem > (Snapshot) renders installing state 1`] = `
 <div
-  class="border-border text-foreground h-full w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+  class="text-foreground h-full w-full shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] bg-card/85 flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] p-4 transition-colors hover:border-white/[0.13] sm:flex-row sm:items-center sm:gap-4"
   data-testid="plugin-store-item"
 >
   <div
@@ -205,7 +205,7 @@ exports[`PluginStoreItem > (Snapshot) renders installing state 1`] = `
         class="flex flex-wrap items-center gap-2"
       >
         <h3
-          class="text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
+          class="font-heading text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
         >
           <span
             data-testid="plugin-store-item-name"
@@ -213,7 +213,7 @@ exports[`PluginStoreItem > (Snapshot) renders installing state 1`] = `
             YouTube Music
           </span>
           <span
-            class="text-foreground-secondary text-xs font-normal select-none sm:text-sm"
+            class="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm"
           >
             <span
               class="mr-1 opacity-60"
@@ -228,12 +228,12 @@ exports[`PluginStoreItem > (Snapshot) renders installing state 1`] = `
           </span>
         </h3>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Streaming
         </span>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Metadata
         </span>
@@ -250,7 +250,7 @@ exports[`PluginStoreItem > (Snapshot) renders installing state 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-9 px-3 w-28"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] h-9 px-3.5 text-sm w-28 rounded-full"
       data-disabled=""
       data-headlessui-state="disabled"
       disabled=""
@@ -297,7 +297,7 @@ exports[`PluginStoreItem > (Snapshot) renders installing state 1`] = `
 
 exports[`PluginStoreItem > (Snapshot) renders with custom labels 1`] = `
 <div
-  class="border-border text-foreground h-full w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+  class="text-foreground h-full w-full shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] bg-card/85 flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] p-4 transition-colors hover:border-white/[0.13] sm:flex-row sm:items-center sm:gap-4"
   data-testid="plugin-store-item"
 >
   <div
@@ -310,7 +310,7 @@ exports[`PluginStoreItem > (Snapshot) renders with custom labels 1`] = `
         class="flex flex-wrap items-center gap-2"
       >
         <h3
-          class="text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
+          class="font-heading text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
         >
           <span
             data-testid="plugin-store-item-name"
@@ -318,7 +318,7 @@ exports[`PluginStoreItem > (Snapshot) renders with custom labels 1`] = `
             YouTube Music
           </span>
           <span
-            class="text-foreground-secondary text-xs font-normal select-none sm:text-sm"
+            class="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm"
           >
             <span
               class="mr-1 opacity-60"
@@ -333,12 +333,12 @@ exports[`PluginStoreItem > (Snapshot) renders with custom labels 1`] = `
           </span>
         </h3>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Streaming
         </span>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Metadata
         </span>
@@ -355,7 +355,7 @@ exports[`PluginStoreItem > (Snapshot) renders with custom labels 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-9 px-3 w-28"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
       data-headlessui-state=""
       type="button"
     >
@@ -394,7 +394,7 @@ exports[`PluginStoreItem > (Snapshot) renders with custom labels 1`] = `
 
 exports[`PluginStoreItem > (Snapshot) renders with long description 1`] = `
 <div
-  class="border-border text-foreground h-full w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+  class="text-foreground h-full w-full shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] bg-card/85 flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] p-4 transition-colors hover:border-white/[0.13] sm:flex-row sm:items-center sm:gap-4"
   data-testid="plugin-store-item"
 >
   <div
@@ -407,7 +407,7 @@ exports[`PluginStoreItem > (Snapshot) renders with long description 1`] = `
         class="flex flex-wrap items-center gap-2"
       >
         <h3
-          class="text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
+          class="font-heading text-foreground inline-flex flex-wrap items-baseline gap-2 text-base leading-tight font-bold select-none sm:text-lg"
         >
           <span
             data-testid="plugin-store-item-name"
@@ -415,7 +415,7 @@ exports[`PluginStoreItem > (Snapshot) renders with long description 1`] = `
             YouTube Music
           </span>
           <span
-            class="text-foreground-secondary text-xs font-normal select-none sm:text-sm"
+            class="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm"
           >
             <span
               class="mr-1 opacity-60"
@@ -430,12 +430,12 @@ exports[`PluginStoreItem > (Snapshot) renders with long description 1`] = `
           </span>
         </h3>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Streaming
         </span>
         <span
-          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
         >
           Metadata
         </span>
@@ -452,7 +452,7 @@ exports[`PluginStoreItem > (Snapshot) renders with long description 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-9 px-3 w-28"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
       data-headlessui-state=""
       type="button"
     >

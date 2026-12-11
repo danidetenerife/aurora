@@ -14,7 +14,7 @@ export const InfoField: FC<Props> = ({ label, description, value }) => (
     <div className="flex items-center gap-2">
       <div
         data-testid="info-field-value"
-        className="border-border bg-background-input flex-1 rounded-md border-(length:--border-width) px-3 py-2 font-mono text-sm"
+        className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 font-mono text-sm"
       >
         {value}
       </div>
@@ -25,7 +25,7 @@ export const InfoField: FC<Props> = ({ label, description, value }) => (
       />
     </div>
     {description && (
-      <p className="text-foreground-secondary text-sm select-none">
+      <p className="text-foreground-secondary text-xs leading-relaxed select-none sm:text-sm">
         {description}
       </p>
     )}

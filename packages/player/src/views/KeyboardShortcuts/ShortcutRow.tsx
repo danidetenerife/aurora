@@ -27,24 +27,30 @@ export const ShortcutRow: FC<ShortcutRowProps> = ({
     <div
       role="row"
       aria-label={label}
-      className="flex items-center justify-between p-2"
+      className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-white/[0.03]"
     >
-      <span className="text-foreground text-sm">{label}</span>
+      <span className="text-foreground text-sm font-medium">{label}</span>
       <div className="flex items-center gap-2">
         <button
           type="button"
           data-testid="shortcut-keybinding"
           onClick={startRecording}
-          className="cursor-pointer rounded px-2 py-1 transition-colors"
+          className="cursor-pointer rounded-xl px-2 py-1 transition-colors hover:bg-white/[0.06]"
         >
           {isRecording ? (
-            <span className="text-sm italic">{t('shortcuts.recording')}</span>
+            <span className="text-primary text-xs font-semibold italic">
+              {t('shortcuts.recording')}
+            </span>
           ) : (
             <KeyCombo shortcut={shortcut} />
           )}
         </button>
         {isOverridden && (
-          <Button size="xs" onClick={() => resetShortcut(commandId)}>
+          <Button
+            variant="secondary"
+            size="xs"
+            onClick={() => resetShortcut(commandId)}
+          >
             {t('shortcuts.reset')}
           </Button>
         )}

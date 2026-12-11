@@ -18,7 +18,7 @@ export const DialogXClose: FC<DialogXCloseProps> = ({ className }) => {
       size="icon-sm"
       onClick={onClose}
       className={cn(
-        'border-border/40 absolute top-2.5 right-2.5 z-30 border shadow-sm',
+        'text-foreground-secondary hover:text-foreground absolute top-3.5 right-3.5 z-30 rounded-full border-white/[0.08] bg-white/[0.06] hover:bg-white/[0.12]',
         className,
       )}
       aria-label="Close"

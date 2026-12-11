@@ -4,12 +4,12 @@ import { ComponentProps, FC, ReactNode } from 'react';
 import { cn } from '../../utils';
 
 const badgeVariants = cva(
-  'border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap',
+  'inline-flex items-center justify-center border whitespace-nowrap',
   {
     variants: {
       variant: {
-        dot: 'size-2.5 rounded-full',
-        pill: 'rounded-full px-2 py-0.5 text-xs font-semibold',
+        dot: 'size-2.5 rounded-full border-transparent',
+        pill: 'rounded-full px-2.5 py-0.5 text-xs font-semibold',
       },
       color: {
         green: '',
@@ -66,47 +66,52 @@ const badgeVariants = cva(
       {
         variant: 'pill',
         color: 'secondary',
-        className: 'bg-background text-foreground',
+        className:
+          'text-foreground-secondary border-white/[0.08] bg-white/[0.05]',
       },
       {
         variant: 'pill',
         color: 'inverted',
-        className: 'bg-foreground text-background-secondary',
+        className: 'text-foreground border-white/[0.12] bg-white/[0.1]',
       },
       {
         variant: 'pill',
         color: 'green',
-        className: 'bg-accent-green text-foreground',
+        className:
+          'border-accent-green/30 bg-accent-green/14 text-accent-green',
       },
       {
         variant: 'pill',
         color: 'cyan',
-        className: 'bg-accent-cyan text-foreground',
+        className: 'border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan',
       },
       {
         variant: 'pill',
         color: 'orange',
-        className: 'bg-accent-orange text-foreground',
+        className:
+          'border-accent-orange/30 bg-accent-orange/14 text-accent-orange',
       },
       {
         variant: 'pill',
         color: 'red',
-        className: 'bg-accent-red text-foreground',
+        className: 'border-accent-red/30 bg-accent-red/14 text-accent-red',
       },
       {
         variant: 'pill',
         color: 'yellow',
-        className: 'bg-accent-yellow text-foreground',
+        className:
+          'border-accent-yellow/30 bg-accent-yellow/14 text-accent-yellow',
       },
       {
         variant: 'pill',
         color: 'purple',
-        className: 'bg-accent-purple text-foreground',
+        className:
+          'border-accent-purple/30 bg-accent-purple/14 text-accent-purple',
       },
       {
         variant: 'pill',
         color: 'blue',
-        className: 'bg-accent-blue text-foreground',
+        className: 'border-accent-blue/30 bg-accent-blue/14 text-accent-blue',
       },
     ],
     defaultVariants: {

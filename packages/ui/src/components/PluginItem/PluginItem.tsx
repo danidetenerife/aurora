@@ -66,11 +66,11 @@ export const PluginItem: FC<PluginItemProps> = ({
       variant={warning ? 'warning' : 'tertiary'}
       className={cn(
         {
-          'ring-accent-orange cursor-default ring-2 select-none ring-inset':
+          'ring-accent-orange/70 cursor-default ring-1 select-none ring-inset':
             warning,
-          'opacity-30': disabled && !isLoading,
+          'opacity-50': disabled && !isLoading,
         },
-        'relative flex flex-1 cursor-default flex-col gap-2 overflow-hidden p-3 transition-opacity duration-250 sm:p-4',
+        'bg-card/85 relative flex flex-1 cursor-default flex-col gap-3 overflow-hidden rounded-2xl border border-white/[0.07] p-3.5 transition-all duration-200 hover:border-white/[0.12] sm:p-4',
         className,
       )}
       aria-busy={isLoading}
@@ -79,7 +79,7 @@ export const PluginItem: FC<PluginItemProps> = ({
         {icon && (
           <Box
             variant="tertiary"
-            className="h-10 w-10 shrink-0 items-center justify-center overflow-hidden p-0 sm:h-12 sm:w-12"
+            className="h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.04] p-0 sm:h-12 sm:w-12"
           >
             {icon}
           </Box>
@@ -87,9 +87,9 @@ export const PluginItem: FC<PluginItemProps> = ({
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-foreground inline-flex flex-wrap items-baseline gap-1.5 text-base leading-tight font-bold select-none sm:text-lg">
+            <h3 className="font-heading text-foreground inline-flex flex-wrap items-baseline gap-1.5 text-base leading-tight font-bold select-none sm:text-lg">
               <span data-testid="plugin-name">{name}</span>
-              <span className="text-foreground-secondary text-xs font-normal select-none sm:text-sm">
+              <span className="text-foreground-secondary font-sans text-xs font-normal select-none sm:text-sm">
                 <span className="mr-1 opacity-60">{labels.by ?? 'by'}</span>
                 <span data-testid="plugin-author">{author}</span>
               </span>
@@ -104,14 +104,14 @@ export const PluginItem: FC<PluginItemProps> = ({
           </div>
           <p
             data-testid="plugin-description"
-            className="text-foreground mt-1.5 text-xs leading-relaxed select-none sm:text-sm"
+            className="text-foreground-secondary mt-1.5 text-xs leading-relaxed select-none sm:text-sm"
           >
             {description}
           </p>
         </div>
       </div>
 
-      <div className="border-border/40 mt-1 flex items-center justify-between border-t pt-2">
+      <div className="mt-1 flex items-center justify-between border-t border-white/[0.06] pt-2.5">
         <span
           data-testid="plugin-version"
           className="text-foreground-secondary flex flex-wrap items-center gap-1.5 text-xs font-normal sm:text-sm"
@@ -143,6 +143,7 @@ export const PluginItem: FC<PluginItemProps> = ({
           {onViewDetails && (
             <Button
               data-testid="plugin-action-view-details"
+              variant="secondary"
               size="icon-sm"
               onClick={onViewDetails}
               disabled={disabled || isLoading}
@@ -153,6 +154,7 @@ export const PluginItem: FC<PluginItemProps> = ({
           {onReload && !isLoading && (
             <Button
               data-testid="plugin-action-reload"
+              variant="secondary"
               size="icon-sm"
               onClick={onReload}
               disabled={reloadDisabled}
@@ -182,10 +184,13 @@ export const PluginItem: FC<PluginItemProps> = ({
         <Box
           shadow="none"
           variant="tertiary"
-          className="flex-row items-center justify-start gap-1 px-2 py-1 text-xs"
+          className="border-accent-orange/25 bg-accent-orange/[0.08] flex-row items-center justify-start gap-2 rounded-xl border px-3 py-2 text-xs"
         >
-          <TriangleAlertIcon size={16} color="var(--accent-orange)" />
-          {warningText}
+          <TriangleAlertIcon
+            size={15}
+            className="text-accent-orange shrink-0"
+          />
+          <span>{warningText}</span>
         </Box>
       )}
     </Box>

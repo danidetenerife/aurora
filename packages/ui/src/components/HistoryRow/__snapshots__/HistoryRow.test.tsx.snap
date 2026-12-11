@@ -3,17 +3,17 @@
 exports[`HistoryRow > (Snapshot) renders a placeholder when artwork is missing 1`] = `
 <div>
   <div
-    class="border-border bg-background-secondary group flex items-center justify-between gap-3 border-b-(length:--border-width) p-2.5 select-none last:border-b-0"
+    class="group flex items-center justify-between gap-3 border-b border-white/[0.05] bg-transparent px-3.5 py-2.5 transition-colors duration-150 select-none last:border-b-0 hover:bg-white/[0.045]"
     data-testid="history-row"
   >
     <div
-      class="flex min-w-0 flex-1 items-center gap-2.5"
+      class="flex min-w-0 flex-1 items-center gap-3"
     >
       <div
         class="flex w-8 shrink-0 justify-center"
       />
       <div
-        class="flex h-11 w-11 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-md bg-zinc-900"
+        class="bg-background-tertiary flex h-11 w-11 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]"
         data-testid="history-row-thumbnail"
       >
         <svg
@@ -86,18 +86,18 @@ exports[`HistoryRow > (Snapshot) renders a placeholder when artwork is missing 1
 exports[`HistoryRow > (Snapshot) renders with artwork and all actions 1`] = `
 <div>
   <div
-    class="border-border bg-background-secondary group flex items-center justify-between gap-3 border-b-(length:--border-width) p-2.5 select-none last:border-b-0"
+    class="group flex items-center justify-between gap-3 border-b border-white/[0.05] bg-transparent px-3.5 py-2.5 transition-colors duration-150 select-none last:border-b-0 hover:bg-white/[0.045]"
     data-testid="history-row"
   >
     <div
-      class="flex min-w-0 flex-1 items-center gap-2.5"
+      class="flex min-w-0 flex-1 items-center gap-3"
     >
       <div
         class="flex w-8 shrink-0 justify-center"
       >
         <button
           aria-label="Add to favorites"
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
           data-headlessui-state=""
           data-testid="history-row-favorite"
           type="button"
@@ -122,7 +122,7 @@ exports[`HistoryRow > (Snapshot) renders with artwork and all actions 1`] = `
         </button>
       </div>
       <div
-        class="flex h-11 w-11 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-md bg-zinc-900"
+        class="bg-background-tertiary flex h-11 w-11 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]"
         data-testid="history-row-thumbnail"
       >
         <img
@@ -167,7 +167,7 @@ exports[`HistoryRow > (Snapshot) renders with artwork and all actions 1`] = `
       </div>
       <button
         aria-label="Add to queue"
-        class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
         data-headlessui-state=""
         data-testid="history-row-add-to-queue"
         type="button"

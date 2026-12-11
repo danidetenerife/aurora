@@ -7,13 +7,11 @@ type TimelineNodeProps = {
 
 export const TimelineNode: FC<TimelineNodeProps> = ({ isLatest }) =>
   isLatest ? (
-    <div className="bg-accent-green border-foreground flex size-7 shrink-0 items-center justify-center rounded-full border-(length:--border-width)">
-      <SparklesIcon className="text-foreground size-4" strokeWidth={2.5} />
+    <div className="bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-full shadow-[0_0_16px_rgba(20,216,163,0.45)]">
+      <SparklesIcon className="size-3.5" strokeWidth={2.5} />
     </div>
   ) : (
-    <div className="bg-foreground border-foreground size-5 shrink-0 rounded-full border-(length:--border-width)">
-      <div className="bg-background-secondary border-background-secondary size-full rounded-full border-(length:--border-width)">
-        <div className="bg-foreground size-full rounded-full" />
-      </div>
+    <div className="flex size-3.5 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#151924]">
+      <div className="size-1.5 rounded-full bg-white/70" />
     </div>
   );

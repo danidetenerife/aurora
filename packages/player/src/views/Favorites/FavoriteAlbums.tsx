@@ -30,13 +30,13 @@ export const FavoriteAlbums: FC = () => {
       <MobileFavoritesTabs activeTab="albums" />
       {sortedAlbums.length === 0 ? (
         <EmptyState
-          icon={<Disc3 size={48} />}
+          icon={<Disc3 size={34} />}
           title={t('albums.empty')}
           description={t('albums.emptyDescription')}
           className="flex-1"
         />
       ) : isMobile ? (
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-28">
+        <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto pb-28">
           {sortedAlbums.map((entry) => {
             const artistName = entry.ref.artists?.[0]?.name;
             const coverUrl = pickArtwork(entry.ref.artwork, 'cover', 300)?.url;
@@ -45,7 +45,7 @@ export const FavoriteAlbums: FC = () => {
               <div
                 key={`${entry.ref.source.provider}-${entry.ref.source.id}`}
                 data-testid="mobile-favorite-album-row"
-                className="border-border bg-background-secondary flex items-center gap-3 rounded-xl border p-2.5"
+                className="bg-card/85 flex items-center gap-3 rounded-2xl border border-white/[0.07] p-2.5"
               >
                 <button
                   type="button"

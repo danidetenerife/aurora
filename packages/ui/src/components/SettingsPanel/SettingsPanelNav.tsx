@@ -16,8 +16,8 @@ export const SettingsPanelNav: FC<SettingsPanelNavProps> = ({
   onTabChange,
   footer,
 }) => (
-  <nav className="border-border scrollbar-none flex w-60 shrink-0 flex-col gap-2 overflow-y-auto border-r-(length:--border-width) p-4 max-sm:w-full max-sm:flex-row max-sm:overflow-x-auto max-sm:border-r-0 max-sm:border-b-(length:--border-width) max-sm:p-2 max-sm:pr-16">
-    <div className="flex w-full flex-col items-stretch gap-1.5 max-sm:w-auto max-sm:flex-row max-sm:items-center">
+  <nav className="scrollbar-none flex w-60 shrink-0 flex-col gap-2 overflow-y-auto border-r border-white/[0.07] bg-[#0b0e16]/85 p-4 max-sm:w-full max-sm:flex-row max-sm:overflow-x-auto max-sm:border-r-0 max-sm:border-b max-sm:p-2 max-sm:pr-16">
+    <div className="flex w-full flex-col items-stretch gap-1 max-sm:w-auto max-sm:flex-row max-sm:items-center">
       {tabs.map((tab) => (
         <SettingsPanelNavItem
           key={tab.id}
@@ -30,7 +30,7 @@ export const SettingsPanelNav: FC<SettingsPanelNavProps> = ({
       ))}
     </div>
     {footer && (
-      <div className="border-border/40 mt-auto w-full border-t-(length:--border-width) pt-4 max-sm:hidden">
+      <div className="mt-auto w-full border-t border-white/[0.07] pt-4 max-sm:hidden">
         {footer}
       </div>
     )}

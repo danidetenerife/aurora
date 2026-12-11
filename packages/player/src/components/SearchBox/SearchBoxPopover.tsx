@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { cn, Popover } from '@aurora/ui';
 
-const highlightClasses = 'bg-background-secondary border-border';
+const highlightClasses = 'bg-white/[0.08] text-foreground';
 
 type SearchBoxPopoverProps = {
   isOpen: boolean;
@@ -44,7 +44,7 @@ export const SearchBoxPopover: FC<SearchBoxPopoverProps> = ({
             damping: 17,
             mass: 0.8,
           }}
-          className="bg-background border-border absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-md border-(length:--border-width)"
+          className="absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#131825]/96 shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl"
         >
           <Popover.Menu>
             <Popover.Section label={t('recentSearches')}>

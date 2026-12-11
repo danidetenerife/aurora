@@ -73,7 +73,7 @@ export const KeyCombo: FC<KeyComboProps> = ({ shortcut, className }) => {
         <kbd
           key={index}
           role="kbd"
-          className="bg-background-secondary text-foreground border-border shadow-shadow inline-flex min-w-6 items-center justify-center rounded border-(length:--border-width) px-1.5 py-0.5 font-mono text-xs"
+          className="bg-card text-foreground inline-flex min-w-6 items-center justify-center rounded-lg border border-white/[0.12] px-2 py-0.5 font-mono text-xs shadow-[inset_0_-1px_0_rgba(255,255,255,0.08)]"
         >
           {key}
         </kbd>

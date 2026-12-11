@@ -14,7 +14,7 @@ export const ChartTooltip = forwardRef<HTMLDivElement, ChartTooltipProps>(
       role="tooltip"
       data-testid={testId}
       style={style}
-      className="border-border bg-background-secondary shadow-shadow pointer-events-none z-50 flex flex-col gap-0.5 rounded-sm border-(length:--border-width) px-2 py-1 whitespace-nowrap"
+      className="pointer-events-none z-50 flex flex-col gap-0.5 rounded-xl border border-white/[0.1] bg-[#131825]/96 px-2.5 py-1.5 whitespace-nowrap shadow-[0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-xl"
     >
       <span className="font-heading text-sm leading-none font-extrabold">
         {value}

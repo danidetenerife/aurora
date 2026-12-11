@@ -17,7 +17,8 @@ export const Plugins: FC = () => {
         selectedIndex={selectedTab}
         onChange={setSelectedTab}
         className="flex flex-1 flex-col overflow-hidden"
-        panelsClassName="flex-1 overflow-hidden"
+        listClassName="mx-4 md:mx-6"
+        panelsClassName="flex-1 overflow-hidden px-4 pt-3 md:px-6"
         panelClassName="flex flex-1 overflow-hidden"
         items={[
           {

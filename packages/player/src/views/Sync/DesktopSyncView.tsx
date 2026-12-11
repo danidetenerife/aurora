@@ -63,27 +63,24 @@ export const DesktopSyncView: FC = () => {
   };
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-6 p-4">
+    <div className="mx-auto flex max-w-xl flex-col gap-5 p-4 md:p-6">
       {/* Header card */}
-      <div className="border-border bg-background-secondary flex flex-col gap-3 rounded-xl border-(length:--border-width) p-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Laptop className="text-primary size-6" />
+      <div className="bg-card/85 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="bg-primary/14 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.06]">
+              <Laptop className="size-5" />
+            </div>
             <div>
-              <h2 className="text-base font-bold">Sincronización con Móvil</h2>
+              <h2 className="font-heading text-base font-bold tracking-tight">
+                Sincronización con Móvil
+              </h2>
               <p className="text-foreground-secondary text-xs">
                 Escanea el código QR desde Aurora en tu móvil para vincularlos
               </p>
             </div>
           </div>
-          <Badge
-            variant="pill"
-            className={
-              isHealthy
-                ? 'bg-accent-green text-black'
-                : 'bg-zinc-600 text-white'
-            }
-          >
+          <Badge variant="pill" color={isHealthy ? 'green' : 'inverted'}>
             {isHealthy === null
               ? 'Comprobando...'
               : isHealthy
@@ -95,8 +92,8 @@ export const DesktopSyncView: FC = () => {
 
       {/* QR Code */}
       {serverUrl && (
-        <div className="border-border bg-background-secondary flex flex-col items-center gap-4 rounded-xl border-(length:--border-width) p-6">
-          <div className="rounded-xl bg-white p-4">
+        <div className="bg-card/85 flex flex-col items-center gap-4 rounded-2xl border border-white/[0.07] p-6">
+          <div className="rounded-2xl bg-white p-4 shadow-md">
             <QRCodeSVG value={serverUrl} size={200} level="M" />
           </div>
           <p className="text-foreground-secondary text-center text-xs">
@@ -106,12 +103,12 @@ export const DesktopSyncView: FC = () => {
       )}
 
       {/* Server URL */}
-      <div className="border-border bg-background-secondary/60 flex flex-col gap-3 rounded-xl border-(length:--border-width) p-4">
-        <h3 className="flex items-center gap-2 text-sm font-bold">
+      <div className="bg-card/80 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5">
+        <h3 className="font-heading flex items-center gap-2 text-sm font-bold">
           <Wifi size={16} className="text-primary" /> Dirección del servidor
         </h3>
         <div className="flex items-center gap-2">
-          <code className="bg-background border-border flex-1 rounded-md border px-3 py-2 font-mono text-sm">
+          <code className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 font-mono text-sm">
             {serverUrl || 'Cargando...'}
           </code>
           <Button
@@ -139,26 +136,26 @@ export const DesktopSyncView: FC = () => {
       </Button>
 
       {/* Features list */}
-      <div className="text-foreground-secondary flex flex-col gap-2 pt-2 text-xs">
+      <div className="text-foreground-secondary bg-card/60 flex flex-col gap-2.5 rounded-2xl border border-white/[0.06] p-4 text-xs">
         <span className="text-foreground font-semibold">
           Datos que se sincronizan:
         </span>
         <div className="grid grid-cols-2 gap-2">
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-accent-green" /> Canciones y
-            Artistas Favoritos
+            <CheckCircle2 size={14} className="text-primary shrink-0" />{' '}
+            Canciones y Artistas Favoritos
           </div>
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-accent-green" /> Historial
-            de Escuchas
+            <CheckCircle2 size={14} className="text-primary shrink-0" />{' '}
+            Historial de Escuchas
           </div>
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-accent-green" /> Tema Visual
-            y Modo Oscuro
+            <CheckCircle2 size={14} className="text-primary shrink-0" /> Tema
+            Visual y Modo Oscuro
           </div>
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-accent-green" /> Ajustes de
-            Reproducción
+            <CheckCircle2 size={14} className="text-primary shrink-0" /> Ajustes
+            de Reproducción
           </div>
         </div>
       </div>

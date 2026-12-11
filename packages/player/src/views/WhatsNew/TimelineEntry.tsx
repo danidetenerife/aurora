@@ -31,23 +31,23 @@ export const TimelineEntry: FC<TimelineEntryProps> = ({
 
   return (
     <div data-testid="changelog-entry" className="flex gap-4">
-      <div className="flex w-4 flex-col items-center gap-1">
+      <div className="flex w-7 flex-col items-center gap-1.5">
         <div
           className={cn(
-            'w-1 flex-1 rounded-b-full',
-            isFirst ? 'bg-transparent' : 'bg-border',
+            'w-px flex-1',
+            isFirst ? 'bg-transparent' : 'bg-white/[0.12]',
           )}
         />
         <TimelineNode isLatest={isFirst} />
         <div
           className={cn(
-            'w-1 flex-1 rounded-t-full',
-            isLast ? 'bg-transparent' : 'bg-border',
+            'w-px flex-1',
+            isLast ? 'bg-transparent' : 'bg-white/[0.12]',
           )}
         />
       </div>
-      <div className="my-4 flex flex-1 flex-col gap-1">
-        <div className="flex items-center justify-between px-1">
+      <div className="my-3 flex flex-1 flex-col gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <Badge
             data-testid="changelog-type-badge"
             variant="pill"
@@ -56,7 +56,7 @@ export const TimelineEntry: FC<TimelineEntryProps> = ({
             {t(`types.${entry.type}`)}
           </Badge>
           {entry.tags && entry.tags.length > 0 && (
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               {entry.tags.map((tag) => (
                 <Badge
                   key={tag.label}
@@ -70,10 +70,10 @@ export const TimelineEntry: FC<TimelineEntryProps> = ({
             </div>
           )}
         </div>
-        <div className="border-border bg-background-secondary shadow-shadow flex-1 rounded-md border-(length:--border-width) p-4">
+        <div className="bg-card/85 flex-1 rounded-2xl border border-white/[0.07] p-4 text-sm leading-relaxed transition-colors hover:border-white/[0.12]">
           <span data-testid="changelog-description">{entry.description}</span>
         </div>
-        <div className="flex items-center justify-between px-1">
+        <div className="text-foreground-secondary flex items-center justify-between px-1">
           <span data-testid="changelog-date" className="text-xs">
             {DateTime.fromISO(entry.date).toLocaleString(DateTime.DATE_MED)}
           </span>

@@ -88,11 +88,13 @@ export const ArtistErrorBanner: FC<ArtistErrorBannerProps> = ({
   return (
     <div
       data-testid="artist-error-banner"
-      className="border-accent-red/40 bg-accent-red/10 text-foreground m-4 rounded-md border p-4"
+      className="border-accent-red/30 bg-accent-red/[0.08] text-foreground mx-4 my-3 rounded-2xl border p-4 backdrop-blur-md md:mx-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <AlertTriangle className="text-accent-red size-5 shrink-0" />
+        <div className="flex items-center gap-2.5">
+          <div className="bg-accent-red/15 text-accent-red flex size-8 shrink-0 items-center justify-center rounded-xl">
+            <AlertTriangle className="size-4" />
+          </div>
           <span className="text-sm font-semibold">
             {errorsList.length === 1
               ? `Hubo un problema al cargar ${errorsList[0].section.toLowerCase()} para "${artistId}".`
@@ -105,7 +107,7 @@ export const ArtistErrorBanner: FC<ArtistErrorBannerProps> = ({
               size="sm"
               variant="secondary"
               onClick={onRetry}
-              className="flex items-center gap-1.5 text-xs"
+              className="flex items-center gap-1.5 rounded-full text-xs"
             >
               <RefreshCw className="size-3.5" />
               Reintentar
@@ -115,7 +117,7 @@ export const ArtistErrorBanner: FC<ArtistErrorBannerProps> = ({
             size="sm"
             variant="ghost"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="flex items-center gap-1 text-xs"
+            className="flex items-center gap-1 rounded-full text-xs"
           >
             {isExpanded ? (
               <>
@@ -140,13 +142,13 @@ export const ArtistErrorBanner: FC<ArtistErrorBannerProps> = ({
               size="sm"
               variant="ghost"
               onClick={handleCopy}
-              className="flex h-7 items-center gap-1 text-xs"
+              className="flex h-7 items-center gap-1 rounded-full text-xs"
             >
               <Copy className="size-3" />
               {copied ? '¡Copiado!' : 'Copiar diagnóstico'}
             </Button>
           </div>
-          <pre className="bg-background-secondary text-foreground-secondary max-h-60 overflow-auto rounded p-3 font-mono text-xs whitespace-pre-wrap">
+          <pre className="text-foreground-secondary max-h-60 overflow-auto rounded-xl border border-white/[0.06] bg-black/35 p-3 font-mono text-xs whitespace-pre-wrap">
             {diagnosticText}
           </pre>
         </div>

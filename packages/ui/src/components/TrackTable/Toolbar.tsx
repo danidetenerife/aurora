@@ -24,15 +24,16 @@ export function Toolbar({
   }
 
   return (
-    <div className={cn('flex items-center gap-2', className)}>
+    <div className={cn('mb-1 flex items-center gap-2.5', className)}>
       {features.playAll && (
         <Tooltip content={labels.playAll} side="bottom">
           <Button
             size="icon"
+            className="rounded-full"
             onClick={actions.onPlayAll}
             data-testid="play-all-button"
           >
-            <PlayIcon size={16} strokeWidth={3} />
+            <PlayIcon size={16} className="ml-0.5 fill-current" />
           </Button>
         </Tooltip>
       )}
@@ -41,10 +42,11 @@ export function Toolbar({
           <Button
             variant="secondary"
             size="icon"
+            className="rounded-full"
             onClick={actions.onAddAllToQueue}
             data-testid="add-all-to-queue-button"
           >
-            <PlusIcon size={16} strokeWidth={3} />
+            <PlusIcon size={16} />
           </Button>
         </Tooltip>
       )}
@@ -55,13 +57,7 @@ export function Toolbar({
             value={filterValue}
             onChange={(event) => onFilterChange(event.target.value)}
             placeholder={labels.filterPlaceholder}
-            endAddon={
-              <FilterIcon
-                className="h-4 w-4"
-                aria-hidden="true"
-                strokeWidth={3}
-              />
-            }
+            endAddon={<FilterIcon className="h-4 w-4" aria-hidden="true" />}
           />
         </div>
       )}

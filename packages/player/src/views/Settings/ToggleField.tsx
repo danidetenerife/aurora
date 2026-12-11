@@ -15,15 +15,19 @@ export const ToggleField: FC<Props> = ({
   value,
   setValue,
 }) => (
-  <div className="flex flex-col gap-2">
-    <div className="flex items-center gap-3">
-      <Toggle aria-label={label} checked={Boolean(value)} onChange={setValue} />
-      <span className="text-foreground text-sm font-semibold">{label}</span>
+  <div className="flex items-start justify-between gap-4">
+    <div className="min-w-0 flex-1 space-y-1">
+      <span className="text-foreground block text-sm font-semibold">
+        {label}
+      </span>
+      {description && (
+        <p className="text-foreground-secondary text-xs leading-relaxed select-none sm:text-sm">
+          {description}
+        </p>
+      )}
     </div>
-    {description && (
-      <p className="text-foreground-secondary text-sm select-none">
-        {description}
-      </p>
-    )}
+    <div className="shrink-0 pt-0.5">
+      <Toggle aria-label={label} checked={Boolean(value)} onChange={setValue} />
+    </div>
   </div>
 );

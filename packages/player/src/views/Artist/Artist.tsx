@@ -130,7 +130,7 @@ export const Artist: FC<ArtistProps> = () => {
 
   if (isWaiting) {
     return (
-      <ScrollableArea className="bg-background flex items-center justify-center">
+      <ScrollableArea className="flex items-center justify-center bg-transparent">
         <Loader2 size={40} className="text-primary animate-spin opacity-60" />
       </ScrollableArea>
     );
@@ -138,9 +138,9 @@ export const Artist: FC<ArtistProps> = () => {
 
   if (!provider) {
     return (
-      <ScrollableArea className="bg-background flex flex-col items-center justify-center">
+      <ScrollableArea className="flex flex-col items-center justify-center bg-transparent">
         <EmptyState
-          icon={<Radio size={48} />}
+          icon={<Radio size={34} />}
           title={
             metadataProviders.length === 0
               ? 'Sin proveedor de metadatos'
@@ -160,9 +160,9 @@ export const Artist: FC<ArtistProps> = () => {
   if (activeWidgets.length === 0) {
     if (capabilitiesTimedOut) {
       return (
-        <ScrollableArea className="bg-background flex flex-col items-center justify-center">
+        <ScrollableArea className="flex flex-col items-center justify-center bg-transparent">
           <EmptyState
-            icon={<Radio size={48} />}
+            icon={<Radio size={34} />}
             title="Información no disponible"
             description={`El plugin "${providerId}" no responde. Comprueba la conexión e intenta de nuevo.`}
             className="flex-1"
@@ -171,14 +171,14 @@ export const Artist: FC<ArtistProps> = () => {
       );
     }
     return (
-      <ScrollableArea className="bg-background flex items-center justify-center">
+      <ScrollableArea className="flex items-center justify-center bg-transparent">
         <Loader2 size={40} className="text-primary animate-spin opacity-60" />
       </ScrollableArea>
     );
   }
 
   return (
-    <ScrollableArea className="bg-background">
+    <ScrollableArea className="bg-transparent">
       {widgetGroups.map((group) => {
         if (group.entries.length === 1) {
           const SingleWidget = group.entries[0].component;
@@ -194,7 +194,7 @@ export const Artist: FC<ArtistProps> = () => {
         return (
           <div
             key={group.key}
-            className="mx-4 mb-4 flex flex-col gap-4 md:flex-row"
+            className="mx-6 mb-6 flex flex-col gap-6 md:flex-row"
           >
             {group.entries.map(({ capability, component: Widget, width }) => (
               <div key={capability} className={width}>

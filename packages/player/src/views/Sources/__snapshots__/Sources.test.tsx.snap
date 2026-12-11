@@ -39,7 +39,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
             class="flex flex-row items-center gap-2"
           >
             <button
-              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-8 justify-center"
               data-disabled=""
               data-headlessui-state="disabled"
               disabled=""
@@ -64,7 +64,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               </svg>
             </button>
             <button
-              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-8 justify-center"
               data-disabled=""
               data-headlessui-state="disabled"
               disabled=""
@@ -132,7 +132,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               <input
                 autocapitalize="none"
                 autocorrect="off"
-                class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background border-(length:--border-width) h-10 rounded-full pr-9 pl-10"
+                class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-[#131722] text-sm border border-white/[0.09] h-10 rounded-full pr-9 pl-10"
                 data-headlessui-state=""
                 data-testid="search-box"
                 enterkeyhint="search"
@@ -156,7 +156,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
           >
             <svg
               aria-hidden="true"
-              class="lucide lucide-bell h-4 w-4"
+              class="lucide lucide-bell pointer-events-none h-4 w-4"
               fill="none"
               height="24"
               stroke="currentColor"
@@ -175,8 +175,8 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
               />
             </svg>
             <span
-              aria-label="Notificaciones sin leer"
-              class="bg-primary ring-background absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
+              aria-hidden="true"
+              class="bg-primary ring-background pointer-events-none absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
             />
           </button>
           <button
@@ -211,7 +211,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
             </span>
           </div>
           <button
-            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.12] size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-left"
             type="button"
@@ -697,7 +697,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
           data-testid="sources-view"
         >
           <h1
-            class="mb-6 flex w-full flex-0 flex-row text-center text-3xl font-bold"
+            class="aurora-hero-heading font-heading mb-5 flex w-full flex-0 flex-row text-left text-3xl font-semibold tracking-tight sm:text-4xl"
             data-testid="title"
           >
             Sources
@@ -713,55 +713,67 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                 class="flex h-full w-full items-start justify-center"
               >
                 <div
-                  class="relative h-full w-full max-w-120 flex-1 gap-4 overflow-hidden"
+                  class="relative h-full w-full max-w-3xl flex-1 overflow-hidden"
                 >
                   <div
-                    class="scrollbar-hide flex h-full w-full flex-col overflow-auto"
+                    class="scrollbar-hide h-full w-full overflow-auto flex flex-col gap-4 px-4 pb-10 md:px-6"
                     style="scrollbar-width: none;"
                   >
                     <div
-                      class="mb-6 px-2"
+                      class="bg-card/85 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5 transition-colors hover:border-white/[0.12]"
                       data-testid="sources-section-metadata"
                     >
-                      <h3
-                        class="text-foreground mb-1 flex items-center gap-2 text-sm font-semibold"
+                      <div
+                        class="flex items-start gap-3"
                       >
-                        <svg
-                          aria-hidden="true"
-                          class="lucide lucide-search"
-                          fill="none"
-                          height="14"
-                          stroke="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          viewBox="0 0 24 24"
-                          width="14"
-                          xmlns="http://www.w3.org/2000/svg"
+                        <div
+                          class="bg-primary/12 text-primary flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.06]"
                         >
-                          <path
-                            d="m21 21-4.34-4.34"
-                          />
-                          <circle
-                            cx="11"
-                            cy="11"
-                            r="8"
-                          />
-                        </svg>
-                        Metadata
-                      </h3>
-                      <p
-                        class="text-foreground-secondary mb-2 text-sm"
-                      >
-                        Metadata sources provide information about artists, albums, and tracks. Search results, artist pages, and album details come from the active metadata source.
-                      </p>
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-search"
+                            fill="none"
+                            height="17"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="17"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="m21 21-4.34-4.34"
+                            />
+                            <circle
+                              cx="11"
+                              cy="11"
+                              r="8"
+                            />
+                          </svg>
+                        </div>
+                        <div
+                          class="min-w-0 flex-1"
+                        >
+                          <h3
+                            class="font-heading text-foreground text-base font-bold tracking-tight"
+                          >
+                            Metadata
+                          </h3>
+                          <p
+                            class="text-foreground-secondary mt-0.5 text-sm leading-relaxed"
+                          >
+                            Metadata sources provide information about artists, albums, and tracks. Search results, artist pages, and album details come from the active metadata source.
+                          </p>
+                        </div>
+                      </div>
                       <div
                         class="relative flex w-full flex-col gap-2"
                       >
                         <button
                           aria-expanded="false"
                           aria-haspopup="listbox"
-                          class="border-border bg-primary text-foreground relative flex w-full items-center justify-between rounded-md border-(length:--border-width) text-left transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 px-3 py-2 text-sm"
+                          class="bg-card/90 text-foreground hover:bg-background-tertiary focus-visible:border-primary/60 focus-visible:ring-primary/25 relative flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/[0.1] text-left transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 px-3 py-2 text-sm"
                           data-headlessui-state=""
                           id="select-:r2:"
                           type="button"
@@ -796,43 +808,55 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                       </div>
                     </div>
                     <div
-                      class="mb-6 px-2"
+                      class="bg-card/85 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5 transition-colors hover:border-white/[0.12]"
                       data-testid="sources-section-streaming"
                     >
-                      <h3
-                        class="text-foreground mb-1 flex items-center gap-2 text-sm font-semibold"
+                      <div
+                        class="flex items-start gap-3"
                       >
-                        <svg
-                          aria-hidden="true"
-                          class="lucide lucide-headphones"
-                          fill="none"
-                          height="14"
-                          stroke="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          viewBox="0 0 24 24"
-                          width="14"
-                          xmlns="http://www.w3.org/2000/svg"
+                        <div
+                          class="bg-primary/12 text-primary flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.06]"
                         >
-                          <path
-                            d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
-                          />
-                        </svg>
-                        Streaming
-                      </h3>
-                      <p
-                        class="text-foreground-secondary mb-2 text-sm"
-                      >
-                        Streaming sources provide audio. When you play a track, the streaming source finds and delivers the audio stream.
-                      </p>
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-headphones"
+                            fill="none"
+                            height="17"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="17"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+                            />
+                          </svg>
+                        </div>
+                        <div
+                          class="min-w-0 flex-1"
+                        >
+                          <h3
+                            class="font-heading text-foreground text-base font-bold tracking-tight"
+                          >
+                            Streaming
+                          </h3>
+                          <p
+                            class="text-foreground-secondary mt-0.5 text-sm leading-relaxed"
+                          >
+                            Streaming sources provide audio. When you play a track, the streaming source finds and delivers the audio stream.
+                          </p>
+                        </div>
+                      </div>
                       <div
                         class="relative flex w-full flex-col gap-2"
                       >
                         <button
                           aria-expanded="false"
                           aria-haspopup="listbox"
-                          class="border-border bg-primary text-foreground relative flex w-full items-center justify-between rounded-md border-(length:--border-width) text-left transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 px-3 py-2 text-sm"
+                          class="bg-card/90 text-foreground hover:bg-background-tertiary focus-visible:border-primary/60 focus-visible:ring-primary/25 relative flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/[0.1] text-left transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 px-3 py-2 text-sm"
                           data-disabled=""
                           data-headlessui-state="disabled"
                           disabled=""
@@ -868,11 +892,11 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                         </button>
                       </div>
                       <p
-                        class="text-foreground-secondary mt-4 text-sm leading-relaxed"
+                        class="text-foreground-secondary rounded-xl border border-white/[0.06] bg-white/[0.03] px-3.5 py-2.5 text-sm leading-relaxed"
                         data-testid="locked-reason"
                       >
                         <span
-                          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-yellow text-foreground gap-1 mx-1 align-middle"
+                          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-yellow/30 bg-accent-yellow/14 text-accent-yellow gap-1 mx-1 align-middle"
                         >
                           <svg
                             aria-hidden="true"
@@ -900,7 +924,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                         </span>
                          metadata source requires 
                         <span
-                          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground gap-1 mx-1 align-middle"
+                          class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan gap-1 ml-1 align-middle"
                         >
                           <svg
                             aria-hidden="true"
@@ -925,215 +949,255 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                       </p>
                     </div>
                     <div
-                      class="mb-6 px-2"
+                      class="bg-card/85 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5 transition-colors hover:border-white/[0.12]"
                       data-testid="sources-section-discovery"
                     >
-                      <h3
-                        class="text-foreground mb-1 flex items-center gap-2 text-sm font-semibold"
+                      <div
+                        class="flex items-start gap-3"
                       >
-                        <svg
-                          aria-hidden="true"
-                          class="lucide lucide-boom-box"
-                          fill="none"
-                          height="14"
-                          stroke="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          viewBox="0 0 24 24"
-                          width="14"
-                          xmlns="http://www.w3.org/2000/svg"
+                        <div
+                          class="bg-primary/12 text-primary flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.06]"
                         >
-                          <path
-                            d="M4 9V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"
-                          />
-                          <path
-                            d="M8 8v1"
-                          />
-                          <path
-                            d="M12 8v1"
-                          />
-                          <path
-                            d="M16 8v1"
-                          />
-                          <rect
-                            height="12"
-                            rx="2"
-                            width="20"
-                            x="2"
-                            y="9"
-                          />
-                          <circle
-                            cx="8"
-                            cy="15"
-                            r="2"
-                          />
-                          <circle
-                            cx="16"
-                            cy="15"
-                            r="2"
-                          />
-                        </svg>
-                        Discovery
-                      </h3>
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-boom-box"
+                            fill="none"
+                            height="17"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="17"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M4 9V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"
+                            />
+                            <path
+                              d="M8 8v1"
+                            />
+                            <path
+                              d="M12 8v1"
+                            />
+                            <path
+                              d="M16 8v1"
+                            />
+                            <rect
+                              height="12"
+                              rx="2"
+                              width="20"
+                              x="2"
+                              y="9"
+                            />
+                            <circle
+                              cx="8"
+                              cy="15"
+                              r="2"
+                            />
+                            <circle
+                              cx="16"
+                              cy="15"
+                              r="2"
+                            />
+                          </svg>
+                        </div>
+                        <div
+                          class="min-w-0 flex-1"
+                        >
+                          <h3
+                            class="font-heading text-foreground text-base font-bold tracking-tight"
+                          >
+                            Discovery
+                          </h3>
+                          <p
+                            class="text-foreground-secondary mt-0.5 text-sm leading-relaxed"
+                          >
+                            Discovery sources recommend new tracks based on what you're listening to. Enable music discovery by using the boombox icon in the bottom bar.
+                          </p>
+                        </div>
+                      </div>
                       <p
-                        class="text-foreground-secondary mb-2 text-sm"
-                      >
-                        Discovery sources recommend new tracks based on what you're listening to. Enable music discovery by using the boombox icon in the bottom bar.
-                      </p>
-                      <p
-                        class="text-foreground-secondary text-sm italic"
+                        class="text-foreground-secondary rounded-xl border border-dashed border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 text-sm italic"
                         data-testid="no-providers-message"
                       >
                         No providers installed
                       </p>
                     </div>
                     <div
-                      class="mb-6 px-2"
-                      data-testid="sources-section-dashboard"
+                      class="grid grid-cols-1 gap-4 sm:grid-cols-2"
                     >
-                      <h3
-                        class="text-foreground mb-1 flex items-center gap-2 text-sm font-semibold"
-                      >
-                        <svg
-                          aria-hidden="true"
-                          class="lucide lucide-gauge"
-                          fill="none"
-                          height="14"
-                          stroke="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          viewBox="0 0 24 24"
-                          width="14"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="m12 14 4-4"
-                          />
-                          <path
-                            d="M3.34 19a10 10 0 1 1 17.32 0"
-                          />
-                        </svg>
-                        Dashboard
-                      </h3>
-                      <p
-                        class="text-foreground-secondary mb-3 text-sm"
-                      >
-                        Dashboard sources provide personalized content like top tracks, new releases, and recommendations on the home screen.
-                      </p>
                       <div
-                        class="flex flex-wrap gap-2"
+                        class="bg-card/85 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5"
+                        data-testid="sources-section-dashboard"
                       >
-                        <span
-                          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-purple text-foreground gap-1"
-                          data-testid="provider-list-item"
+                        <div
+                          class="flex items-start gap-3"
                         >
-                          <svg
-                            aria-hidden="true"
-                            class="lucide lucide-gauge"
-                            fill="none"
-                            height="10"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            width="10"
-                            xmlns="http://www.w3.org/2000/svg"
+                          <div
+                            class="text-foreground-secondary flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.05]"
                           >
-                            <path
-                              d="m12 14 4-4"
-                            />
-                            <path
-                              d="M3.34 19a10 10 0 1 1 17.32 0"
-                            />
-                          </svg>
-                          Acme Dashboard
-                        </span>
+                            <svg
+                              aria-hidden="true"
+                              class="lucide lucide-gauge"
+                              fill="none"
+                              height="16"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              viewBox="0 0 24 24"
+                              width="16"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="m12 14 4-4"
+                              />
+                              <path
+                                d="M3.34 19a10 10 0 1 1 17.32 0"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="min-w-0 flex-1"
+                          >
+                            <h3
+                              class="font-heading text-foreground text-base font-bold tracking-tight"
+                            >
+                              Dashboard
+                            </h3>
+                            <p
+                              class="text-foreground-secondary mt-0.5 text-xs leading-relaxed sm:text-sm"
+                            >
+                              Dashboard sources provide personalized content like top tracks, new releases, and recommendations on the home screen.
+                            </p>
+                          </div>
+                        </div>
+                        <div
+                          class="flex flex-wrap gap-2 pt-1"
+                        >
+                          <span
+                            class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-purple/30 bg-accent-purple/14 text-accent-purple gap-1"
+                            data-testid="provider-list-item"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="lucide lucide-gauge"
+                              fill="none"
+                              height="10"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              viewBox="0 0 24 24"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="m12 14 4-4"
+                              />
+                              <path
+                                d="M3.34 19a10 10 0 1 1 17.32 0"
+                              />
+                            </svg>
+                            Acme Dashboard
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                    <div
-                      class="mb-6 px-2"
-                      data-testid="sources-section-playlists"
-                    >
-                      <h3
-                        class="text-foreground mb-1 flex items-center gap-2 text-sm font-semibold"
-                      >
-                        <svg
-                          aria-hidden="true"
-                          class="lucide lucide-list-music"
-                          fill="none"
-                          height="14"
-                          stroke="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          viewBox="0 0 24 24"
-                          width="14"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M21 15V6"
-                          />
-                          <path
-                            d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
-                          />
-                          <path
-                            d="M12 12H3"
-                          />
-                          <path
-                            d="M16 6H3"
-                          />
-                          <path
-                            d="M12 18H3"
-                          />
-                        </svg>
-                        Playlists
-                      </h3>
-                      <p
-                        class="text-foreground-secondary mb-3 text-sm"
-                      >
-                        Playlist sources let you import playlists from external services by URL.
-                      </p>
                       <div
-                        class="flex flex-wrap gap-2"
+                        class="bg-card/85 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5"
+                        data-testid="sources-section-playlists"
                       >
-                        <span
-                          class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-green text-foreground gap-1"
-                          data-testid="provider-list-item"
+                        <div
+                          class="flex items-start gap-3"
                         >
-                          <svg
-                            aria-hidden="true"
-                            class="lucide lucide-list-music"
-                            fill="none"
-                            height="10"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            width="10"
-                            xmlns="http://www.w3.org/2000/svg"
+                          <div
+                            class="text-foreground-secondary flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.05]"
                           >
-                            <path
-                              d="M21 15V6"
-                            />
-                            <path
-                              d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
-                            />
-                            <path
-                              d="M12 12H3"
-                            />
-                            <path
-                              d="M16 6H3"
-                            />
-                            <path
-                              d="M12 18H3"
-                            />
-                          </svg>
-                          Acme Playlists
-                        </span>
+                            <svg
+                              aria-hidden="true"
+                              class="lucide lucide-list-music"
+                              fill="none"
+                              height="16"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              viewBox="0 0 24 24"
+                              width="16"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M21 15V6"
+                              />
+                              <path
+                                d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+                              />
+                              <path
+                                d="M12 12H3"
+                              />
+                              <path
+                                d="M16 6H3"
+                              />
+                              <path
+                                d="M12 18H3"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="min-w-0 flex-1"
+                          >
+                            <h3
+                              class="font-heading text-foreground text-base font-bold tracking-tight"
+                            >
+                              Playlists
+                            </h3>
+                            <p
+                              class="text-foreground-secondary mt-0.5 text-xs leading-relaxed sm:text-sm"
+                            >
+                              Playlist sources let you import playlists from external services by URL.
+                            </p>
+                          </div>
+                        </div>
+                        <div
+                          class="flex flex-wrap gap-2 pt-1"
+                        >
+                          <span
+                            class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-green/30 bg-accent-green/14 text-accent-green gap-1"
+                            data-testid="provider-list-item"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="lucide lucide-list-music"
+                              fill="none"
+                              height="10"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              viewBox="0 0 24 24"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M21 15V6"
+                              />
+                              <path
+                                d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+                              />
+                              <path
+                                d="M12 12H3"
+                              />
+                              <path
+                                d="M16 6H3"
+                              />
+                              <path
+                                d="M12 18H3"
+                              />
+                            </svg>
+                            Acme Playlists
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1152,7 +1216,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
           class="mb-3 flex flex-row items-center gap-2 justify-between px-1"
         >
           <button
-            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.12] size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-right"
             type="button"
@@ -1338,7 +1402,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                 >
                   <div>
                     <button
-                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                       data-headlessui-state=""
                       data-testid="player-shuffle-button"
                       type="button"
@@ -1375,7 +1439,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                     </button>
                   </div>
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     type="button"
                   >
@@ -1401,7 +1465,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                     </svg>
                   </button>
                   <button
-                    class="inline-flex cursor-pointer items-center whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border hover:brightness-110 size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-play-button"
                     type="button"
@@ -1425,7 +1489,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                     </svg>
                   </button>
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-next-button"
                     type="button"
@@ -1453,7 +1517,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                   </button>
                   <div>
                     <button
-                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                       data-headlessui-state=""
                       data-testid="player-repeat-button"
                       type="button"
@@ -1491,7 +1555,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                   class="aurora-cast-control"
                 >
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-cast-button"
                     type="button"
@@ -1563,7 +1627,7 @@ exports[`Sources view > (Snapshot) renders the view 1`] = `
                 class="flex items-center gap-2"
               >
                 <button
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-10 justify-center"
+                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-10 justify-center"
                   data-headlessui-state=""
                   type="button"
                 >

@@ -6,7 +6,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
   data-testid="player-workspace-main"
 >
   <div
-    class="relative h-full w-full bg-background"
+    class="relative h-full w-full bg-transparent"
     data-testid="playlist-detail-view"
   >
     <div
@@ -14,10 +14,14 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
       style="scrollbar-width: none;"
     >
       <div
-        class="border-border bg-primary shadow-shadow relative flex flex-col gap-6 rounded-md border-(length:--border-width) p-6 md:flex-row mx-6 mt-6"
+        class="aurora-hero-stage relative flex flex-col gap-6 overflow-hidden rounded-3xl border border-white/[0.09] p-6 sm:p-7 md:flex-row md:items-end mx-6 mt-6"
       >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1018]/92 via-[#0f1420]/80 to-[#0e121c]/55"
+        />
         <button
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground border-(length:--border-width) hover:shadow-none size-8 justify-center absolute top-4 right-4 z-10"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground border hover:border-white/[0.18] size-8 justify-center absolute top-4 right-4 z-20 rounded-full border-white/[0.12] bg-white/[0.07] backdrop-blur-md hover:bg-white/[0.14]"
           data-headlessui-state=""
           data-testid="edit-playlist-button"
           type="button"
@@ -44,7 +48,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
           </svg>
         </button>
         <div
-          class="border-border shadow-shadow h-60 w-60 shrink-0 overflow-hidden rounded-md border-(length:--border-width) select-none"
+          class="bg-card relative z-10 h-48 w-48 shrink-0 overflow-hidden rounded-2xl border border-white/[0.12] shadow-[0_18px_42px_rgba(0,0,0,0.65)] select-none sm:h-56 sm:w-56"
         >
           <div
             class="flex h-full w-full items-center justify-center"
@@ -89,30 +93,35 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
           </div>
         </div>
         <div
-          class="flex flex-1 flex-col gap-4"
+          class="relative z-10 flex min-w-0 flex-1 flex-col gap-4"
         >
           <div
             class="flex flex-col gap-2"
           >
+            <span
+              class="text-primary inline-flex w-fit items-center rounded-full border border-white/[0.1] bg-white/[0.06] px-3 py-0.5 text-xs font-semibold backdrop-blur-md"
+            >
+              Playlists
+            </span>
             <h1
-              class="font-heading text-5xl font-extrabold tracking-tight"
+              class="aurora-hero-heading font-heading text-3xl leading-tight font-semibold tracking-tight sm:text-5xl"
               data-testid="playlist-detail-title"
             >
               Test Playlist
             </h1>
           </div>
           <div
-            class="flex items-center gap-2"
+            class="flex items-center gap-2.5"
           >
             <button
-              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground border-(length:--border-width) hover:shadow-none h-10 px-4 py-2"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border hover:brightness-110 h-10 py-2 text-sm rounded-full px-5 shadow-[0_8px_22px_rgba(20,216,163,0.22)]"
               data-headlessui-state=""
               data-testid="play-all-button"
               type="button"
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-play"
+                class="lucide lucide-play fill-current"
                 fill="none"
                 height="16"
                 stroke="currentColor"
@@ -140,7 +149,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                 id="headlessui-popover-button-:r4:"
               >
                 <button
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground border-(length:--border-width) hover:shadow-none size-10 justify-center"
+                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-10 justify-center rounded-full"
                   data-headlessui-state=""
                   data-testid="playlist-actions-button"
                   type="button"
@@ -187,7 +196,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
           class="flex h-full flex-col"
         >
           <div
-            class="flex items-center gap-2 mb-2 shrink-0"
+            class="flex items-center gap-2.5 mb-2 shrink-0"
           >
             <div
               class="ml-auto inline-flex w-full max-w-sm items-stretch"
@@ -196,10 +205,10 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                 class="flex w-full flex-col gap-2"
               >
                 <div
-                  class="border-border inline-flex w-full items-stretch overflow-hidden rounded-md border-(length:--border-width) has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-black has-[:focus-visible]:ring-offset-2"
+                  class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
                 >
                   <input
-                    class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-black focus-visible:outline-none bg-background-input h-9 text-sm rounded-l border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+                    class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
                     data-headlessui-state=""
                     id="input-:r6:"
                     placeholder="Filter tracks"
@@ -207,7 +216,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                     value=""
                   />
                   <div
-                    class="bg-primary border-border flex items-center gap-2 border-l-(length:--border-width) px-3 text-sm"
+                    class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
                   >
                     <svg
                       aria-hidden="true"
@@ -217,7 +226,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                       stroke="currentColor"
                       stroke-linecap="round"
                       stroke-linejoin="round"
-                      stroke-width="3"
+                      stroke-width="2"
                       viewBox="0 0 24 24"
                       width="24"
                       xmlns="http://www.w3.org/2000/svg"
@@ -240,12 +249,12 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
               style="scrollbar-width: none;"
             >
               <table
-                class="border-border relative w-full table-fixed border-(length:--border-width)"
+                class="bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]"
                 role="table"
               >
                 <thead>
                   <tr
-                    class="border-border bg-primary border-b-(length:--border-width)"
+                    class="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
                     role="row"
                   >
                     <th
@@ -388,7 +397,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                     aria-describedby="DndDescribedBy-0"
                     aria-disabled="false"
                     aria-roledescription="sortable"
-                    class="border-border bg-background-secondary group active:bg-background-tertiary border-b-(length:--border-width) select-none cursor-grab"
+                    class="group border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07] cursor-grab"
                     data-testid="track-row"
                     role="button"
                     style="height: 42px;"
@@ -399,7 +408,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                     >
                       <button
                         aria-label="Add to favorites"
-                        class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                         data-headlessui-state=""
                         type="button"
                       >
@@ -508,7 +517,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                         >
                           <button
                             aria-label="Add to queue"
-                            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
+                            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
                             data-headlessui-state=""
                             data-testid="add-to-queue-button"
                             type="button"
@@ -538,7 +547,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                             aria-expanded="false"
                             aria-haspopup="menu"
                             aria-label="Track options"
-                            class="rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
+                            class="focus-visible:outline-primary rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
                             data-headlessui-state=""
                             data-state="closed"
                             data-testid="track-context-menu-button"
@@ -592,7 +601,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                     >
                       <button
                         aria-label="Remove from list"
-                        class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                         data-headlessui-state=""
                         type="button"
                       >
@@ -632,7 +641,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                     aria-describedby="DndDescribedBy-0"
                     aria-disabled="false"
                     aria-roledescription="sortable"
-                    class="border-border bg-background-secondary group active:bg-background-tertiary border-b-(length:--border-width) select-none cursor-grab"
+                    class="group border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07] cursor-grab"
                     data-testid="track-row"
                     role="button"
                     style="height: 42px;"
@@ -643,7 +652,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                     >
                       <button
                         aria-label="Add to favorites"
-                        class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                         data-headlessui-state=""
                         type="button"
                       >
@@ -752,7 +761,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                         >
                           <button
                             aria-label="Add to queue"
-                            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
+                            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
                             data-headlessui-state=""
                             data-testid="add-to-queue-button"
                             type="button"
@@ -782,7 +791,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                             aria-expanded="false"
                             aria-haspopup="menu"
                             aria-label="Track options"
-                            class="rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
+                            class="focus-visible:outline-primary rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
                             data-headlessui-state=""
                             data-state="closed"
                             data-testid="track-context-menu-button"
@@ -836,7 +845,7 @@ exports[`PlaylistDetail view > (Snapshot) renders playlist detail with tracks 1`
                     >
                       <button
                         aria-label="Remove from list"
-                        class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                         data-headlessui-state=""
                         type="button"
                       >

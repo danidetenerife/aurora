@@ -35,7 +35,7 @@ const PodcastSearchRow: FC<{
   return (
     <button
       type="button"
-      className="border-border bg-background-secondary hover:bg-primary/10 flex min-w-0 cursor-pointer items-center gap-3 rounded-xl border p-2 text-left transition-colors"
+      className="bg-card/85 hover:bg-background-tertiary/90 flex min-w-0 cursor-pointer items-center gap-3.5 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-200 hover:border-white/[0.14]"
       onClick={onSelect}
     >
       {podcast.artwork && !hasError ? (
@@ -44,16 +44,16 @@ const PodcastSearchRow: FC<{
           alt=""
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
-          className="size-12 shrink-0 rounded-lg object-cover"
+          className="size-14 shrink-0 rounded-xl object-cover ring-1 ring-white/[0.08]"
         />
       ) : (
-        <div className="bg-background border-border flex size-12 shrink-0 items-center justify-center rounded-lg border">
-          <Mic2 className="text-foreground/40 size-6" />
+        <div className="bg-background-tertiary flex size-14 shrink-0 items-center justify-center rounded-xl border border-white/[0.08]">
+          <Mic2 className="text-foreground-secondary size-6 opacity-60" />
         </div>
       )}
       <span className="min-w-0 flex-1 text-sm font-semibold break-words">
         {podcast.name}
-        <small className="block text-xs font-normal break-words opacity-60">
+        <small className="text-foreground-secondary mt-0.5 block text-xs font-normal break-words">
           {podcast.publisher}{' '}
           {podcast.source === 'youtube-music' ? '• YouTube Music' : ''}
         </small>
@@ -129,7 +129,9 @@ const SearchContent: FC<{
             <Card
               key={item.source.id}
               title={item.name}
+              subtitle="Artista"
               src={pickArtwork(item.artwork, 'cover', 300)?.url}
+              className="[&_img]:rounded-full [&>div:first-child]:rounded-full"
               onClick={() =>
                 navigate({ to: `/artist/${providerId}/${item.source.id}` })
               }
@@ -214,10 +216,20 @@ const SearchContent: FC<{
   ].filter(Boolean);
 
   return (
-    <>
+    <div className="flex min-h-0 flex-1 flex-col gap-5">
       <span className="sr-only">Query: &quot;{query}&quot;</span>
+      {query && (
+        <div className="flex flex-col gap-1">
+          <span className="text-foreground-secondary text-xs font-semibold">
+            Resultados de búsqueda
+          </span>
+          <h1 className="aurora-hero-heading font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+            “{query}”
+          </h1>
+        </div>
+      )}
       <Tabs items={tabsItems as TabsItem[]} className="flex-1" />
-    </>
+    </div>
   );
 };
 

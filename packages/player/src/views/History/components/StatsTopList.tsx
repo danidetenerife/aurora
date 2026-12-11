@@ -21,7 +21,10 @@ export const StatsTopList: FC<StatsTopListProps> = ({
   }
 
   return (
-    <Box variant="tertiary" className="min-w-0 flex-col">
+    <Box
+      variant="tertiary"
+      className="bg-card/85 min-w-0 flex-col rounded-2xl border border-white/[0.07] p-4"
+    >
       <TopList
         data-testid={testId}
         title={title}

@@ -68,25 +68,27 @@ export const CardsRow: FC<CardsRowProps> = ({
           )}
         </div>
         <div className="flex items-center gap-2">
-          <Input
-            data-testid="cards-row-filter"
-            size="sm"
-            tone="secondary"
-            placeholder={labels.filterPlaceholder}
-            value={filterText}
-            onChange={(event) => setFilterText(event.target.value)}
-            className="rounded-full"
-            endAddon={
-              <button
-                data-testid="cards-row-clear-filter"
-                type="button"
-                className="text-foreground-secondary hover:text-foreground cursor-pointer"
-                onClick={clearFilter}
-              >
-                <Filter size={14} />
-              </button>
-            }
-          />
+          <div className="w-56 sm:w-64">
+            <Input
+              data-testid="cards-row-filter"
+              size="sm"
+              tone="secondary"
+              placeholder={labels.filterPlaceholder}
+              value={filterText}
+              onChange={(event) => setFilterText(event.target.value)}
+              className="rounded-full"
+              endAddon={
+                <button
+                  data-testid="cards-row-clear-filter"
+                  type="button"
+                  className="text-foreground-secondary hover:text-foreground cursor-pointer"
+                  onClick={clearFilter}
+                >
+                  <Filter size={14} />
+                </button>
+              }
+            />
+          </div>
           <div className="flex items-center gap-1.5">
             <Button
               data-testid="cards-row-scroll-left"

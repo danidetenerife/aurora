@@ -65,7 +65,7 @@ const PopoverImpl: FC<PopoverProps> = ({
                   animate={{ opacity: 1, y: 8, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   className={cn(
-                    'text-foreground bg-primary border-border rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none',
+                    'text-foreground rounded-2xl border border-white/[0.1] bg-[#131825]/96 px-3 py-2 leading-5 shadow-[0_18px_42px_rgba(0,0,0,0.65)] backdrop-blur-xl select-none',
                     panelClassName,
                     {
                       ['translate-y-0']: anchor === 'bottom',

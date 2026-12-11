@@ -309,16 +309,18 @@ export const SyncSettingsView: FC = () => {
   };
 
   return (
-    <div className="aurora-sync-settings mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-6 p-4">
+    <div className="aurora-sync-settings mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-5 p-4 md:p-6">
       {/* Top Status Card */}
-      <div className="border-border bg-background-secondary flex flex-col gap-4 rounded-xl border-(length:--border-width) p-5 shadow-sm">
-        <div className="flex items-center justify-between">
+      <div className="bg-card/85 flex flex-col gap-4 rounded-2xl border border-white/[0.07] p-5 shadow-[0_14px_32px_rgba(0,0,0,0.28)]">
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-lg">
-              <Cloud className="size-6" />
+            <div className="bg-primary/14 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.06]">
+              <Cloud className="size-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold">Sincronización</h2>
+              <h2 className="font-heading text-base font-bold tracking-tight">
+                Sincronización
+              </h2>
               <p className="text-foreground-secondary text-xs">
                 {provider === 'webdav'
                   ? 'Nube personal WebDAV / Nextcloud'
@@ -332,13 +334,8 @@ export const SyncSettingsView: FC = () => {
           </div>
           <Badge
             variant="pill"
-            className={
-              isSyncing
-                ? 'bg-accent-blue animate-pulse text-white'
-                : lastSync
-                  ? 'bg-accent-green text-black'
-                  : 'bg-zinc-600 text-white'
-            }
+            color={isSyncing ? 'blue' : lastSync ? 'green' : 'inverted'}
+            className={isSyncing ? 'animate-pulse' : undefined}
           >
             {isSyncing
               ? 'Sincronizando...'
@@ -348,9 +345,9 @@ export const SyncSettingsView: FC = () => {
           </Badge>
         </div>
 
-        <div className="border-border/50 text-foreground-secondary flex items-center justify-between border-t pt-3 text-xs">
+        <div className="text-foreground-secondary flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-3.5 text-xs">
           <span>Última sincronización: {formatRelativeTime(lastSync)}</span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <span>Sincronización automática</span>
             <Toggle checked={autoSync} onChange={handleToggleAutoSync} />
           </div>
@@ -362,7 +359,7 @@ export const SyncSettingsView: FC = () => {
             size="default"
             disabled={isSyncing}
             onClick={() => void handleSyncNow()}
-            className="h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold shadow-sm sm:col-span-1"
+            className="h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold sm:col-span-1"
           >
             <RefreshCw
               size={15}
@@ -375,7 +372,7 @@ export const SyncSettingsView: FC = () => {
               variant="secondary"
               size="default"
               onClick={() => void handleShowQr()}
-              className="h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-semibold transition-all hover:bg-white/10 active:scale-98"
+              className="h-10 w-full items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold"
               title="Compartir configuración con otro dispositivo"
             >
               <QrCode size={15} className="shrink-0" />
@@ -385,7 +382,7 @@ export const SyncSettingsView: FC = () => {
               variant="secondary"
               size="default"
               onClick={() => setIsScannerOpen(true)}
-              className="h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-semibold transition-all hover:bg-white/10 active:scale-98"
+              className="h-10 w-full items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold"
               title="Escanear QR de otro dispositivo"
             >
               <Camera size={15} className="shrink-0" />
@@ -396,69 +393,69 @@ export const SyncSettingsView: FC = () => {
       </div>
 
       {/* Provider Tabs */}
-      <div className="bg-background-secondary border-border grid grid-cols-2 gap-1.5 rounded-xl border p-1.5 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-1.5 sm:grid-cols-4">
         <button
           type="button"
           onClick={() => setActiveTab('webdav')}
-          className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
             activeTab === 'webdav'
-              ? 'bg-primary text-primary-foreground font-bold shadow-sm'
-              : 'text-foreground-secondary hover:bg-background/50 hover:text-foreground'
+              ? 'bg-primary text-primary-foreground font-bold shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
           }`}
         >
-          <Cloud size={16} className="shrink-0" />
+          <Cloud size={15} className="shrink-0" />
           <span>WebDAV</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('gist')}
-          className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
             activeTab === 'gist'
-              ? 'bg-primary text-primary-foreground font-bold shadow-sm'
-              : 'text-foreground-secondary hover:bg-background/50 hover:text-foreground'
+              ? 'bg-primary text-primary-foreground font-bold shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
           }`}
         >
-          <Github size={16} className="shrink-0" />
+          <Github size={15} className="shrink-0" />
           <span>GitHub</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('lan')}
-          className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
             activeTab === 'lan'
-              ? 'bg-primary text-primary-foreground font-bold shadow-sm'
-              : 'text-foreground-secondary hover:bg-background/50 hover:text-foreground'
+              ? 'bg-primary text-primary-foreground font-bold shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
           }`}
         >
-          <Wifi size={16} className="shrink-0" />
+          <Wifi size={15} className="shrink-0" />
           <span>Red Local</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('backup')}
-          className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
             activeTab === 'backup'
-              ? 'bg-primary text-primary-foreground font-bold shadow-sm'
-              : 'text-foreground-secondary hover:bg-background/50 hover:text-foreground'
+              ? 'bg-primary text-primary-foreground font-bold shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
           }`}
         >
-          <HardDrive size={16} className="shrink-0" />
+          <HardDrive size={15} className="shrink-0" />
           <span>Copia manual</span>
         </button>
       </div>
 
       {/* Tab 1: WebDAV / Nextcloud */}
       {activeTab === 'webdav' && (
-        <div className="border-border bg-background-secondary flex flex-col gap-5 rounded-xl border-(length:--border-width) p-5 shadow-sm">
+        <div className="bg-card/85 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-bold">
+            <h3 className="font-heading flex items-center gap-2 text-sm font-bold">
               <Cloud size={16} className="text-primary" /> Nube Personal (WebDAV
               / Nextcloud)
             </h3>
-            <p className="text-foreground-secondary mt-1 text-xs">
+            <p className="text-foreground-secondary mt-1 text-xs leading-relaxed">
               Compatible con Nextcloud, ownCloud, Koofr, pCloud, Seafile o
               cualquier servidor WebDAV personal.
             </p>
@@ -538,13 +535,13 @@ export const SyncSettingsView: FC = () => {
 
       {/* Tab 2: GitHub Gist */}
       {activeTab === 'gist' && (
-        <div className="border-border bg-background-secondary flex flex-col gap-5 rounded-xl border-(length:--border-width) p-5 shadow-sm">
+        <div className="bg-card/85 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-bold">
+            <h3 className="font-heading flex items-center gap-2 text-sm font-bold">
               <Github size={16} className="text-primary" /> Nube GitHub Gist
               (Gratis y Privado)
             </h3>
-            <p className="text-foreground-secondary mt-1 text-xs">
+            <p className="text-foreground-secondary mt-1 text-xs leading-relaxed">
               Guarda tu biblioteca en un Gist secreto en tu cuenta de GitHub.
               Solo necesitas un token de acceso personal con permiso
               &quot;gist&quot;.
@@ -600,18 +597,18 @@ export const SyncSettingsView: FC = () => {
 
       {/* Tab 3: Red Local LAN */}
       {activeTab === 'lan' && (
-        <div className="border-border bg-background-secondary flex flex-col gap-5 rounded-xl border-(length:--border-width) p-5 shadow-sm">
+        <div className="bg-card/85 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-bold">
+            <h3 className="font-heading flex items-center gap-2 text-sm font-bold">
               <Wifi size={16} className="text-primary" /> Red Local (Wi-Fi)
             </h3>
-            <p className="text-foreground-secondary mt-1 text-xs">
+            <p className="text-foreground-secondary mt-1 text-xs leading-relaxed">
               Sincronización directa entre dispositivos en la misma red local.
             </p>
           </div>
 
           {lanServerInfo && (
-            <div className="bg-background border-border flex flex-col gap-1 rounded-lg border p-3">
+            <div className="flex flex-col gap-1 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5">
               <span className="text-foreground text-xs font-semibold">
                 Servidor de sincronización PC:
               </span>
@@ -662,13 +659,13 @@ export const SyncSettingsView: FC = () => {
 
       {/* Tab 4: Copia de Seguridad */}
       {activeTab === 'backup' && (
-        <div className="border-border bg-background-secondary flex flex-col gap-5 rounded-xl border-(length:--border-width) p-5 shadow-sm">
+        <div className="bg-card/85 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-bold">
+            <h3 className="font-heading flex items-center gap-2 text-sm font-bold">
               <HardDrive size={16} className="text-primary" /> Copia de
               Seguridad Manual
             </h3>
-            <p className="text-foreground-secondary mt-1 text-xs">
+            <p className="text-foreground-secondary mt-1 text-xs leading-relaxed">
               Exporta tu biblioteca completa a un archivo .json para guardarlo
               en Drive o enviártelo por mensaje.
             </p>
@@ -678,7 +675,7 @@ export const SyncSettingsView: FC = () => {
             <Button
               variant="secondary"
               onClick={() => void handleExportBackup()}
-              className="flex h-24 flex-col items-center justify-center gap-2 rounded-xl text-xs font-semibold transition-transform active:scale-[0.98]"
+              className="flex h-24 flex-col items-center justify-center gap-2 rounded-2xl text-xs font-semibold transition-transform active:scale-[0.98]"
             >
               <Download size={22} className="text-primary" />
               <span>Exportar archivo</span>
@@ -687,7 +684,7 @@ export const SyncSettingsView: FC = () => {
             <Button
               variant="secondary"
               onClick={() => fileInputRef.current?.click()}
-              className="flex h-24 flex-col items-center justify-center gap-2 rounded-xl text-xs font-semibold transition-transform active:scale-[0.98]"
+              className="flex h-24 flex-col items-center justify-center gap-2 rounded-2xl text-xs font-semibold transition-transform active:scale-[0.98]"
             >
               <Upload size={22} className="text-primary" />
               <span>Importar archivo</span>
@@ -705,21 +702,23 @@ export const SyncSettingsView: FC = () => {
 
       {/* QR Modal for sharing config */}
       {showQrModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-          <div className="bg-background-secondary border-border flex w-full max-w-sm flex-col items-center gap-4 rounded-xl border p-6">
-            <h3 className="text-base font-bold">Escanear Configuración</h3>
-            <p className="text-foreground-secondary text-center text-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md">
+          <div className="flex w-full max-w-sm flex-col items-center gap-4 rounded-3xl border border-white/[0.1] bg-[#10141e]/96 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-2xl">
+            <h3 className="font-heading text-base font-bold">
+              Escanear Configuración
+            </h3>
+            <p className="text-foreground-secondary text-center text-xs leading-relaxed">
               Abre Aurora en tu móvil, pulsa &quot;Escanear QR&quot; en este
               menú y apunta a este código para vincularlos al instante.
             </p>
-            <div className="rounded-xl bg-white p-4">
+            <div className="rounded-2xl bg-white p-4 shadow-md">
               <QRCodeSVG value={qrCodeData} size={220} level="M" />
             </div>
             <Button
               variant="secondary"
               size="sm"
               onClick={() => setShowQrModal(false)}
-              className="mt-2 w-full"
+              className="mt-2 w-full rounded-full"
             >
               Cerrar
             </Button>

@@ -130,11 +130,16 @@ const PlaylistsContent: FC = () => {
 
       {hasPlaylists && hasResults && !native && (
         <ScrollableArea className="flex-1 overflow-y-auto">
-          <div className="flex flex-col gap-6 p-1">
-            <div className="flex flex-col gap-2">
-              <h2 className="text-foreground text-sm font-bold">
-                {t('myPlaylists', 'Mis listas de reproducción')}
-              </h2>
+          <div className="flex flex-col gap-8 p-1 pb-10">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-2.5">
+                <h2 className="font-heading text-foreground text-xl font-semibold tracking-tight sm:text-2xl">
+                  {t('myPlaylists', 'Mis listas de reproducción')}
+                </h2>
+                <span className="text-foreground-secondary rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium tabular-nums">
+                  {sortedPlaylists.length}
+                </span>
+              </div>
               <PlaylistCardGrid
                 playlists={sortedPlaylists}
                 onCardClick={(id) =>

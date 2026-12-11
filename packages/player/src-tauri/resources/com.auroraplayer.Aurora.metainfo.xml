@@ -84,6 +84,12 @@
   </requires>
 
   <releases>
+    <release version="1.48.85" date="2026-12-11">
+      <description>
+        <p>Release 1.48.85: Extensión del rediseño Obsidian Studio Glass al 100% de las vistas secundarias, modales, ajustes y componentes compartidos: (1) Primitivas @aurora/ui modernizadas con botones de alto contraste sobre Aurora Teal (#14D8A3), selectores e inputs cristalinos, tabs en cápsula, diálogos y popovers esmerilados, toasts translúcidos, tooltips, barras de paginación y tablas de canciones limpias sin bordes bruscos; (2) cabeceras editoriales con fondo ambiental difuminado en Canciones favoritas, Álbum, Artista, Listas de reproducción y Podcasts, más retratos circulares en Artistas favoritos y artistas similares; (3) vistas de Búsqueda, Historial y estadísticas, Fuentes, Ajustes, Plugins, Atajos de teclado, Sincronización, Novedades y hojas móviles unificadas bajo la misma jerarquía visual con tarjetas flotantes, tipografía Bricolage Grotesque y diseño adaptable.</p>
+      </description>
+    </release>
+
     <release version="1.48.84" date="2026-12-11">
       <description>
         <p>Release 1.48.84: Rediseño integral de Aurora (arquitectura de islas flotantes, reproductor unificado y nueva pantalla de inicio editorial), carga mucho más rápida y algoritmo anti-repetición sin sesgo hacia favoritas: (1) Nuevo diseño estructural completo con paneles flotantes redondeados sobre lienzo obsidiana (#07080C / #10131B) con acento Aurora Teal (#14D8A3), barra superior limpia con buscador en píldora, navegación lateral agrupada (Descubrir / Biblioteca / Sistema) con iconos Inicio y Favoritas, y nuevo dock de reproducción flotante con barra de progreso integrada en el centro y botón rápido para abrir/ocultar la cola; (2) nueva pantalla de inicio editorial con escenario Bento, collage de 3 carátulas, atmósfera reactiva a la portada, pestañas de filtro en escritorio, estantería de escuchados recientes y artistas circulares, tarjetas grandes con portadas cuadradas para recomendaciones y nuevos lanzamientos, y Top Canciones numerado estilo chart; (3) fin de la repetición de favoritas: eliminada la inyección directa de favoritas en Top Tracks, filtro 'Sin favoritas' activo por defecto, menor peso a pistas repetidas, enfriamiento de 24 h / 72 h y rotación de artistas en aleatorio; (4) arranque y red acelerados: caché local de mix, circuit breaker ante errores 500 de Spotify con respaldo automático a YouTube Music y menor carga de re-renderizado.</p>

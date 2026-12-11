@@ -56,7 +56,7 @@ export const QueueItemExpanded: FC<QueueItemProps> = ({
       <div
         data-testid="queue-item-thumbnail"
         className={cn(
-          'bg-background flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm',
+          'bg-background-tertiary flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]',
           classes?.thumbnail,
         )}
       >
@@ -126,7 +126,7 @@ export const QueueItemExpanded: FC<QueueItemProps> = ({
           <Button
             data-testid="queue-item-remove-button"
             size="icon-sm"
-            variant="noShadow"
+            variant="secondary"
             onClick={(e) => {
               e.stopPropagation();
               e.preventDefault();
@@ -135,11 +135,11 @@ export const QueueItemExpanded: FC<QueueItemProps> = ({
             onPointerDown={(e) => e.stopPropagation()}
             aria-label={labels?.removeButton}
             className={cn(
-              'absolute right-4 opacity-0 group-hover:opacity-100',
+              'absolute right-3 rounded-full opacity-0 group-hover:opacity-100',
               classes?.removeButton,
             )}
           >
-            <X size={16} />
+            <X size={15} />
           </Button>
         )}
       </div>

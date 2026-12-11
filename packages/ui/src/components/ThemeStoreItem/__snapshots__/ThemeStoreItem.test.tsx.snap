@@ -7,7 +7,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
     data-testid="theme-store-item"
   >
     <div
-      class="border-border text-foreground flex w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow relative h-auto overflow-hidden p-2"
+      class="text-foreground flex w-full rounded-2xl border border-white/[0.07] transition-colors bg-card/85 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] relative h-auto overflow-hidden p-2"
     >
       <div
         class="absolute inset-0 flex"
@@ -30,7 +30,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
         />
       </div>
       <div
-        class="border-border text-foreground flex h-full w-full rounded-md border-(length:--border-width) p-4 bg-background-secondary shadow-none relative flex-1 flex-row items-center justify-between gap-4"
+        class="text-foreground flex h-full w-full transition-colors shadow-none relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#10141e]/92 p-3.5 backdrop-blur-md"
       >
         <div
           class="flex min-w-0 flex-1 flex-col gap-1"
@@ -39,18 +39,18 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
             class="flex items-center gap-2"
           >
             <h3
-              class="text-foreground text-base font-bold"
+              class="font-heading text-foreground text-base font-bold"
               data-testid="theme-store-item-name"
             >
               Gruvbox
             </h3>
             <span
-              class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+              class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
             >
               retro
             </span>
             <span
-              class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+              class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
             >
               warm
             </span>
@@ -72,7 +72,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
           class="shrink-0"
         >
           <button
-            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2 w-28"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] h-10 px-4 py-2 text-sm w-28 rounded-full opacity-70"
             data-disabled=""
             data-headlessui-state="disabled"
             disabled=""
@@ -109,7 +109,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
     >
       <div>
         <button
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center"
           data-headlessui-state=""
           data-testid="theme-store-item-apply"
           type="button"
@@ -141,7 +141,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
       </div>
       <div>
         <button
-          class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center bg-accent-red"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border hover:brightness-110 size-8 justify-center bg-accent-red/90 border-accent-red/70 hover:bg-accent-red text-white shadow-none"
           data-headlessui-state=""
           data-testid="theme-store-item-uninstall"
           type="button"
@@ -183,7 +183,7 @@ exports[`ThemeStoreItem > (Snapshot) renders with all props 1`] = `
     data-testid="theme-store-item"
   >
     <div
-      class="border-border text-foreground flex w-full rounded-md border-(length:--border-width) bg-background-secondary shadow-shadow relative h-auto overflow-hidden p-2"
+      class="text-foreground flex w-full rounded-2xl border border-white/[0.07] transition-colors bg-card/85 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] relative h-auto overflow-hidden p-2"
     >
       <div
         class="absolute inset-0 flex"
@@ -206,7 +206,7 @@ exports[`ThemeStoreItem > (Snapshot) renders with all props 1`] = `
         />
       </div>
       <div
-        class="border-border text-foreground flex h-full w-full rounded-md border-(length:--border-width) p-4 bg-background-secondary shadow-none relative flex-1 flex-row items-center justify-between gap-4"
+        class="text-foreground flex h-full w-full transition-colors shadow-none relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#10141e]/92 p-3.5 backdrop-blur-md"
       >
         <div
           class="flex min-w-0 flex-1 flex-col gap-1"
@@ -215,18 +215,18 @@ exports[`ThemeStoreItem > (Snapshot) renders with all props 1`] = `
             class="flex items-center gap-2"
           >
             <h3
-              class="text-foreground text-base font-bold"
+              class="font-heading text-foreground text-base font-bold"
               data-testid="theme-store-item-name"
             >
               Gruvbox
             </h3>
             <span
-              class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+              class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
             >
               retro
             </span>
             <span
-              class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-foreground"
+              class="inline-flex items-center justify-center border whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold border-accent-cyan/30 bg-accent-cyan/14 text-accent-cyan"
             >
               warm
             </span>
@@ -248,7 +248,7 @@ exports[`ThemeStoreItem > (Snapshot) renders with all props 1`] = `
           class="shrink-0"
         >
           <button
-            class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2 w-28"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-10 px-4 py-2 text-sm w-28 rounded-full"
             data-headlessui-state=""
             data-testid="theme-store-item-install"
             type="button"

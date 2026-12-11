@@ -39,7 +39,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
             class="flex flex-row items-center gap-2"
           >
             <button
-              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-8 justify-center"
               data-headlessui-state=""
               type="button"
             >
@@ -62,7 +62,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
               </svg>
             </button>
             <button
-              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-8 justify-center"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-8 justify-center"
               data-disabled=""
               data-headlessui-state="disabled"
               disabled=""
@@ -130,7 +130,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
               <input
                 autocapitalize="none"
                 autocorrect="off"
-                class="border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none bg-background border-(length:--border-width) h-10 rounded-full pr-9 pl-10"
+                class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-[#131722] text-sm border border-white/[0.09] h-10 rounded-full pr-9 pl-10"
                 data-headlessui-state=""
                 data-testid="search-box"
                 enterkeyhint="search"
@@ -142,7 +142,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
               />
             </div>
             <button
-              class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent absolute top-1/2 right-2 z-10 size-6 -translate-y-1/2 justify-center rounded-full p-0"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] text-sm absolute top-1/2 right-2 z-10 size-6 -translate-y-1/2 justify-center rounded-full p-0"
               data-headlessui-state=""
               data-testid="search-box-clear"
               type="button"
@@ -181,7 +181,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
           >
             <svg
               aria-hidden="true"
-              class="lucide lucide-bell h-4 w-4"
+              class="lucide lucide-bell pointer-events-none h-4 w-4"
               fill="none"
               height="24"
               stroke="currentColor"
@@ -200,8 +200,8 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
               />
             </svg>
             <span
-              aria-label="Notificaciones sin leer"
-              class="bg-primary ring-background absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
+              aria-hidden="true"
+              class="bg-primary ring-background pointer-events-none absolute top-2 right-2 flex h-2 w-2 rounded-full ring-2"
             />
           </button>
           <button
@@ -236,7 +236,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
             </span>
           </div>
           <button
-            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.12] size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-left"
             type="button"
@@ -711,7 +711,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
         data-testid="player-workspace-main"
       >
         <div
-          class="relative h-full w-full bg-background"
+          class="relative h-full w-full bg-transparent"
           data-testid="album-view"
         >
           <div
@@ -719,11 +719,22 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
             style="scrollbar-width: none;"
           >
             <div
-              class="border-border bg-primary shadow-shadow relative mx-6 mt-6 flex flex-col gap-6 rounded-md border-(length:--border-width) p-6 md:flex-row"
+              class="aurora-hero-stage relative mx-6 mt-6 flex flex-col gap-6 overflow-hidden rounded-3xl border border-white/[0.09] p-6 sm:p-7 md:flex-row md:items-end"
             >
+              <img
+                alt=""
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 size-full scale-125 object-cover opacity-22 blur-3xl saturate-150"
+                referrerpolicy="no-referrer"
+                src="https://img/album-cover.jpg"
+              />
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1018]/92 via-[#0f1420]/80 to-[#0e121c]/55"
+              />
               <button
                 aria-label="Add to favorites"
-                class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground size-10 justify-center bg-background border-border absolute top-4 right-4 z-10 rounded-md border-(length:--border-width)"
+                class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground size-10 justify-center absolute top-4 right-4 z-20 rounded-full border border-white/[0.12] bg-white/[0.07] backdrop-blur-md hover:bg-white/[0.14]"
                 data-headlessui-state=""
                 data-testid="album-favorite-button"
                 type="button"
@@ -748,22 +759,28 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
               </button>
               <img
                 alt="Prism"
-                class="border-border shadow-shadow h-60 w-60 rounded-md border-(length:--border-width) object-cover select-none"
+                class="relative z-10 h-52 w-52 shrink-0 rounded-2xl border border-white/[0.12] object-cover shadow-[0_18px_44px_rgba(0,0,0,0.65)] select-none sm:h-60 sm:w-60"
+                referrerpolicy="no-referrer"
                 src="https://img/album-cover.jpg"
               />
               <div
-                class="flex flex-1 flex-col gap-4"
+                class="relative z-10 flex min-w-0 flex-1 flex-col gap-4"
               >
                 <div
                   class="flex flex-col gap-2"
                 >
+                  <span
+                    class="text-primary inline-flex w-fit items-center rounded-full border border-white/[0.1] bg-white/[0.06] px-3 py-0.5 text-xs font-semibold backdrop-blur-md"
+                  >
+                    Álbum
+                  </span>
                   <h1
-                    class="font-heading text-5xl font-extrabold tracking-tight"
+                    class="aurora-hero-heading font-heading text-3xl leading-tight font-semibold tracking-tight sm:text-5xl"
                   >
                     Prism
                   </h1>
                   <div
-                    class="text-text-secondary block text-lg"
+                    class="text-foreground-secondary block text-base sm:text-lg"
                   >
                     by 
                     <span />
@@ -773,43 +790,43 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                   class="flex flex-wrap gap-3"
                 >
                   <div
-                    class="border-border bg-background text-foreground shadow-shadow flex items-center gap-2 rounded-md border-(length:--border-width) px-2 py-1"
+                    class="bg-card/85 text-foreground rounded-2xl border border-white/[0.07] px-4 py-3 shadow-[0_10px_26px_-14px_rgba(0,0,0,0.55)] flex flex-col gap-0.5"
                   >
                     <span
-                      class="font-heading text-foreground text-lg font-extrabold"
+                      class="font-heading text-foreground text-xl leading-tight font-semibold tabular-nums"
                     >
                       Folk, World, Country
                     </span>
                     <span
-                      class="text-foreground-secondary text-xs font-bold tracking-wide uppercase"
+                      class="text-foreground-secondary text-xs font-medium"
                     >
                       Genre
                     </span>
                   </div>
                   <div
-                    class="border-border bg-background text-foreground shadow-shadow flex items-center gap-2 rounded-md border-(length:--border-width) px-2 py-1"
+                    class="bg-card/85 text-foreground rounded-2xl border border-white/[0.07] px-4 py-3 shadow-[0_10px_26px_-14px_rgba(0,0,0,0.55)] flex flex-col gap-0.5"
                   >
                     <span
-                      class="font-heading text-foreground text-lg font-extrabold"
+                      class="font-heading text-foreground text-xl leading-tight font-semibold tabular-nums"
                     >
                       2025
                     </span>
                     <span
-                      class="text-foreground-secondary text-xs font-bold tracking-wide uppercase"
+                      class="text-foreground-secondary text-xs font-medium"
                     >
                       Year
                     </span>
                   </div>
                   <div
-                    class="border-border bg-background text-foreground shadow-shadow flex items-center gap-2 rounded-md border-(length:--border-width) px-2 py-1"
+                    class="bg-card/85 text-foreground rounded-2xl border border-white/[0.07] px-4 py-3 shadow-[0_10px_26px_-14px_rgba(0,0,0,0.55)] flex flex-col gap-0.5"
                   >
                     <span
-                      class="font-heading text-foreground text-lg font-extrabold"
+                      class="font-heading text-foreground text-xl leading-tight font-semibold tabular-nums"
                     >
                       2
                     </span>
                     <span
-                      class="text-foreground-secondary text-xs font-bold tracking-wide uppercase"
+                      class="text-foreground-secondary text-xs font-medium"
                     >
                       Tracks
                     </span>
@@ -824,24 +841,24 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                 class="flex h-full flex-col"
               >
                 <div
-                  class="flex items-center gap-2 mb-2 shrink-0"
+                  class="flex items-center gap-2.5 mb-2 shrink-0"
                 >
                   <div>
                     <button
-                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none size-10 justify-center"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-10 justify-center rounded-full"
                       data-headlessui-state=""
                       data-testid="play-all-button"
                       type="button"
                     >
                       <svg
                         aria-hidden="true"
-                        class="lucide lucide-play"
+                        class="lucide lucide-play ml-0.5 fill-current"
                         fill="none"
                         height="16"
                         stroke="currentColor"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        stroke-width="3"
+                        stroke-width="2"
                         viewBox="0 0 24 24"
                         width="16"
                         xmlns="http://www.w3.org/2000/svg"
@@ -854,7 +871,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                   </div>
                   <div>
                     <button
-                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y bg-background text-foreground border-(length:--border-width) hover:shadow-none size-10 justify-center"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-10 justify-center rounded-full"
                       data-headlessui-state=""
                       data-testid="add-all-to-queue-button"
                       type="button"
@@ -867,7 +884,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                         stroke="currentColor"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        stroke-width="3"
+                        stroke-width="2"
                         viewBox="0 0 24 24"
                         width="16"
                         xmlns="http://www.w3.org/2000/svg"
@@ -891,12 +908,12 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                     style="scrollbar-width: none;"
                   >
                     <table
-                      class="border-border relative w-full table-fixed border-(length:--border-width)"
+                      class="bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]"
                       role="table"
                     >
                       <thead>
                         <tr
-                          class="border-border bg-primary border-b-(length:--border-width)"
+                          class="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
                           role="row"
                         >
                           <th
@@ -952,7 +969,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                           aria-describedby=""
                           aria-disabled="true"
                           aria-roledescription="sortable"
-                          class="border-border bg-background-secondary group active:bg-background-tertiary cursor-pointer border-b-(length:--border-width) select-none"
+                          class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
                           data-testid="track-row"
                           role="button"
                           style="height: 42px;"
@@ -963,7 +980,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                           >
                             <button
                               aria-label="Add to favorites"
-                              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                              class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                               data-headlessui-state=""
                               type="button"
                             >
@@ -1033,7 +1050,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                               >
                                 <button
                                   aria-label="Add to queue"
-                                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
+                                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
                                   data-headlessui-state=""
                                   data-testid="add-to-queue-button"
                                   type="button"
@@ -1063,7 +1080,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                                   aria-expanded="false"
                                   aria-haspopup="menu"
                                   aria-label="Track options"
-                                  class="rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
+                                  class="focus-visible:outline-primary rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
                                   data-headlessui-state=""
                                   data-state="closed"
                                   data-testid="track-context-menu-button"
@@ -1108,7 +1125,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                           aria-describedby=""
                           aria-disabled="true"
                           aria-roledescription="sortable"
-                          class="border-border bg-background-secondary group active:bg-background-tertiary cursor-pointer border-b-(length:--border-width) select-none"
+                          class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
                           data-testid="track-row"
                           role="button"
                           style="height: 42px;"
@@ -1119,7 +1136,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                           >
                             <button
                               aria-label="Add to favorites"
-                              class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                              class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                               data-headlessui-state=""
                               type="button"
                             >
@@ -1189,7 +1206,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                               >
                                 <button
                                   aria-label="Add to queue"
-                                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
+                                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
                                   data-headlessui-state=""
                                   data-testid="add-to-queue-button"
                                   type="button"
@@ -1219,7 +1236,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                                   aria-expanded="false"
                                   aria-haspopup="menu"
                                   aria-label="Track options"
-                                  class="rounded-md whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
+                                  class="focus-visible:outline-primary rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
                                   data-headlessui-state=""
                                   data-state="closed"
                                   data-testid="track-context-menu-button"
@@ -1278,7 +1295,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
           class="mb-3 flex flex-row items-center gap-2 justify-between px-1"
         >
           <button
-            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.12] size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-right"
             type="button"
@@ -1464,7 +1481,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                 >
                   <div>
                     <button
-                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                       data-headlessui-state=""
                       data-testid="player-shuffle-button"
                       type="button"
@@ -1501,7 +1518,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                     </button>
                   </div>
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     type="button"
                   >
@@ -1527,7 +1544,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                     </svg>
                   </button>
                   <button
-                    class="inline-flex cursor-pointer items-center whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border hover:brightness-110 size-8 justify-center h-9 w-9 rounded-full shadow-none transition-transform hover:scale-105 active:scale-95 sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-play-button"
                     type="button"
@@ -1551,7 +1568,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                     </svg>
                   </button>
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-next-button"
                     type="button"
@@ -1579,7 +1596,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                   </button>
                   <div>
                     <button
-                      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                       data-headlessui-state=""
                       data-testid="player-repeat-button"
                       type="button"
@@ -1617,7 +1634,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                   class="aurora-cast-control"
                 >
                   <button
-                    class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center sm:size-10"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center sm:size-10"
                     data-headlessui-state=""
                     data-testid="player-cast-button"
                     type="button"
@@ -1689,7 +1706,7 @@ exports[`Album view > (Snapshot) renders the album view 1`] = `
                 class="flex items-center gap-2"
               >
                 <button
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-10 justify-center"
+                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-10 justify-center"
                   data-headlessui-state=""
                   type="button"
                 >

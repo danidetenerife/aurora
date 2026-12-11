@@ -22,8 +22,16 @@ export const TabsTab: FC<TabsTabProps> = ({
         <Button
           type="button"
           disabled={disabled}
-          variant={selected ? 'default' : 'text'}
-          className={cn('shrink-0 whitespace-nowrap', tabClassName, className)}
+          variant="text"
+          size="sm"
+          className={cn(
+            'shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200',
+            selected
+              ? 'bg-foreground text-background hover:bg-foreground hover:text-background shadow-sm'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]',
+            tabClassName,
+            className,
+          )}
           data-selected={selected ? '' : undefined}
         >
           {children}

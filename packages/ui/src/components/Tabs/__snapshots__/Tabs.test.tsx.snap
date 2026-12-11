@@ -7,14 +7,14 @@ exports[`Tabs > (Snapshot) renders correctly 1`] = `
   >
     <div
       aria-orientation="horizontal"
-      class="scrollbar-hide flex w-full items-center gap-2 overflow-x-auto"
+      class="scrollbar-hide inline-flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/[0.08] bg-white/[0.04] p-1"
       id="tabs-:r0:-list"
       role="tablist"
     >
       <button
         aria-controls="headlessui-tabs-panel-:r7:"
         aria-selected="true"
-        class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2 shrink-0 whitespace-nowrap"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-foreground text-background hover:bg-foreground hover:text-background shadow-sm"
         data-headlessui-state=""
         data-selected=""
         id="headlessui-tabs-tab-:r1:"
@@ -27,7 +27,7 @@ exports[`Tabs > (Snapshot) renders correctly 1`] = `
       <button
         aria-controls="headlessui-tabs-panel-:r9:"
         aria-selected="false"
-        class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 px-4 py-2 shrink-0 whitespace-nowrap"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]"
         data-headlessui-state=""
         id="headlessui-tabs-tab-:r3:"
         role="tab"
@@ -39,7 +39,7 @@ exports[`Tabs > (Snapshot) renders correctly 1`] = `
       <button
         aria-controls="headlessui-tabs-panel-:rb:"
         aria-selected="false"
-        class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 px-4 py-2 shrink-0 whitespace-nowrap"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]"
         data-headlessui-state=""
         id="headlessui-tabs-tab-:r5:"
         role="tab"
@@ -434,14 +434,14 @@ exports[`Tabs > (Snapshot) renders in composition mode 1`] = `
   >
     <div
       aria-orientation="horizontal"
-      class="scrollbar-hide flex w-full items-center gap-2 overflow-x-auto"
+      class="scrollbar-hide inline-flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/[0.08] bg-white/[0.04] p-1"
       id="tabs-:rq:-list"
       role="tablist"
     >
       <button
         aria-controls="headlessui-tabs-panel-:rv:"
         aria-selected="true"
-        class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2 shrink-0 whitespace-nowrap"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-foreground text-background hover:bg-foreground hover:text-background shadow-sm"
         data-headlessui-state=""
         data-selected=""
         id="headlessui-tabs-tab-:rr:"
@@ -454,7 +454,7 @@ exports[`Tabs > (Snapshot) renders in composition mode 1`] = `
       <button
         aria-controls="headlessui-tabs-panel-:r11:"
         aria-selected="false"
-        class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 px-4 py-2 shrink-0 whitespace-nowrap"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]"
         data-headlessui-state=""
         id="headlessui-tabs-tab-:rt:"
         role="tab"
@@ -510,14 +510,14 @@ exports[`Tabs > (Snapshot) switches tabs 1`] = `
   >
     <div
       aria-orientation="horizontal"
-      class="scrollbar-hide flex w-full items-center gap-2 overflow-x-auto"
+      class="scrollbar-hide inline-flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/[0.08] bg-white/[0.04] p-1"
       id="tabs-:rd:-list"
       role="tablist"
     >
       <button
         aria-controls="headlessui-tabs-panel-:rk:"
         aria-selected="false"
-        class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 px-4 py-2 shrink-0 whitespace-nowrap"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]"
         data-headlessui-state=""
         id="headlessui-tabs-tab-:re:"
         role="tab"
@@ -529,7 +529,7 @@ exports[`Tabs > (Snapshot) switches tabs 1`] = `
       <button
         aria-controls="headlessui-tabs-panel-:rm:"
         aria-selected="false"
-        class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent h-10 px-4 py-2 shrink-0 whitespace-nowrap"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]"
         data-headlessui-state=""
         id="headlessui-tabs-tab-:rg:"
         role="tab"
@@ -541,7 +541,7 @@ exports[`Tabs > (Snapshot) switches tabs 1`] = `
       <button
         aria-controls="headlessui-tabs-panel-:ro:"
         aria-selected="true"
-        class="inline-flex cursor-pointer items-center rounded-md transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border shadow-shadow hover:translate-x-shadow-x hover:translate-y-shadow-y border-(length:--border-width) hover:shadow-none h-10 px-4 py-2 shrink-0 whitespace-nowrap"
+        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-foreground text-background hover:bg-foreground hover:text-background shadow-sm"
         data-headlessui-state="hover"
         data-hover=""
         data-selected=""
@@ -593,7 +593,7 @@ exports[`Tabs > (Snapshot) switches tabs 1`] = `
               class="text-foreground"
             >
               <div
-                class="border-border text-foreground flex h-full w-full rounded-md border-(length:--border-width) p-4 bg-primary shadow-shadow"
+                class="text-foreground flex h-full w-full rounded-2xl border border-white/[0.07] p-4 transition-colors bg-card/90 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)]"
               >
                 Section in a box.
               </div>

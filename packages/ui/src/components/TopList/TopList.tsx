@@ -14,8 +14,16 @@ export const TopList: FC<TopListProps> = ({
   const maxValue = Math.max(...entries.map((entry) => entry.value));
 
   return (
-    <div className={cn('flex flex-col gap-3', className)} {...props}>
-      <h3 className="font-heading text-xl">{title}</h3>
+    <div
+      className={cn(
+        'bg-card/80 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-4',
+        className,
+      )}
+      {...props}
+    >
+      <h3 className="font-heading text-foreground text-lg font-semibold tracking-tight">
+        {title}
+      </h3>
       <div>
         {entries.map((entry, index) => (
           <TopListRow

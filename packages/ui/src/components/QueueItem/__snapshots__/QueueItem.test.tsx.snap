@@ -9,7 +9,7 @@ exports[`QueueItem > (Snapshot) renders collapsed state 1`] = `
     class="pointer-events-none absolute -top-0.5 -left-0.5 h-10 w-10 rounded-md transition-all"
   />
   <div
-    class="border-border text-foreground rounded-md border-(length:--border-width) bg-background-secondary shadow-none group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all h-9 w-9 justify-center p-0"
+    class="text-foreground rounded-2xl border border-white/[0.07] bg-card/85 shadow-none group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all h-9 w-9 justify-center p-0"
     role="button"
   >
     <img
@@ -30,7 +30,7 @@ exports[`QueueItem > (Snapshot) renders collapsed state without onSelect 1`] = `
     class="pointer-events-none absolute -top-0.5 -left-0.5 h-10 w-10 rounded-md transition-all"
   />
   <div
-    class="border-border text-foreground rounded-md border-(length:--border-width) bg-background-secondary shadow-none group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all h-9 w-9 justify-center p-0"
+    class="text-foreground rounded-2xl border border-white/[0.07] bg-card/85 shadow-none group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all h-9 w-9 justify-center p-0"
   >
     <img
       alt="Bohemian Rhapsody"
@@ -43,13 +43,13 @@ exports[`QueueItem > (Snapshot) renders collapsed state without onSelect 1`] = `
 
 exports[`QueueItem > (Snapshot) renders current state 1`] = `
 <div
-  class="border-border text-foreground h-full rounded-md border-(length:--border-width) shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all bg-primary w-full p-0"
+  class="text-foreground h-full rounded-2xl border border-white/[0.07] shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all bg-primary w-full p-0"
   data-is-current="true"
   data-testid="queue-item"
   role="button"
 >
   <div
-    class="bg-background flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm"
+    class="bg-background-tertiary flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]"
     data-testid="queue-item-thumbnail"
   >
     <img
@@ -85,7 +85,7 @@ exports[`QueueItem > (Snapshot) renders current state 1`] = `
     </div>
     <button
       aria-label="Remove from queue"
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center absolute right-4 opacity-0 group-hover:opacity-100"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center absolute right-3 rounded-full opacity-0 group-hover:opacity-100"
       data-headlessui-state=""
       data-testid="queue-item-remove-button"
       type="button"
@@ -94,13 +94,13 @@ exports[`QueueItem > (Snapshot) renders current state 1`] = `
         aria-hidden="true"
         class="lucide lucide-x"
         fill="none"
-        height="16"
+        height="15"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
         viewBox="0 0 24 24"
-        width="16"
+        width="15"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
@@ -117,13 +117,13 @@ exports[`QueueItem > (Snapshot) renders current state 1`] = `
 
 exports[`QueueItem > (Snapshot) renders default state 1`] = `
 <div
-  class="border-border text-foreground h-full rounded-md border-(length:--border-width) bg-background-secondary shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all w-full p-0"
+  class="text-foreground h-full rounded-2xl border border-white/[0.07] bg-card/85 shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all w-full p-0"
   data-is-current="false"
   data-testid="queue-item"
   role="button"
 >
   <div
-    class="bg-background flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm"
+    class="bg-background-tertiary flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]"
     data-testid="queue-item-thumbnail"
   >
     <img
@@ -159,7 +159,7 @@ exports[`QueueItem > (Snapshot) renders default state 1`] = `
     </div>
     <button
       aria-label="Remove from queue"
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center absolute right-4 opacity-0 group-hover:opacity-100"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center absolute right-3 rounded-full opacity-0 group-hover:opacity-100"
       data-headlessui-state=""
       data-testid="queue-item-remove-button"
       type="button"
@@ -168,13 +168,13 @@ exports[`QueueItem > (Snapshot) renders default state 1`] = `
         aria-hidden="true"
         class="lucide lucide-x"
         fill="none"
-        height="16"
+        height="15"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
         viewBox="0 0 24 24"
-        width="16"
+        width="15"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
@@ -191,7 +191,7 @@ exports[`QueueItem > (Snapshot) renders default state 1`] = `
 
 exports[`QueueItem > (Snapshot) renders error state 1`] = `
 <div
-  class="border-border text-foreground h-full rounded-md border-(length:--border-width) bg-background-secondary shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all w-full p-0"
+  class="text-foreground h-full rounded-2xl border border-white/[0.07] bg-card/85 shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all w-full p-0"
   data-is-current="false"
   data-testid="queue-item"
   role="button"
@@ -200,7 +200,7 @@ exports[`QueueItem > (Snapshot) renders error state 1`] = `
     class="bg-accent-red absolute top-0 right-0 bottom-0 left-0 w-2 border-0"
   />
   <div
-    class="bg-background flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm"
+    class="bg-background-tertiary flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]"
     data-testid="queue-item-thumbnail"
   >
     <img
@@ -277,7 +277,7 @@ exports[`QueueItem > (Snapshot) renders error state 1`] = `
     </div>
     <button
       aria-label="Remove from queue"
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center absolute right-4 opacity-0 group-hover:opacity-100"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center absolute right-3 rounded-full opacity-0 group-hover:opacity-100"
       data-headlessui-state=""
       data-testid="queue-item-remove-button"
       type="button"
@@ -286,13 +286,13 @@ exports[`QueueItem > (Snapshot) renders error state 1`] = `
         aria-hidden="true"
         class="lucide lucide-x"
         fill="none"
-        height="16"
+        height="15"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
         viewBox="0 0 24 24"
-        width="16"
+        width="15"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
@@ -309,13 +309,13 @@ exports[`QueueItem > (Snapshot) renders error state 1`] = `
 
 exports[`QueueItem > (Snapshot) renders loading state 1`] = `
 <div
-  class="border-border text-foreground h-full rounded-md border-(length:--border-width) bg-background-secondary shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all opacity-70 w-full p-0"
+  class="text-foreground h-full rounded-2xl border border-white/[0.07] bg-card/85 shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all opacity-70 w-full p-0"
   data-is-current="false"
   data-testid="queue-item"
   role="button"
 >
   <div
-    class="bg-background flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm"
+    class="bg-background-tertiary flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]"
     data-testid="queue-item-thumbnail"
   >
     <img
@@ -351,7 +351,7 @@ exports[`QueueItem > (Snapshot) renders loading state 1`] = `
     </div>
     <button
       aria-label="Remove from queue"
-      class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-primary border-border border-(length:--border-width) size-8 justify-center absolute right-4 opacity-0 group-hover:opacity-100"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center absolute right-3 rounded-full opacity-0 group-hover:opacity-100"
       data-headlessui-state=""
       data-testid="queue-item-remove-button"
       type="button"
@@ -360,13 +360,13 @@ exports[`QueueItem > (Snapshot) renders loading state 1`] = `
         aria-hidden="true"
         class="lucide lucide-x"
         fill="none"
-        height="16"
+        height="15"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
         viewBox="0 0 24 24"
-        width="16"
+        width="15"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
@@ -386,12 +386,12 @@ exports[`QueueItem > (Snapshot) renders loading state 1`] = `
 
 exports[`QueueItem > renders without callbacks 1`] = `
 <div
-  class="border-border text-foreground h-full rounded-md border-(length:--border-width) bg-background-secondary shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all w-full p-0"
+  class="text-foreground h-full rounded-2xl border border-white/[0.07] bg-card/85 shadow-none group group relative flex items-center gap-2 overflow-hidden ring-offset-white transition-all w-full p-0"
   data-is-current="false"
   data-testid="queue-item"
 >
   <div
-    class="bg-background flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-sm"
+    class="bg-background-tertiary flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]"
     data-testid="queue-item-thumbnail"
   >
     <img

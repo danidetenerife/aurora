@@ -22,7 +22,7 @@ export const HistoryDayGroup: FC<HistoryDayGroupProps> = ({
     <h2
       data-testid="history-day-marker"
       className={cn(
-        'mb-3 flex w-full flex-0 flex-row text-left text-2xl font-bold',
+        'font-heading text-foreground mb-3 flex w-full flex-0 flex-row text-left text-xl font-semibold tracking-tight',
         classes?.marker,
       )}
     >
@@ -30,7 +30,7 @@ export const HistoryDayGroup: FC<HistoryDayGroupProps> = ({
     </h2>
     <div
       className={cn(
-        'border-border w-full border-(length:--border-width)',
+        'bg-card/75 w-full overflow-hidden rounded-2xl border border-white/[0.07]',
         classes?.rows,
       )}
     >

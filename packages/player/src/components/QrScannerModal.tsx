@@ -124,16 +124,20 @@ export const QrScannerModal: FC<QrScannerModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-black/95 text-white">
       {/* Header */}
-      <div className="bg-background-secondary/80 border-border flex items-center justify-between border-b p-4 backdrop-blur-sm">
-        <div className="flex items-center gap-2">
-          <Camera className="text-primary size-5" />
-          <h2 className="text-base font-bold">Escanear QR de Aurora PC</h2>
+      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#10131B]/90 p-4 backdrop-blur-xl">
+        <div className="flex items-center gap-2.5">
+          <div className="bg-primary/15 text-primary flex size-8 items-center justify-center rounded-xl">
+            <Camera className="size-4" />
+          </div>
+          <h2 className="font-heading text-base font-bold">
+            Escanear QR de Aurora PC
+          </h2>
         </div>
         <Button
           size="icon-sm"
-          variant="text"
+          variant="ghost"
           onClick={onClose}
-          className="text-white"
+          className="rounded-full text-white"
         >
           <X size={20} />
         </Button>
@@ -149,13 +153,13 @@ export const QrScannerModal: FC<QrScannerModalProps> = ({
               onClick={() => {
                 setError(null);
               }}
-              className="gap-2"
+              className="gap-2 rounded-full"
             >
               <RefreshCw size={16} /> Reintentar
             </Button>
           </div>
         ) : (
-          <div className="border-primary relative h-72 w-72 overflow-hidden rounded-2xl border-2 shadow-[0_0_20px_rgba(255,105,180,0.5)]">
+          <div className="border-primary relative h-72 w-72 overflow-hidden rounded-3xl border-2 shadow-[0_0_28px_rgba(20,216,163,0.38)]">
             <video
               ref={videoRef}
               playsInline
@@ -166,11 +170,11 @@ export const QrScannerModal: FC<QrScannerModalProps> = ({
 
             {/* Scanning line animation */}
             <div className="pointer-events-none absolute inset-0">
-              <div className="bg-primary h-0.5 w-full animate-pulse shadow-[0_0_8px_#ff69b4]" />
-              <div className="absolute top-2 left-2 h-6 w-6 rounded-tl border-t-2 border-l-2 border-white" />
-              <div className="absolute top-2 right-2 h-6 w-6 rounded-tr border-t-2 border-r-2 border-white" />
-              <div className="absolute bottom-2 left-2 h-6 w-6 rounded-bl border-b-2 border-l-2 border-white" />
-              <div className="absolute right-2 bottom-2 h-6 w-6 rounded-br border-r-2 border-b-2 border-white" />
+              <div className="bg-primary h-0.5 w-full animate-pulse shadow-[0_0_10px_#14d8a3]" />
+              <div className="border-primary absolute top-3 left-3 h-6 w-6 rounded-tl-lg border-t-2 border-l-2" />
+              <div className="border-primary absolute top-3 right-3 h-6 w-6 rounded-tr-lg border-t-2 border-r-2" />
+              <div className="border-primary absolute bottom-3 left-3 h-6 w-6 rounded-bl-lg border-b-2 border-l-2" />
+              <div className="border-primary absolute right-3 bottom-3 h-6 w-6 rounded-br-lg border-r-2 border-b-2" />
             </div>
           </div>
         )}

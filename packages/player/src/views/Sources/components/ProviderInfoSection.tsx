@@ -23,16 +23,25 @@ export const ProviderInfoSection: FC<ProviderInfoSectionProps> = ({
   const providers = useProviders(kind);
 
   return (
-    <div data-testid={`sources-section-${kind}`} className="mb-6 px-2">
-      <h3 className="text-foreground mb-1 flex items-center gap-2 text-sm font-semibold">
-        <Icon size={14} />
-        {t(kind)}
-      </h3>
-      <p className="text-foreground-secondary mb-3 text-sm">
-        {t(`${kind}Description`)}
-      </p>
+    <div
+      data-testid={`sources-section-${kind}`}
+      className="bg-card/85 flex flex-col gap-3 rounded-2xl border border-white/[0.07] p-5"
+    >
+      <div className="flex items-start gap-3">
+        <div className="text-foreground-secondary flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.05]">
+          <Icon size={16} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-heading text-foreground text-base font-bold tracking-tight">
+            {t(kind)}
+          </h3>
+          <p className="text-foreground-secondary mt-0.5 text-xs leading-relaxed sm:text-sm">
+            {t(`${kind}Description`)}
+          </p>
+        </div>
+      </div>
       {providers.length ? (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 pt-1">
           {providers.map((provider) => (
             <ProviderPill
               key={provider.id}

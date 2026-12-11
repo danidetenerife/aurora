@@ -10,7 +10,7 @@ import {
 import { cn } from '../../utils';
 
 const inputVariants = cva(
-  'border-border text-foreground placeholder:text-foreground-secondary w-full px-3 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none',
+  'text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none',
   {
     variants: {
       variant: {
@@ -19,24 +19,24 @@ const inputVariants = cva(
         number: '',
         password: '',
         borderless:
-          'border-b-border !rounded-none rounded-none !border-r-0 !border-l-0 border-t-transparent px-6 outline-none focus-visible:ring-0 focus-visible:ring-offset-0',
+          '!rounded-none rounded-none !border-r-0 !border-l-0 border-t-transparent border-b-white/[0.12] px-4 outline-none focus-visible:ring-0 focus-visible:ring-offset-0',
       },
       tone: {
         primary: 'bg-background-input',
-        secondary: 'bg-background',
+        secondary: 'bg-[#131722]',
       },
       size: {
         sm: 'h-9 text-sm',
-        default: 'h-10',
-        lg: 'h-11 text-lg',
+        default: 'h-10 text-sm',
+        lg: 'h-11 text-base',
       },
       state: {
         normal: '',
         error: 'border-accent-red',
       },
       withAddon: {
-        false: 'rounded-md border-(length:--border-width)',
-        true: 'rounded-l border-0 focus-visible:ring-0 focus-visible:ring-offset-0',
+        false: 'rounded-xl border border-white/[0.09]',
+        true: 'rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0',
       },
     },
     defaultVariants: {
@@ -102,7 +102,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         </label>
       )}
       {endAddon ? (
-        <div className="border-border inline-flex w-full items-stretch overflow-hidden rounded-md border-(length:--border-width) has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-black has-[:focus-visible]:ring-offset-2">
+        <div className="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2">
           <HeadlessInput
             as="input"
             id={inputId}
@@ -126,7 +126,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             )}
             {...rest}
           />
-          <div className="bg-primary border-border flex items-center gap-2 border-l-(length:--border-width) px-3 text-sm">
+          <div className="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm">
             {endAddon}
           </div>
         </div>

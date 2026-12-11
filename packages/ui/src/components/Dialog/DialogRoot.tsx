@@ -49,7 +49,7 @@ export const DialogRoot: FC<DialogRootProps> = ({
               >
                 <DialogPanel
                   className={cn(
-                    'border-border bg-background shadow-shadow relative w-full max-w-md rounded-md border-(length:--border-width) p-6',
+                    'relative w-full max-w-md rounded-3xl border border-white/[0.1] bg-[#10141e]/96 p-6 shadow-[0_24px_64px_rgba(0,0,0,0.72)] backdrop-blur-2xl',
                     className,
                   )}
                 >

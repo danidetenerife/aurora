@@ -25,13 +25,13 @@ export const HistoryRow: FC<HistoryRowProps> = ({
   <div
     data-testid="history-row"
     className={cn(
-      'border-border bg-background-secondary group flex items-center justify-between gap-3 border-b-(length:--border-width) p-2.5 select-none last:border-b-0',
+      'group flex items-center justify-between gap-3 border-b border-white/[0.05] bg-transparent px-3.5 py-2.5 transition-colors duration-150 select-none last:border-b-0 hover:bg-white/[0.045]',
       classes?.root,
       className,
     )}
     {...props}
   >
-    <div className="flex min-w-0 flex-1 items-center gap-2.5">
+    <div className="flex min-w-0 flex-1 items-center gap-3">
       <div className="flex w-8 shrink-0 justify-center">
         {onToggleFavorite && (
           <FavoriteButton
@@ -48,7 +48,7 @@ export const HistoryRow: FC<HistoryRowProps> = ({
       <div
         data-testid="history-row-thumbnail"
         className={cn(
-          'flex h-11 w-11 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-md bg-zinc-900',
+          'bg-background-tertiary flex h-11 w-11 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.07]',
           classes?.thumbnail,
         )}
       >

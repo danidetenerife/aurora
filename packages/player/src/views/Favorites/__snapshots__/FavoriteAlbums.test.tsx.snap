@@ -10,7 +10,7 @@ exports[`FavoriteAlbums view > (Snapshot) renders empty state 1`] = `
     data-testid="favorite-albums-view"
   >
     <h1
-      class="mb-6 flex w-full flex-0 flex-row text-center text-3xl font-bold"
+      class="aurora-hero-heading font-heading mb-5 flex w-full flex-0 flex-row text-left text-3xl font-semibold tracking-tight sm:text-4xl"
       data-testid="title"
     >
       Favorite albums
@@ -27,19 +27,19 @@ exports[`FavoriteAlbums view > (Snapshot) renders empty state 1`] = `
           data-testid="empty-state"
         >
           <div
-            class="text-foreground"
+            class="bg-card/90 text-primary/90 flex size-16 items-center justify-center rounded-2xl border border-white/[0.08] shadow-[0_12px_28px_-12px_rgba(0,0,0,0.65)]"
           >
             <svg
               aria-hidden="true"
               class="lucide lucide-disc3 lucide-disc-3"
               fill="none"
-              height="48"
+              height="34"
               stroke="currentColor"
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="2"
               viewBox="0 0 24 24"
-              width="48"
+              width="34"
               xmlns="http://www.w3.org/2000/svg"
             >
               <circle
@@ -61,15 +61,15 @@ exports[`FavoriteAlbums view > (Snapshot) renders empty state 1`] = `
             </svg>
           </div>
           <div
-            class="flex flex-col gap-1"
+            class="flex max-w-md flex-col gap-1.5"
           >
             <h3
-              class="text-foreground text-lg font-bold"
+              class="font-heading text-foreground text-xl font-semibold tracking-tight"
             >
               No favorite albums yet
             </h3>
             <p
-              class="text-foreground text-sm opacity-60"
+              class="text-foreground-secondary text-sm leading-relaxed"
             >
               Albums you mark as favorites will appear here
             </p>
@@ -91,7 +91,7 @@ exports[`FavoriteAlbums view > (Snapshot) renders with albums 1`] = `
     data-testid="favorite-albums-view"
   >
     <h1
-      class="mb-6 flex w-full flex-0 flex-row text-center text-3xl font-bold"
+      class="aurora-hero-heading font-heading mb-5 flex w-full flex-0 flex-row text-left text-3xl font-semibold tracking-tight sm:text-4xl"
       data-testid="title"
     >
       Favorite albums
@@ -121,7 +121,7 @@ exports[`FavoriteAlbums view > (Snapshot) renders with albums 1`] = `
               >
                 <button
                   aria-label="Remove from favorites"
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                   data-headlessui-state=""
                   data-testid="favorite-album-toggle-button"
                   type="button"
@@ -230,7 +230,7 @@ exports[`FavoriteAlbums view > (Snapshot) renders with albums 1`] = `
               >
                 <button
                   aria-label="Remove from favorites"
-                  class="inline-flex cursor-pointer items-center rounded-md whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground bg-transparent size-8 justify-center"
+                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
                   data-headlessui-state=""
                   data-testid="favorite-album-toggle-button"
                   type="button"

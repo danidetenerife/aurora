@@ -10,7 +10,7 @@ exports[`FavoriteArtists view > (Snapshot) renders empty state 1`] = `
     data-testid="favorite-artists-view"
   >
     <h1
-      class="mb-6 flex w-full flex-0 flex-row text-center text-3xl font-bold"
+      class="aurora-hero-heading font-heading mb-5 flex w-full flex-0 flex-row text-left text-3xl font-semibold tracking-tight sm:text-4xl"
       data-testid="title"
     >
       Favorite artists
@@ -27,19 +27,19 @@ exports[`FavoriteArtists view > (Snapshot) renders empty state 1`] = `
           data-testid="empty-state"
         >
           <div
-            class="text-foreground"
+            class="bg-card/90 text-primary/90 flex size-16 items-center justify-center rounded-2xl border border-white/[0.08] shadow-[0_12px_28px_-12px_rgba(0,0,0,0.65)]"
           >
             <svg
               aria-hidden="true"
               class="lucide lucide-user"
               fill="none"
-              height="48"
+              height="34"
               stroke="currentColor"
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="2"
               viewBox="0 0 24 24"
-              width="48"
+              width="34"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
@@ -53,15 +53,15 @@ exports[`FavoriteArtists view > (Snapshot) renders empty state 1`] = `
             </svg>
           </div>
           <div
-            class="flex flex-col gap-1"
+            class="flex max-w-md flex-col gap-1.5"
           >
             <h3
-              class="text-foreground text-lg font-bold"
+              class="font-heading text-foreground text-xl font-semibold tracking-tight"
             >
               No favorite artists yet
             </h3>
             <p
-              class="text-foreground text-sm opacity-60"
+              class="text-foreground-secondary text-sm leading-relaxed"
             >
               Artists you mark as favorites will appear here
             </p>
@@ -83,7 +83,7 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
     data-testid="favorite-artists-view"
   >
     <h1
-      class="mb-6 flex w-full flex-0 flex-row text-center text-3xl font-bold"
+      class="aurora-hero-heading font-heading mb-5 flex w-full flex-0 flex-row text-left text-3xl font-semibold tracking-tight sm:text-4xl"
       data-testid="title"
     >
       Favorite artists
@@ -96,16 +96,25 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
         style="scrollbar-width: none;"
       >
         <div
-          class="relative flex h-full min-h-0 w-full flex-col gap-2"
+          class="relative flex h-full min-h-0 w-full flex-col gap-4"
         >
           <div
-            class="flex shrink-0 items-center justify-between"
+            class="flex shrink-0 items-center justify-between rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 py-2.5"
           >
-            <span
-              class="text-sm font-semibold"
+            <div
+              class="flex items-center gap-2.5"
             >
-              Favorite artists
-            </span>
+              <span
+                class="text-foreground text-sm font-semibold"
+              >
+                Favorite artists
+              </span>
+              <span
+                class="text-foreground-secondary rounded-full border border-white/[0.08] bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium tabular-nums"
+              >
+                2
+              </span>
+            </div>
             <button
               aria-label="Clear all"
               class="text-accent-red hover:bg-accent-red/15 focus-visible:outline-accent-red pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2"
@@ -116,13 +125,13 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
                 aria-hidden="true"
                 class="lucide lucide-trash2 lucide-trash-2"
                 fill="none"
-                height="17"
+                height="16"
                 stroke="currentColor"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
                 viewBox="0 0 24 24"
-                width="17"
+                width="16"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
@@ -148,10 +157,10 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
             role="grid"
           >
             <div
-              class="group relative w-42"
+              class="group relative w-full max-w-[12.25rem]"
             >
               <button
-                class="group focus-visible:outline-primary relative flex max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] border-border/60 bg-background-secondary hover:bg-background-tertiary w-full"
+                class="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] w-full [&_img]:rounded-full [&>div:first-child]:rounded-full"
                 data-testid="card"
                 type="button"
               >
@@ -227,11 +236,16 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
                   >
                     Artist artist-1
                   </div>
+                  <div
+                    class="text-foreground-secondary mt-1 line-clamp-1 text-xs leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal"
+                  >
+                    Artista
+                  </div>
                 </div>
               </button>
               <button
                 aria-label="Eliminar de favoritos"
-                class="hover:bg-accent-red absolute top-3.5 right-3.5 z-20 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white opacity-0 shadow-md backdrop-blur-md transition-all group-hover:opacity-100 hover:scale-110 focus-visible:opacity-100 active:scale-95"
+                class="hover:bg-accent-red absolute top-3.5 right-3.5 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/70 text-white opacity-0 shadow-md backdrop-blur-md transition-all group-hover:opacity-100 hover:scale-105 focus-visible:opacity-100 active:scale-95"
                 title="Eliminar de favoritos"
                 type="button"
               >
@@ -239,13 +253,13 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
                   aria-hidden="true"
                   class="lucide lucide-trash2 lucide-trash-2"
                   fill="none"
-                  height="13"
+                  height="14"
                   stroke="currentColor"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   stroke-width="2"
                   viewBox="0 0 24 24"
-                  width="13"
+                  width="14"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
@@ -267,10 +281,10 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
               </button>
             </div>
             <div
-              class="group relative w-42"
+              class="group relative w-full max-w-[12.25rem]"
             >
               <button
-                class="group focus-visible:outline-primary relative flex max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] border-border/60 bg-background-secondary hover:bg-background-tertiary w-full"
+                class="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] w-full [&_img]:rounded-full [&>div:first-child]:rounded-full"
                 data-testid="card"
                 type="button"
               >
@@ -346,11 +360,16 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
                   >
                     Artist artist-2
                   </div>
+                  <div
+                    class="text-foreground-secondary mt-1 line-clamp-1 text-xs leading-tight break-normal [overflow-wrap:anywhere] whitespace-normal"
+                  >
+                    Artista
+                  </div>
                 </div>
               </button>
               <button
                 aria-label="Eliminar de favoritos"
-                class="hover:bg-accent-red absolute top-3.5 right-3.5 z-20 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white opacity-0 shadow-md backdrop-blur-md transition-all group-hover:opacity-100 hover:scale-110 focus-visible:opacity-100 active:scale-95"
+                class="hover:bg-accent-red absolute top-3.5 right-3.5 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/70 text-white opacity-0 shadow-md backdrop-blur-md transition-all group-hover:opacity-100 hover:scale-105 focus-visible:opacity-100 active:scale-95"
                 title="Eliminar de favoritos"
                 type="button"
               >
@@ -358,13 +377,13 @@ exports[`FavoriteArtists view > (Snapshot) renders with artists 1`] = `
                   aria-hidden="true"
                   class="lucide lucide-trash2 lucide-trash-2"
                   fill="none"
-                  height="13"
+                  height="14"
                   stroke="currentColor"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   stroke-width="2"
                   viewBox="0 0 24 24"
-                  width="13"
+                  width="14"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path

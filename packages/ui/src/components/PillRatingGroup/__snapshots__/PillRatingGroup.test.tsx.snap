@@ -3,7 +3,7 @@
 exports[`PillRatingGroup > (Snapshot) renders default unfavorited and undisliked state 1`] = `
 <div>
   <div
-    class="border-border bg-card inline-flex items-center rounded-full border-(length:--border-width) transition-colors h-8"
+    class="bg-card/90 inline-flex items-center rounded-full border border-white/[0.08] transition-colors h-8"
     data-testid="pill-rating-group"
   >
     <button
@@ -69,7 +69,7 @@ exports[`PillRatingGroup > (Snapshot) renders default unfavorited and undisliked
 exports[`PillRatingGroup > (Snapshot) renders favorited state 1`] = `
 <div>
   <div
-    class="border-border bg-card inline-flex items-center rounded-full border-(length:--border-width) transition-colors h-7"
+    class="bg-card/90 inline-flex items-center rounded-full border border-white/[0.08] transition-colors h-7"
     data-testid="pill-rating-group"
   >
     <button

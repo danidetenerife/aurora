@@ -21,7 +21,7 @@ exports[`PlayerShell > matches snapshot with complete layout 1`] = `
           class="mb-3 flex flex-row items-center gap-2 justify-between px-1"
         >
           <button
-            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.12] size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-left"
             type="button"
@@ -72,7 +72,7 @@ exports[`PlayerShell > matches snapshot with complete layout 1`] = `
           class="mb-3 flex flex-row items-center gap-2 justify-between px-1"
         >
           <button
-            class="inline-flex cursor-pointer items-center whitespace-nowrap transition-all outline-none disabled:cursor-not-allowed disabled:opacity-50 border-current size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-white/[0.12] size-10 justify-center text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 shrink-0 rounded-xl border-0 bg-transparent p-0 shadow-none"
             data-headlessui-state=""
             data-testid="sidebar-toggle-right"
             type="button"

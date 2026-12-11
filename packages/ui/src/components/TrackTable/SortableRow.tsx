@@ -70,13 +70,12 @@ export function SortableRow<T extends Track = Track>({
         }
       }}
       className={cn(
-        'border-border bg-background-secondary group active:bg-background-tertiary cursor-pointer border-b-(length:--border-width) select-none',
+        'group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]',
         {
           '': !isDragging,
           'z-50': isDragging,
           'cursor-grab': isReorderable,
-          'border-l-accent-green bg-accent-green/10 border-l-4 font-bold':
-            isCurrent,
+          'bg-primary/12 text-primary font-semibold': isCurrent,
         },
       )}
       {...attributes}

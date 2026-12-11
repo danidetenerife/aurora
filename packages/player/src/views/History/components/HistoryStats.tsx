@@ -48,14 +48,14 @@ const HistoryStatsBody: FC<HistoryStatsBodyProps> = ({ firstPlayAt }) => {
 
   return (
     <>
-      <div className="flex items-center justify-end gap-3">
+      <div className="bg-card/70 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.07] px-4 py-3">
         <span
           data-testid="history-stats-range-dates"
-          className="text-foreground-secondary text-sm"
+          className="text-foreground-secondary text-sm font-medium"
         >
           {rangeDates}
         </span>
-        <div data-testid="history-stats-range" className="w-44">
+        <div data-testid="history-stats-range" className="w-48">
           <Select
             options={RANGE_PRESET_IDS.map((id) => ({
               id,
@@ -70,8 +70,13 @@ const HistoryStatsBody: FC<HistoryStatsBodyProps> = ({ firstPlayAt }) => {
       {hourlyValues &&
         (hasListening ? (
           <div className="flex flex-col items-stretch gap-4 @3xl:flex-row">
-            <Box variant="tertiary" className="w-auto flex-col gap-3">
-              <h3 className="font-heading text-xl">{t('stats.hourOfDay')}</h3>
+            <Box
+              variant="tertiary"
+              className="bg-card/85 w-auto flex-col gap-3 rounded-2xl border border-white/[0.07] p-5"
+            >
+              <h3 className="font-heading text-lg font-bold tracking-tight">
+                {t('stats.hourOfDay')}
+              </h3>
               <ListeningClock
                 values={hourlyValues}
                 labels={{
@@ -83,8 +88,13 @@ const HistoryStatsBody: FC<HistoryStatsBodyProps> = ({ firstPlayAt }) => {
               />
             </Box>
             {dayOfWeekValues && (
-              <Box variant="tertiary" className="min-w-0 flex-1 flex-col gap-3">
-                <h3 className="font-heading text-xl">{t('stats.dayOfWeek')}</h3>
+              <Box
+                variant="tertiary"
+                className="bg-card/85 min-w-0 flex-1 flex-col gap-3 rounded-2xl border border-white/[0.07] p-5"
+              >
+                <h3 className="font-heading text-lg font-bold tracking-tight">
+                  {t('stats.dayOfWeek')}
+                </h3>
                 <div className="min-h-0 flex-1">
                   <DayOfWeekChart
                     values={dayOfWeekValues}
@@ -108,7 +118,7 @@ export const HistoryStats: FC = () => {
   return (
     <ScrollableArea
       data-testid="history-stats"
-      viewportClassName="@container flex flex-col gap-4 p-4"
+      viewportClassName="@container flex flex-col gap-5 px-4 pt-3 pb-8 md:px-6"
     >
       {!isPending &&
         (firstPlayAt ? (
