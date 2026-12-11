@@ -12,6 +12,7 @@ async function openWhatsNewTab(component: RenderResult) {
   await user.click(
     await component.findByRole('button', { name: "What's New" }),
   );
+  await screen.findByRole('heading', { level: 1, name: "What's New" });
 }
 
 function entryAccessor(entryElement: HTMLElement) {

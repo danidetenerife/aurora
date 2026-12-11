@@ -42,6 +42,7 @@ vi.mock('@tauri-apps/api/path', () => ({
 }));
 
 vi.mock('esbuild-wasm', () => ({
+  version: '0.28.0',
   initialize: () => Promise.resolve(),
   build: () =>
     Promise.resolve({

@@ -22,7 +22,11 @@
 import { dirname, extname, isAbsolute, resolve } from '@tauri-apps/api/path';
 import { readTextFile } from '@tauri-apps/plugin-fs';
 import type * as EsbuildTypes from 'esbuild-wasm';
-import wasmUrl from 'esbuild-wasm/esbuild.wasm?url';
+
+const DEFAULT_ESBUILD_WASM_VERSION = '0.28.0';
+
+const getEsbuildWasmUrl = (version?: string): string =>
+  `https://cdn.jsdelivr.net/npm/esbuild-wasm@${version || DEFAULT_ESBUILD_WASM_VERSION}/esbuild.wasm`;
 
 type EsbuildModule = typeof EsbuildTypes & { stop?: () => void };
 
@@ -115,7 +119,15 @@ async function ensureInit() {
       if (!es.mod) {
         es.mod = await import('esbuild-wasm');
       }
-      await es.mod.initialize({ wasmURL: wasmUrl, worker: false });
+      const esbuildVersion =
+        Object.prototype.hasOwnProperty.call(es.mod, 'version') &&
+        typeof es.mod.version === 'string'
+          ? es.mod.version
+          : DEFAULT_ESBUILD_WASM_VERSION;
+      await es.mod.initialize({
+        wasmURL: getEsbuildWasmUrl(esbuildVersion),
+        worker: false,
+      });
       es.initialized = true;
     })();
   }

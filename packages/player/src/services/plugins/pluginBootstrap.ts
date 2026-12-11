@@ -11,7 +11,6 @@ import { isTauriEnvironment } from '../universalStore';
 import { createPluginAPI } from './createPluginAPI';
 import { checkAndUpdatePlugins } from './pluginAutoUpdate';
 import { getPluginsDir } from './pluginDir';
-import { PluginLoader } from './PluginLoader';
 import {
   getRegistryEntry,
   listRegistryEntries,
@@ -213,6 +212,7 @@ export const hydratePluginsFromRegistry = async (options?: {
     }
     const pluginLoadStartTime = Date.now();
     try {
+      const { PluginLoader } = await import('./PluginLoader');
       const loader = new PluginLoader(entry.path);
       const metadata = await loader.loadMetadata();
       const api = createPluginAPI(metadata.id, metadata.displayName);

@@ -84,6 +84,12 @@
   </requires>
 
   <releases>
+    <release version="1.48.83" date="2026-12-11">
+      <description>
+        <p>Release 1.48.83: Optimización integral de peso, rendimiento y arquitectura en escritorio, móvil y Google TV: (1) Eliminado esbuild.wasm (13.3 MB) del paquete estático con carga bajo demanda solo al compilar plugins TypeScript, reduciendo el bundle web un 78% (17.9 MB a 3.9 MB), el chunk inicial JS un 60%, i18n con carga diferida de idiomas, fuentes solo .woff2, logos PNG optimizados y arranque en paralelo de stores; (2) migración completa del servidor de sincronización P2P a Rust nativo con Axum dentro del binario de escritorio (eliminando el proceso externo node.exe y la dependencia de Node.js) junto al perfil release optimizado con LTO/strip, reduciendo aurora-music-player.exe de 28.7 MB a ~10.9 MB; (3) compilación del APK Android en modo release con R8 (minifyEnabled y shrinkResources) y firma compatible para actualización directa, reduciendo el APK de 12.4 MB a ~3.8 MB; (4) corregido el 404 en el arranque al omitir la consulta al registro de plugins cuando no hay plugins de tienda instalados y actualizados snapshots y avisos de compilación.</p>
+      </description>
+    </release>
+
     <release version="1.48.82" date="2026-11-28">
       <description>
         <p>Release 1.48.82: Álbumes favoritos en móvil y mejoras de recomendación, anti-repetición y lista negra persistente: (1) En móvil se añaden pestañas en Favoritos (Canciones, Álbumes y Artistas) desde la barra inferior, acceso directo a Álbumes favoritos desde el menú de Perfil, vista táctil para explorar álbumes preferidos y opción para añadir o quitar el álbum de favoritos desde el menú contextual de canciones; (2) se serializan las escrituras de canciones y artistas bloqueados con firmas canónicas en móvil, escritorio y control multimedia, se eliminan de la cola todas las canciones del artista bloqueado y se filtran en las tarjetas del Panel; (3) se reequilibra el aprendizaje hacia escuchas recientes sin contar pausas o paradas como saltos, se amplía el enfriamiento anti-repetición a 24h, se rotan artistas, semillas y canciones en 'Recomendado para ti' y reproducción automática, y el modo aleatorio recorre la cola completa antes de repetir.</p>

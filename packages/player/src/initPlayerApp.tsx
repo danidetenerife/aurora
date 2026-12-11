@@ -76,13 +76,15 @@ export const initPlayerApp = async (
       initLogStream();
     }
 
-    await initializeSettingsStore();
-    await initializeShortcutsStore();
-    await initializeQueueStore();
+    await Promise.all([
+      initializeSettingsStore(),
+      initializeShortcutsStore(),
+      initializeQueueStore(),
+      initializeFavoritesStore(),
+      initializePlaylistStore(),
+      initializeProvidersStore(),
+    ]);
     personalizationEngine.start();
-    await initializeFavoritesStore();
-    await initializePlaylistStore();
-    await initializeProvidersStore();
     await registerBuiltInCoreSettings();
     personalizationEngine.notify('local');
     await initDiscoveryService();

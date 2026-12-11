@@ -7,7 +7,7 @@ import {
   SparklesIcon,
   X,
 } from 'lucide-react';
-import { FC } from 'react';
+import { FC, lazy, Suspense } from 'react';
 
 import { useTranslation } from '@aurora/i18n';
 import { SettingsPanel } from '@aurora/ui';
@@ -17,13 +17,24 @@ import {
   useSettingsModalStore,
   type SettingsTab,
 } from '../stores/settingsModalStore';
-import { Logs } from '../views/Logs/Logs';
 import { Plugins } from '../views/Plugins/Plugins';
 import { Settings } from '../views/Settings/Settings';
-import { SyncSettingsView } from '../views/Sync/SyncSettingsView';
-import { WhatsNew } from '../views/WhatsNew/WhatsNew';
 import { SocialLinks } from './SocialLinks';
 import { VersionString } from './VersionString';
+
+const LazyLogs = lazy(() =>
+  import('../views/Logs/Logs').then((mod) => ({ default: mod.Logs })),
+);
+const LazySyncSettingsView = lazy(() =>
+  import('../views/Sync/SyncSettingsView').then((mod) => ({
+    default: mod.SyncSettingsView,
+  })),
+);
+const LazyWhatsNew = lazy(() =>
+  import('../views/WhatsNew/WhatsNew').then((mod) => ({
+    default: mod.WhatsNew,
+  })),
+);
 
 const SETTINGS_TABS = [
   {
@@ -36,7 +47,11 @@ const SETTINGS_TABS = [
     id: 'sync' as SettingsTab,
     icon: <LaptopIcon />,
     label: 'Sync',
-    content: () => <SyncSettingsView />,
+    content: () => (
+      <Suspense fallback={null}>
+        <LazySyncSettingsView />
+      </Suspense>
+    ),
   },
   {
     id: 'plugins' as SettingsTab,
@@ -48,13 +63,21 @@ const SETTINGS_TABS = [
     id: 'logs' as SettingsTab,
     icon: <ScrollTextIcon />,
     label: 'Logs',
-    content: () => <Logs />,
+    content: () => (
+      <Suspense fallback={null}>
+        <LazyLogs />
+      </Suspense>
+    ),
   },
   {
     id: 'whats-new' as SettingsTab,
     icon: <SparklesIcon />,
     label: "What's New",
-    content: () => <WhatsNew />,
+    content: () => (
+      <Suspense fallback={null}>
+        <LazyWhatsNew />
+      </Suspense>
+    ),
   },
 ];
 

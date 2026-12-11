@@ -10,7 +10,6 @@ import {
   installPluginToManagedDir,
   removeManagedPluginInstall,
 } from '../services/plugins/pluginDir';
-import { PluginLoader } from '../services/plugins/PluginLoader';
 import {
   getRegistryEntry,
   PluginInstallationMethod,
@@ -73,6 +72,7 @@ const loadPluginData = async (
   version: string,
   api: AuroraPluginAPI,
 ): Promise<LoadedPluginData> => {
+  const { PluginLoader } = await import('../services/plugins/PluginLoader');
   const loader = new PluginLoader(sourcePath);
   const metadata = await loader.loadMetadata();
 
@@ -103,6 +103,7 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
   loadPluginFromPath: async (path: string) => {
     Logger.plugins.info(`Loading plugin from path: ${path}`);
     try {
+      const { PluginLoader } = await import('../services/plugins/PluginLoader');
       const loader = new PluginLoader(path);
       const metadata = await loader.loadMetadata();
       const id = metadata.id;
@@ -311,6 +312,7 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
 
       await get().cleanupPluginInstance(id);
 
+      const { PluginLoader } = await import('../services/plugins/PluginLoader');
       const loader = new PluginLoader(originalPath);
       const metadata = await loader.loadMetadata();
       const newVersion = metadata.version;

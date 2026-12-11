@@ -284,4 +284,26 @@ describe('checkAndUpdatePlugins', () => {
     );
     expect(plugins.getPlugin('disabled-plugin')?.enabled).toBe(false);
   });
+
+  it('skips fetching registry when no store plugins are installed', async () => {
+    useSettingsStore.getState().setValue('core.plugins.autoUpdate', true);
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+
+    await checkAndUpdatePlugins();
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('logs a warning instead of throwing when registry fetch fails', async () => {
+    useSettingsStore.getState().setValue('core.plugins.autoUpdate', true);
+    await seedPlugin({ id: 'unreachable-test' });
+
+    FetchMock.getError('plugin-registry', 404, 'Not Found');
+
+    await expect(checkAndUpdatePlugins()).resolves.toBeUndefined();
+    expect(logWarn).toHaveBeenCalledWith(
+      expect.stringContaining('Failed to fetch plugin registry'),
+    );
+  });
 });

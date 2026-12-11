@@ -24,7 +24,20 @@ export const checkAndUpdatePlugins = async (): Promise<void> => {
     (entry) => entry.installationMethod === 'store',
   );
 
-  const marketplacePlugins = await pluginMarketplaceApi.getPlugins();
+  if (storeEntries.length === 0) {
+    Logger.plugins.debug('No store plugins installed, skipping update check');
+    return;
+  }
+
+  let marketplacePlugins;
+  try {
+    marketplacePlugins = await pluginMarketplaceApi.getPlugins();
+  } catch (error) {
+    Logger.plugins.warn(
+      `Failed to fetch plugin registry for updates: ${errorMessage(error)}`,
+    );
+    return;
+  }
 
   for (const entry of storeEntries) {
     const remote = marketplacePlugins.find((plugin) => plugin.id === entry.id);

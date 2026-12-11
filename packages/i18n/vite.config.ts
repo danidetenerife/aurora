@@ -7,8 +7,8 @@ export default defineConfig({
     lib: {
       entry: 'src/index.ts',
       name: 'i18n',
-      fileName: (format) => (format === 'es' ? 'index.mjs' : 'index.cjs'),
-      formats: ['es', 'cjs'],
+      fileName: () => 'index.mjs',
+      formats: ['es'],
     },
     sourcemap: true,
     outDir: 'dist',

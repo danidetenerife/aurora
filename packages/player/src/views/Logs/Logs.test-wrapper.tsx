@@ -14,6 +14,7 @@ export const LogsWrapper = {
         name: 'Logs',
       }),
     );
+    await screen.findByRole('textbox', { name: /search logs/i });
     return component;
   },
 

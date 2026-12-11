@@ -3,6 +3,9 @@
   "version": "0.0.10",
   "description": "Shared UI component library for Aurora",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./src/index.ts",
   "module": "./src/index.ts",
   "types": "./dist/index.d.ts",

@@ -10,11 +10,9 @@ import type {
   PluginManifest,
   PluginMetadata,
 } from '@aurora/plugin-sdk';
-import * as auroraUI from '@aurora/ui';
 
 import { errorMessage } from '../../utils/errorMessage';
 import { Logger } from '../logger';
-import { compilePlugin } from './pluginCompiler';
 import { safeParsePluginManifest } from './pluginManifest';
 
 export class PluginLoader {
@@ -100,31 +98,41 @@ export class PluginLoader {
   }
 
   private async readPluginCode(entryPath: string): Promise<string> {
-    Logger.plugins.debug(`Compiling plugin from ${entryPath}`);
-    const compiled = await compilePlugin(entryPath);
-    if (compiled != null) {
-      Logger.plugins.debug(
-        `Plugin compiled successfully (${compiled.length} chars)`,
-      );
-      this.pluginCode = compiled;
-      return compiled;
+    if (entryPath.endsWith('.ts') || entryPath.endsWith('.tsx')) {
+      Logger.plugins.debug(`Compiling plugin from ${entryPath}`);
+      const { compilePlugin } = await import('./pluginCompiler');
+      const compiled = await compilePlugin(entryPath);
+      if (compiled != null) {
+        Logger.plugins.debug(
+          `Plugin compiled successfully (${compiled.length} chars)`,
+        );
+        this.pluginCode = compiled;
+        return compiled;
+      }
     }
     Logger.plugins.debug(`Reading pre-compiled plugin code from ${entryPath}`);
     this.pluginCode = await readTextFile(entryPath);
     return this.pluginCode;
   }
 
-  private evaluatePlugin(code: string): AuroraPlugin {
+  private async evaluatePlugin(code: string): Promise<AuroraPlugin> {
     Logger.plugins.debug('Evaluating plugin code');
     const exports = {} as Record<string, unknown>;
     const module = { exports } as { exports: unknown };
+    const needsUiModule =
+      code.includes('@aurora/ui') || code.includes('@auroraplayer/ui');
+    const auroraUI = needsUiModule ? await import('@aurora/ui') : undefined;
     const ALLOWED_MODULES: Record<string, unknown> = {
       '@aurora/plugin-sdk': { AuroraPluginAPI },
-      '@aurora/ui': auroraUI,
+      ...(auroraUI
+        ? {
+            '@aurora/ui': auroraUI,
+            '@auroraplayer/ui': auroraUI,
+          }
+        : {}),
       '@auroraplayer/plugin-sdk': {
         AuroraPluginAPI,
       },
-      '@auroraplayer/ui': auroraUI,
       react: React,
       'react/jsx-runtime': jsxRuntime,
     };
@@ -168,7 +176,7 @@ export class PluginLoader {
     const metadata = this.buildMetadata(manifest);
     this.entryPath = await this.resolveEntryPath(manifest);
     const code = await this.readPluginCode(this.entryPath);
-    const instance = this.evaluatePlugin(code);
+    const instance = await this.evaluatePlugin(code);
     if (instance.onLoad && api) {
       Logger.plugins.debug(`Calling onLoad for ${metadata.id}`);
       await instance.onLoad(api);

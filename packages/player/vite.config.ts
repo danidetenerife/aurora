@@ -18,7 +18,7 @@ const commitHash = (() => {
   }
 })();
 
-export default defineConfig(() => ({
+export default defineConfig(({ command }) => ({
   resolve: {
     alias: [
       {
@@ -31,9 +31,9 @@ export default defineConfig(() => ({
     __COMMIT_HASH__: JSON.stringify(commitHash),
   },
   plugins: [
-    devtools(),
+    ...(command === 'serve' ? [devtools()] : []),
+    tanstackRouter({ autoCodeSplitting: command === 'build' }),
     react(),
-    tanstackRouter(),
     tailwindcss(),
     svgr(),
     codecovVitePlugin({
@@ -42,6 +42,44 @@ export default defineConfig(() => ({
       uploadToken: process.env.CODECOV_TOKEN,
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => {
+          if (!id.includes('node_modules')) {
+            return undefined;
+          }
+          if (
+            id.includes('recharts') ||
+            id.includes('d3-') ||
+            id.includes('react-activity-calendar')
+          ) {
+            return 'vendor-charts';
+          }
+          if (id.includes('motion') || id.includes('framer-motion')) {
+            return 'vendor-motion';
+          }
+          if (id.includes('@tanstack')) {
+            return 'vendor-tanstack';
+          }
+          if (id.includes('lucide-react') || id.includes('react-icons')) {
+            return 'vendor-icons';
+          }
+          if (
+            id.includes('react-dom') ||
+            id.includes('node_modules/react/') ||
+            id.includes('scheduler')
+          ) {
+            return 'vendor-react';
+          }
+          if (id.includes('luxon') || id.includes('zod')) {
+            return 'vendor-utils';
+          }
+          return undefined;
+        },
+      },
+    },
+  },
   clearScreen: false,
   server: {
     host: process.env.VITE_HOST ?? 'localhost',

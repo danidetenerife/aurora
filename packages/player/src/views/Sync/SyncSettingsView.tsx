@@ -12,15 +12,20 @@ import {
   Wifi,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { Badge, Button, Input, Toggle } from '@aurora/ui';
 
-import { QrScannerModal } from '../../components/QrScannerModal';
 import { p2pSyncService } from '../../services/p2pSyncService';
 import type { SyncProviderType } from '../../services/sync/types';
 import { isTauriEnvironment } from '../../services/universalStore';
+
+const LazyQrScannerModal = lazy(() =>
+  import('../../components/QrScannerModal').then((mod) => ({
+    default: mod.QrScannerModal,
+  })),
+);
 
 type SyncTab = 'webdav' | 'gist' | 'lan' | 'backup';
 
@@ -723,11 +728,15 @@ export const SyncSettingsView: FC = () => {
       )}
 
       {/* QR Scanner Modal for mobile camera */}
-      <QrScannerModal
-        isOpen={isScannerOpen}
-        onClose={() => setIsScannerOpen(false)}
-        onScan={(scanned) => void handleScanSuccess(scanned)}
-      />
+      {isScannerOpen && (
+        <Suspense fallback={null}>
+          <LazyQrScannerModal
+            isOpen={isScannerOpen}
+            onClose={() => setIsScannerOpen(false)}
+            onScan={(scanned) => void handleScanSuccess(scanned)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

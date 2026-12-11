@@ -159,10 +159,11 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <link rel="preconnect" href="https://umami.gumblert.tech" />
     <script
+      is:inline
       async
       defer
       data-website-id="bf3358dd-b55b-4740-91c4-ccb76c786c76"

@@ -12,7 +12,7 @@ import {
   UserIcon,
   X,
 } from 'lucide-react';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 
 import { useTranslation } from '@aurora/i18n';
 import {
@@ -39,7 +39,6 @@ import { MobileNotificationsSheet } from '../components/MobileNotificationsSheet
 import { MobileTrackContextMenuSheet } from '../components/MobileTrackContextMenuSheet';
 import { SoundProvider } from '../components/SoundProvider';
 import { StreamResolver } from '../components/StreamResolver';
-import { TvShell } from '../components/TvShell';
 import { isGoogleTVEnvironment } from '../services/tvDetection';
 import {
   isCapacitorEnvironment,
@@ -57,6 +56,10 @@ import '../styles/workspace.css';
 import '../styles/mobile-dashboard.css';
 
 const MOBILE_UPDATE_INTERVAL_MS = 60 * 60 * 1000;
+
+const LazyTvShell = lazy(() =>
+  import('../components/TvShell').then((mod) => ({ default: mod.TvShell })),
+);
 
 const DesktopMobileRootComponent = () => {
   const { t } = useTranslation('navigation');
@@ -286,7 +289,11 @@ const DesktopMobileRootComponent = () => {
 
 const RootComponent = () => {
   if (isGoogleTVEnvironment()) {
-    return <TvShell />;
+    return (
+      <Suspense fallback={null}>
+        <LazyTvShell />
+      </Suspense>
+    );
   }
   return <DesktopMobileRootComponent />;
 };
