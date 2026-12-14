@@ -70,7 +70,7 @@ export const Tooltip: FC<TooltipProps> = ({
             role="tooltip"
             style={floatingStyles}
             className={cn(
-              'text-foreground pointer-events-none z-50 rounded-xl border border-white/[0.1] bg-[#131825]/96 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shadow-[0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-xl',
+              'text-foreground bg-background-input border-border pointer-events-none z-50 rounded-lg border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shadow-md',
               className,
             )}
           >

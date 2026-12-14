@@ -123,8 +123,7 @@ export const QrScannerModal: FC<QrScannerModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-black/95 text-white">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#10131B]/90 p-4 backdrop-blur-xl">
+      <div className="border-border bg-background-secondary flex items-center justify-between border-b p-4">
         <div className="flex items-center gap-2.5">
           <div className="bg-primary/15 text-primary flex size-8 items-center justify-center rounded-xl">
             <Camera className="size-4" />
@@ -159,7 +158,7 @@ export const QrScannerModal: FC<QrScannerModalProps> = ({
             </Button>
           </div>
         ) : (
-          <div className="border-primary relative h-72 w-72 overflow-hidden rounded-3xl border-2 shadow-[0_0_28px_rgba(20,216,163,0.38)]">
+          <div className="border-primary relative h-72 w-72 overflow-hidden rounded-2xl border-2">
             <video
               ref={videoRef}
               playsInline
@@ -168,9 +167,8 @@ export const QrScannerModal: FC<QrScannerModalProps> = ({
             />
             <canvas ref={canvasRef} className="hidden" />
 
-            {/* Scanning line animation */}
             <div className="pointer-events-none absolute inset-0">
-              <div className="bg-primary h-0.5 w-full animate-pulse shadow-[0_0_10px_#14d8a3]" />
+              <div className="bg-primary h-0.5 w-full animate-pulse" />
               <div className="border-primary absolute top-3 left-3 h-6 w-6 rounded-tl-lg border-t-2 border-l-2" />
               <div className="border-primary absolute top-3 right-3 h-6 w-6 rounded-tr-lg border-t-2 border-r-2" />
               <div className="border-primary absolute bottom-3 left-3 h-6 w-6 rounded-bl-lg border-b-2 border-l-2" />

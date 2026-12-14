@@ -48,7 +48,7 @@ export const ConnectedMobileNav: FC = () => {
   ];
 
   return (
-    <nav className="aurora-mobile-nav bg-background-secondary border-border z-50 flex shrink-0 items-center justify-around border-t-(length:--border-width) select-none md:hidden">
+    <nav className="aurora-mobile-nav bg-background border-border z-50 flex shrink-0 items-center justify-around border-t select-none md:hidden">
       {navItems.map((item) => (
         <Link
           key={item.to}
@@ -60,14 +60,14 @@ export const ConnectedMobileNav: FC = () => {
           }}
           aria-current={item.isActive ? 'page' : undefined}
           className={cn(
-            'flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-all',
+            'flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-colors',
             item.isActive
-              ? 'text-primary scale-105 font-bold'
-              : 'text-foreground-secondary hover:text-foreground active:scale-95',
+              ? 'text-foreground font-semibold'
+              : 'text-foreground-secondary hover:text-foreground',
           )}
         >
           {item.icon}
-          <span className="text-center text-[11px] leading-tight whitespace-nowrap sm:text-xs">
+          <span className="text-center text-xs leading-tight whitespace-nowrap">
             {item.label}
           </span>
         </Link>
@@ -76,24 +76,24 @@ export const ConnectedMobileNav: FC = () => {
       <button
         onClick={toggleRightSidebar}
         className={cn(
-          'flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-colors active:scale-95',
+          'flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-colors',
           isQueueOpen
-            ? 'text-primary font-semibold'
+            ? 'text-foreground font-semibold'
             : 'text-foreground-secondary hover:text-foreground',
         )}
       >
         <ListOrdered className="size-6" />
-        <span className="text-center text-[11px] leading-tight whitespace-nowrap sm:text-xs">
+        <span className="text-center text-xs leading-tight whitespace-nowrap">
           Cola
         </span>
       </button>
 
       <button
         onClick={() => openSettings()}
-        className="text-foreground-secondary hover:text-foreground flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-all active:scale-95"
+        className="text-foreground-secondary hover:text-foreground flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl py-1 font-medium transition-colors"
       >
         <SettingsIcon className="size-6" />
-        <span className="text-center text-[11px] leading-tight whitespace-nowrap sm:text-xs">
+        <span className="text-center text-xs leading-tight whitespace-nowrap">
           Ajustes
         </span>
       </button>

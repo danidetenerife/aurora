@@ -43,19 +43,12 @@ const MobileMiniPlayer: FC = () => {
 
   return (
     <div
-      className="mobile-mini-player bg-background-secondary border-border flex w-full shrink-0 cursor-pointer flex-col border-t select-none"
+      className="mobile-mini-player bg-background-tertiary mx-2 mb-1.5 flex shrink-0 cursor-pointer flex-col overflow-hidden rounded-xl select-none"
       onClick={() => useMobilePlayerStore.getState().openExpanded()}
       data-testid="mobile-mini-player"
     >
-      <div className="bg-border/40 h-[2px] w-full overflow-hidden">
-        <div
-          className="bg-primary h-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: `scaleX(${progressPercent / 100})` }}
-        />
-      </div>
-
-      <div className="flex min-h-14 w-full items-center justify-between gap-3 px-3 py-2">
-        <div className="border-border bg-card size-10 shrink-0 overflow-hidden rounded-lg border">
+      <div className="flex min-h-14 w-full items-center justify-between gap-3 px-2.5 py-2">
+        <div className="bg-background-input size-10 shrink-0 overflow-hidden rounded-lg">
           {artwork?.url && brokenUrl !== artwork.url ? (
             <img
               src={artwork.url}
@@ -65,48 +58,55 @@ const MobileMiniPlayer: FC = () => {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="bg-card text-foreground-secondary flex h-full w-full items-center justify-center">
+            <div className="bg-background-input text-foreground-secondary flex h-full w-full items-center justify-center">
               <Disc className="size-5" />
             </div>
           )}
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col justify-center">
-          <span className="text-foreground text-sm leading-tight font-semibold break-words">
+          <span className="text-foreground truncate text-sm leading-tight font-semibold">
             {title}
           </span>
-          <span className="text-foreground-secondary mt-0.5 text-xs leading-tight break-words">
+          <span className="text-foreground-secondary mt-0.5 truncate text-xs leading-tight">
             {artist}
           </span>
         </div>
 
         <div
-          className="flex shrink-0 items-center gap-1"
+          className="flex shrink-0 items-center"
           onClick={(event) => event.stopPropagation()}
         >
           <button
             type="button"
             onClick={playbackManager.toggle}
-            className="text-foreground hover:text-primary cursor-pointer p-2 transition-transform active:scale-95"
+            className="text-foreground hover:text-primary flex size-11 cursor-pointer items-center justify-center rounded-full transition-transform active:scale-95"
             aria-label={status === 'playing' ? 'Pausar' : 'Reproducir'}
             data-testid="mobile-mini-play-pause"
           >
             {status === 'playing' ? (
-              <Pause className="size-6 fill-current" />
+              <Pause className="size-5 fill-current" />
             ) : (
-              <Play className="size-6 fill-current" />
+              <Play className="ml-0.5 size-5 fill-current" />
             )}
           </button>
           <button
             type="button"
             onClick={goToNext}
-            className="text-foreground-secondary hover:text-foreground cursor-pointer p-2 transition-transform active:scale-95"
+            className="text-foreground-secondary hover:text-foreground flex size-11 cursor-pointer items-center justify-center rounded-full transition-transform active:scale-95"
             aria-label="Siguiente"
             data-testid="mobile-mini-next"
           >
             <SkipForward className="size-5" />
           </button>
         </div>
+      </div>
+
+      <div className="bg-background-input h-[2px] w-full overflow-hidden">
+        <div
+          className="bg-primary h-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ transform: `scaleX(${progressPercent / 100})` }}
+        />
       </div>
     </div>
   );
@@ -129,9 +129,9 @@ const DesktopQueueToggleButton: FC = () => {
         aria-label={isQueueOpen ? 'Ocultar cola' : 'Mostrar cola'}
         aria-pressed={isQueueOpen}
         data-testid="player-queue-toggle-button"
-        className={`relative hidden h-9 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium transition-colors duration-200 md:inline-flex ${
+        className={`relative hidden h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors duration-150 md:inline-flex ${
           isQueueOpen
-            ? 'bg-primary/15 text-primary'
+            ? 'bg-background-input text-primary'
             : 'text-foreground-secondary hover:bg-background-tertiary hover:text-foreground'
         }`}
       >

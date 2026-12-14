@@ -767,7 +767,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
             variant="ghost"
             size="icon"
             data-testid="refresh-recommendations-button"
-            className="text-foreground-secondary hover:bg-background-tertiary hover:text-foreground h-8 w-8 rounded-full border border-white/[0.08] bg-white/[0.04] transition-colors duration-200 active:scale-[0.96]"
+            className="text-foreground-secondary bg-background-input hover:bg-border-input hover:text-foreground h-8 w-8 rounded-full border-0 transition-colors duration-150 active:scale-[0.96]"
             aria-label={t('refresh')}
             title={t('refresh')}
             disabled={isFetching}
@@ -784,10 +784,10 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
               data-testid="exclude-favorites-toggle"
               aria-pressed={excludeFavorites}
               onClick={() => setExcludeFavorites((previous) => !previous)}
-              className={`focus-visible:outline-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] ${
+              className={`focus-visible:outline-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] ${
                 excludeFavorites
-                  ? 'border-primary/40 bg-primary/12 text-primary'
-                  : 'text-foreground-secondary hover:text-foreground border-white/[0.08] bg-white/[0.04]'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-background-input text-foreground hover:bg-border-input'
               }`}
             >
               <SlidersHorizontal className="size-3.5" aria-hidden="true" />
@@ -800,7 +800,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
           )}
 
           {!isCapacitorEnvironment() && totalPages > 1 && (
-            <div className="text-foreground-secondary flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-xs font-medium">
+            <div className="text-foreground-secondary bg-background-input flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium">
               <Button
                 variant="text"
                 size="icon"
@@ -839,7 +839,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
             <div
               role="group"
               aria-label="Modo de vista"
-              className="flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] p-0.5"
+              className="bg-background-input flex items-center rounded-full p-0.5"
             >
               <button
                 type="button"
@@ -848,7 +848,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
                 onClick={() => setViewMode('cards')}
                 className={`flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors ${
                   viewMode === 'cards'
-                    ? 'text-foreground bg-white/[0.14]'
+                    ? 'bg-foreground text-background'
                     : 'text-foreground-secondary hover:text-foreground'
                 }`}
               >
@@ -861,7 +861,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
                 onClick={() => setViewMode('list')}
                 className={`flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors ${
                   viewMode === 'list'
-                    ? 'text-foreground bg-white/[0.14]'
+                    ? 'bg-foreground text-background'
                     : 'text-foreground-secondary hover:text-foreground'
                 }`}
               >
@@ -877,7 +877,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
                 <button
                   type="button"
                   onClick={() => queueActions.playTracks(renderedTracks, 0)}
-                  className="bg-primary text-primary-foreground focus-visible:outline-primary inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs leading-4 font-semibold transition-[transform,filter] duration-200 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
+                  className="bg-primary text-primary-foreground focus-visible:outline-primary inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs leading-4 font-semibold transition-[transform,filter] duration-150 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
                 >
                   <Play className="size-3 fill-current" aria-hidden="true" />
                   <span>{t('personalizedMix.playMix', 'Reproducir mix')}</span>
@@ -886,7 +886,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
                   type="button"
                   onClick={() => queueActions.addToQueue(renderedTracks)}
                   aria-label="Añadir mix a la cola"
-                  className="text-foreground-secondary hover:bg-background-tertiary hover:text-foreground focus-visible:outline-primary inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.96]"
+                  className="text-foreground-secondary bg-background-input hover:bg-border-input hover:text-foreground focus-visible:outline-primary inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.96]"
                 >
                   <ListPlus className="size-4" aria-hidden="true" />
                 </button>
@@ -896,12 +896,12 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
           {topGenres.slice(0, 3).map((genreScore) => (
             <span
               key={genreScore.genre}
-              className="text-foreground-secondary rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-xs leading-4 font-medium capitalize"
+              className="text-foreground-secondary bg-background-input rounded-full px-2.5 py-0.5 text-xs leading-4 font-medium capitalize"
             >
               {genreScore.genre}
             </span>
           ))}
-          <span className="text-foreground-secondary rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-xs leading-4 font-medium">
+          <span className="text-foreground-secondary bg-background-input rounded-full px-2.5 py-0.5 text-xs leading-4 font-medium">
             {t('personalizedMix.badge')}
           </span>
         </div>
@@ -923,7 +923,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
       ) : hasNoTracks ? (
         <div
           data-testid="dashboard-personalized-empty"
-          className="bg-card/85 flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/[0.08] p-6 sm:flex-row sm:items-center"
+          className="bg-background-tertiary flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center"
         >
           <div className="flex max-w-[540px] flex-col gap-1">
             <p className="text-foreground text-sm leading-5 font-semibold">
@@ -942,7 +942,7 @@ export const PersonalizedMixWidget: FC<PersonalizedMixWidgetProps> = ({
           <button
             type="button"
             onClick={() => void handleRefresh()}
-            className="text-foreground hover:bg-background-tertiary focus-visible:outline-primary inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.06] px-4 py-2 text-sm leading-5 font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
+            className="bg-background-input text-foreground hover:bg-border-input focus-visible:outline-primary inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm leading-5 font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
           >
             <RotateCw className="size-4" aria-hidden="true" />
             <span>{t('personalizedMix.retry', 'Reintentar')}</span>

@@ -310,11 +310,10 @@ export const SyncSettingsView: FC = () => {
 
   return (
     <div className="aurora-sync-settings mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-5 p-4 md:p-6">
-      {/* Top Status Card */}
-      <div className="bg-card/85 flex flex-col gap-4 rounded-2xl border border-white/[0.07] p-5 shadow-[0_14px_32px_rgba(0,0,0,0.28)]">
+      <div className="bg-background-tertiary flex flex-col gap-4 rounded-2xl p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="bg-primary/14 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.06]">
+            <div className="bg-background-input text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
               <Cloud className="size-5" />
             </div>
             <div>
@@ -392,15 +391,14 @@ export const SyncSettingsView: FC = () => {
         </div>
       </div>
 
-      {/* Provider Tabs */}
-      <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-1.5 sm:grid-cols-4">
+      <div className="bg-background-tertiary grid grid-cols-2 gap-1.5 rounded-2xl p-1.5 sm:grid-cols-4">
         <button
           type="button"
           onClick={() => setActiveTab('webdav')}
-          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
             activeTab === 'webdav'
-              ? 'bg-primary text-primary-foreground font-bold shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
-              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
+              ? 'bg-foreground text-background font-bold'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-background-input'
           }`}
         >
           <Cloud size={15} className="shrink-0" />
@@ -410,10 +408,10 @@ export const SyncSettingsView: FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('gist')}
-          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
             activeTab === 'gist'
-              ? 'bg-primary text-primary-foreground font-bold shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
-              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
+              ? 'bg-foreground text-background font-bold'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-background-input'
           }`}
         >
           <Github size={15} className="shrink-0" />
@@ -423,10 +421,10 @@ export const SyncSettingsView: FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('lan')}
-          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
             activeTab === 'lan'
-              ? 'bg-primary text-primary-foreground font-bold shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
-              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
+              ? 'bg-foreground text-background font-bold'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-background-input'
           }`}
         >
           <Wifi size={15} className="shrink-0" />
@@ -436,10 +434,10 @@ export const SyncSettingsView: FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('backup')}
-          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
             activeTab === 'backup'
-              ? 'bg-primary text-primary-foreground font-bold shadow-[0_4px_14px_rgba(20,216,163,0.28)]'
-              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
+              ? 'bg-foreground text-background font-bold'
+              : 'text-foreground-secondary hover:text-foreground hover:bg-background-input'
           }`}
         >
           <HardDrive size={15} className="shrink-0" />
@@ -700,10 +698,9 @@ export const SyncSettingsView: FC = () => {
         </div>
       )}
 
-      {/* QR Modal for sharing config */}
       {showQrModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md">
-          <div className="flex w-full max-w-sm flex-col items-center gap-4 rounded-3xl border border-white/[0.1] bg-[#10141e]/96 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+          <div className="bg-background-tertiary border-border flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl border p-6 shadow-xl">
             <h3 className="font-heading text-base font-bold">
               Escanear Configuración
             </h3>

@@ -271,7 +271,7 @@ exports[`PluginItem > (Snapshot) renders with all props 1`] = `
           class="flex shrink-0 items-center gap-1.5"
         >
           <button
-            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-background-input text-foreground hover:bg-border-input border-0 size-8 justify-center"
             data-headlessui-state=""
             data-testid="plugin-action-view-details"
             type="button"

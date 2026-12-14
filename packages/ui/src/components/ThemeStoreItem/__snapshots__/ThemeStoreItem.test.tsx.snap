@@ -30,7 +30,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
         />
       </div>
       <div
-        class="text-foreground flex h-full w-full transition-colors shadow-none relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#10141e]/92 p-3.5 backdrop-blur-md"
+        class="text-foreground flex h-full w-full transition-colors shadow-none bg-background-secondary border-border relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border p-3.5"
       >
         <div
           class="flex min-w-0 flex-1 flex-col gap-1"
@@ -72,7 +72,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
           class="shrink-0"
         >
           <button
-            class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] h-10 px-4 py-2 text-sm w-28 rounded-full opacity-70"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-background-input text-foreground hover:bg-border-input border-0 h-10 px-4 py-2 text-sm w-28 rounded-full opacity-70"
             data-disabled=""
             data-headlessui-state="disabled"
             disabled=""
@@ -109,7 +109,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
     >
       <div>
         <button
-          class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-8 justify-center"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-background-input text-foreground hover:bg-border-input border-0 size-8 justify-center"
           data-headlessui-state=""
           data-testid="theme-store-item-apply"
           type="button"
@@ -141,7 +141,7 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
       </div>
       <div>
         <button
-          class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border hover:brightness-110 size-8 justify-center bg-accent-red/90 border-accent-red/70 hover:bg-accent-red text-white shadow-none"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 size-8 justify-center bg-accent-red border-0 text-white hover:brightness-110"
           data-headlessui-state=""
           data-testid="theme-store-item-uninstall"
           type="button"
@@ -206,7 +206,7 @@ exports[`ThemeStoreItem > (Snapshot) renders with all props 1`] = `
         />
       </div>
       <div
-        class="text-foreground flex h-full w-full transition-colors shadow-none relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#10141e]/92 p-3.5 backdrop-blur-md"
+        class="text-foreground flex h-full w-full transition-colors shadow-none bg-background-secondary border-border relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border p-3.5"
       >
         <div
           class="flex min-w-0 flex-1 flex-col gap-1"
@@ -248,7 +248,7 @@ exports[`ThemeStoreItem > (Snapshot) renders with all props 1`] = `
           class="shrink-0"
         >
           <button
-            class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-10 px-4 py-2 text-sm w-28 rounded-full"
+            class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 h-10 px-4 py-2 text-sm w-28 rounded-full"
             data-headlessui-state=""
             data-testid="theme-store-item-install"
             type="button"

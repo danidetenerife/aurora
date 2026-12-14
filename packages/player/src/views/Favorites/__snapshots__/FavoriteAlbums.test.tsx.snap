@@ -2,7 +2,7 @@
 
 exports[`FavoriteAlbums view > (Snapshot) renders empty state 1`] = `
 <main
-  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-2xl md:border md:border-white/[0.07] aurora-content w-full min-w-0"
+  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-xl aurora-content w-full min-w-0"
   data-testid="player-workspace-main"
 >
   <div
@@ -83,7 +83,7 @@ exports[`FavoriteAlbums view > (Snapshot) renders empty state 1`] = `
 
 exports[`FavoriteAlbums view > (Snapshot) renders with albums 1`] = `
 <main
-  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-2xl md:border md:border-white/[0.07] aurora-content w-full min-w-0"
+  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-xl aurora-content w-full min-w-0"
   data-testid="player-workspace-main"
 >
   <div
@@ -108,20 +108,20 @@ exports[`FavoriteAlbums view > (Snapshot) renders with albums 1`] = `
           role="grid"
         >
           <div
-            class="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
+            class="group hover:bg-background-tertiary focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-xl bg-transparent p-3 text-left transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
             data-testid="card"
             role="button"
             tabindex="0"
           >
             <div
-              class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.06]"
+              class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg"
             >
               <div
                 class="absolute top-2 right-2 z-20"
               >
                 <button
                   aria-label="Remove from favorites"
-                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
+                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 justify-center"
                   data-headlessui-state=""
                   data-testid="favorite-album-toggle-button"
                   type="button"
@@ -184,7 +184,7 @@ exports[`FavoriteAlbums view > (Snapshot) renders with albums 1`] = `
                 </div>
               </div>
               <div
-                class="bg-primary text-primary-foreground pointer-events-none absolute right-2.5 bottom-2.5 z-10 flex size-10 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-[0_8px_20px_rgba(20,216,163,0.4)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
+                class="bg-primary text-primary-foreground pointer-events-none absolute right-2 bottom-2 z-10 flex size-11 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-md transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
               >
                 <svg
                   aria-hidden="true"
@@ -217,20 +217,20 @@ exports[`FavoriteAlbums view > (Snapshot) renders with albums 1`] = `
             </div>
           </div>
           <div
-            class="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
+            class="group hover:bg-background-tertiary focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-xl bg-transparent p-3 text-left transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
             data-testid="card"
             role="button"
             tabindex="0"
           >
             <div
-              class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.06]"
+              class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg"
             >
               <div
                 class="absolute top-2 right-2 z-20"
               >
                 <button
                   aria-label="Remove from favorites"
-                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
+                  class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 justify-center"
                   data-headlessui-state=""
                   data-testid="favorite-album-toggle-button"
                   type="button"
@@ -293,7 +293,7 @@ exports[`FavoriteAlbums view > (Snapshot) renders with albums 1`] = `
                 </div>
               </div>
               <div
-                class="bg-primary text-primary-foreground pointer-events-none absolute right-2.5 bottom-2.5 z-10 flex size-10 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-[0_8px_20px_rgba(20,216,163,0.4)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
+                class="bg-primary text-primary-foreground pointer-events-none absolute right-2 bottom-2 z-10 flex size-11 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-md transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
               >
                 <svg
                   aria-hidden="true"

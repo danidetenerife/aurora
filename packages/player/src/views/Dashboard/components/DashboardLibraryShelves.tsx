@@ -103,16 +103,16 @@ export const DashboardLibraryShelves: FC = () => {
                   key={`${track.source?.id}-${index}`}
                   type="button"
                   onClick={() => queueActions.playTracks(recentTracks, index)}
-                  className="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary flex cursor-pointer flex-col rounded-2xl border border-white/[0.06] p-2.5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
+                  className="group hover:bg-background-tertiary focus-visible:outline-primary flex cursor-pointer flex-col rounded-xl bg-transparent p-2.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
                 >
-                  <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-xl ring-1 ring-white/[0.06]">
+                  <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-lg">
                     {artworkUrl ? (
                       <img
                         src={artworkUrl}
                         alt={track.title}
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.05]"
+                        className="size-full object-cover"
                       />
                     ) : (
                       <div className="text-foreground-secondary flex size-full items-center justify-center">
@@ -122,7 +122,7 @@ export const DashboardLibraryShelves: FC = () => {
                         />
                       </div>
                     )}
-                    <div className="bg-primary text-primary-foreground absolute right-2 bottom-2 flex size-9 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-[0_8px_18px_rgba(20,216,163,0.4)] transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="bg-primary text-primary-foreground absolute right-2 bottom-2 flex size-10 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-md transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100">
                       <Play
                         className="ml-0.5 size-3.5 fill-current"
                         aria-hidden="true"
@@ -185,9 +185,9 @@ export const DashboardLibraryShelves: FC = () => {
                       },
                     })
                   }
-                  className="group focus-visible:outline-primary flex w-32 flex-none cursor-pointer flex-col items-center gap-2.5 rounded-2xl p-2 text-center transition-all duration-200 hover:bg-white/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
+                  className="group hover:bg-background-tertiary focus-visible:outline-primary flex w-32 flex-none cursor-pointer flex-col items-center gap-2.5 rounded-xl p-2 text-center transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
                 >
-                  <div className="bg-card group-hover:border-primary/50 relative size-26 overflow-hidden rounded-full border border-white/[0.1] shadow-[0_10px_24px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-[1.04]">
+                  <div className="bg-background-tertiary relative size-26 overflow-hidden rounded-full shadow-md">
                     {artworkUrl ? (
                       <img
                         src={artworkUrl}

@@ -131,13 +131,13 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
               data-testid="track-row"
               data-active-track={isCurrent ? 'true' : undefined}
               onContextMenu={triggerContextMenu}
-              className={`group relative flex flex-col rounded-2xl border p-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(0,0,0,0.75)] ${
+              className={`group relative flex flex-col rounded-xl p-3 transition-colors duration-150 ${
                 isCurrent
-                  ? 'border-primary/60 bg-primary/[0.08]'
-                  : 'bg-card/85 hover:bg-background-tertiary/90 border-white/[0.06] hover:border-white/[0.14]'
+                  ? 'bg-background-tertiary'
+                  : 'hover:bg-background-tertiary bg-transparent'
               }`}
             >
-              <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-xl ring-1 ring-white/[0.06]">
+              <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-lg">
                 <button
                   type="button"
                   onClick={() => handlePlayTrack(track)}
@@ -156,10 +156,10 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
                           [artworkUrl]: true,
                         }))
                       }
-                      className="size-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                      className="size-full object-cover"
                     />
                   ) : (
-                    <div className="text-foreground-secondary flex size-full items-center justify-center bg-gradient-to-br from-[#1b2232] to-[#111520]">
+                    <div className="text-foreground-secondary bg-background-input flex size-full items-center justify-center">
                       <Disc3
                         className="size-10 opacity-50"
                         aria-hidden="true"
@@ -169,12 +169,12 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
                 </button>
 
                 {isFresh && !isFavorite && (
-                  <span className="text-primary border-primary/25 pointer-events-none absolute top-2 left-2 rounded-full border bg-black/70 px-2 py-0.5 text-[11px] font-semibold backdrop-blur-md">
+                  <span className="text-primary pointer-events-none absolute top-2 left-2 rounded-full bg-black/80 px-2 py-0.5 text-xs font-semibold">
                     {t('personalizedMix.freshTag', 'Nuevo')}
                   </span>
                 )}
 
-                <div className="absolute top-2 right-2 flex items-center gap-1 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
+                <div className="absolute top-2 right-2 flex items-center gap-1 opacity-0 transition-opacity duration-150 group-focus-within:opacity-100 group-hover:opacity-100">
                   <button
                     type="button"
                     aria-label={
@@ -183,7 +183,7 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
                         : tTrack('actions.addToFavorites')
                     }
                     onClick={() => trackActions.toggleFavorite(track)}
-                    className={`flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/70 backdrop-blur-md transition-colors ${
+                    className={`flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/75 transition-colors ${
                       isFavorite
                         ? 'text-primary'
                         : 'text-white/85 hover:text-white'
@@ -199,7 +199,7 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
                       type="button"
                       data-testid="track-context-menu-button"
                       aria-label="Opciones de la canción"
-                      className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/70 text-white/85 backdrop-blur-md transition-colors hover:text-white"
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/75 text-white/85 transition-colors hover:text-white"
                     >
                       <EllipsisVertical className="size-3.5" />
                     </button>
@@ -210,7 +210,7 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
                   type="button"
                   onClick={() => handlePlayTrack(track)}
                   aria-label={`Reproducir ${track.title}`}
-                  className={`bg-primary text-primary-foreground absolute right-2.5 bottom-2.5 flex size-10 cursor-pointer items-center justify-center rounded-full shadow-[0_8px_22px_rgba(20,216,163,0.45)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 ${
+                  className={`bg-primary text-primary-foreground absolute right-2 bottom-2 flex size-11 cursor-pointer items-center justify-center rounded-full shadow-md transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 ${
                     isCurrent
                       ? 'translate-y-0 opacity-100'
                       : 'translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100'
@@ -290,10 +290,10 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
             key={trackKey}
             data-testid="track-row"
             data-active-track={isCurrent ? 'true' : undefined}
-            className={`group flex items-center justify-between gap-3 rounded-2xl border px-3 py-2.5 transition-all duration-200 ${
+            className={`group flex items-center justify-between gap-3 rounded-xl px-3 py-2 transition-colors duration-150 ${
               isCurrent
-                ? 'border-primary/60 bg-primary/[0.08]'
-                : 'bg-card/80 hover:bg-background-tertiary/90 border-white/[0.06] hover:border-white/[0.13]'
+                ? 'bg-background-tertiary'
+                : 'hover:bg-background-tertiary bg-transparent'
             }`}
             onContextMenu={triggerContextMenu}
           >
@@ -311,7 +311,7 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
                   {String(index + 1).padStart(2, '0')}
                 </span>
               )}
-              <div className="bg-background-tertiary relative size-12 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/[0.06]">
+              <div className="bg-background-tertiary relative size-12 shrink-0 overflow-hidden rounded-lg">
                 {artworkUrl && !brokenImages[artworkUrl] ? (
                   <img
                     src={artworkUrl}
@@ -362,7 +362,7 @@ export const DashboardTrackGrid: FC<DashboardTrackGridProps> = ({
                     {track.title}
                   </span>
                   {isFresh && !isFavorite && (
-                    <span className="border-primary/25 bg-primary/10 text-primary shrink-0 rounded-full border px-2 py-0.5 text-[10px] leading-3 font-semibold">
+                    <span className="bg-background-input text-primary shrink-0 rounded-full px-2 py-0.5 text-xs leading-4 font-semibold">
                       {t('personalizedMix.freshTag', 'Nuevo')}
                     </span>
                   )}

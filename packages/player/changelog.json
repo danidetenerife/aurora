@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-14T15:45",
+    "description": "Rediseño ligero y moderno estilo Spotify + YouTube Music en escritorio y Android: (1) Paleta oscura neutra (#000000, #181818, #1F1F1F, #272727) con acento esmeralda de alto contraste (#22C58B sobre #000000), eliminando por completo glassmorphism, backdrop-blur, degradados pesados, brillos neón y fondos azulados para mayor fluidez y menor carga de GPU; (2) tipografía unificada en DM Sans (eliminando Bricolage Grotesque del bundle para reducir peso) con jerarquía limpia sin pesos excesivos; (3) barra de reproducción modernizada con botón circular blanco de Play/Pause, controles planos minimalistas, tarjetas sin bordes con elevación tonal al pasar el cursor y cabeceras editoriales planas en Inicio, Álbum, Artista, Favoritos, Listas y Podcasts; (4) experiencia móvil renovada con mini-reproductor flotante redondeado, barra de navegación inferior limpia, reproductor expandido plano sin distracciones sobre la carátula y hojas modales sólidas.",
+    "type": "improvement",
+    "contributors": ["danidetenerife"],
+    "tags": [
+      {
+        "label": "UI/UX",
+        "color": "blue"
+      },
+      {
+        "label": "Performance",
+        "color": "green"
+      }
+    ]
+  },
+  {
     "date": "2026-12-11T19:45",
     "description": "Extensión del rediseño Obsidian Studio Glass al 100% de las vistas secundarias, modales, ajustes y componentes compartidos: (1) Primitivas @aurora/ui modernizadas con botones de alto contraste sobre Aurora Teal (#14D8A3), selectores e inputs cristalinos, tabs en cápsula, diálogos y popovers esmerilados, toasts translúcidos, tooltips, barras de paginación y tablas de canciones limpias sin bordes bruscos; (2) cabeceras editoriales con fondo ambiental difuminado en Canciones favoritas, Álbum, Artista, Listas de reproducción y Podcasts, más retratos circulares en Artistas favoritos y artistas similares; (3) vistas de Búsqueda, Historial y estadísticas, Fuentes, Ajustes, Plugins, Atajos de teclado, Sincronización, Novedades y hojas móviles unificadas bajo la misma jerarquía visual con tarjetas flotantes, tipografía Bricolage Grotesque y diseño adaptable.",
     "type": "improvement",

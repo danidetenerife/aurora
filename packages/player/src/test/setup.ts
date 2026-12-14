@@ -13,6 +13,37 @@ Settings.defaultLocale = 'en-US';
 setupDomMocks();
 (window as Window & { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ = {};
 
+if (
+  typeof globalThis.localStorage === 'undefined' ||
+  typeof globalThis.localStorage.setItem !== 'function'
+) {
+  const storageMap = new Map<string, string>();
+  const memoryStorage: Storage = {
+    get length() {
+      return storageMap.size;
+    },
+    clear: () => storageMap.clear(),
+    getItem: (key: string) => storageMap.get(String(key)) ?? null,
+    key: (index: number) => Array.from(storageMap.keys())[index] ?? null,
+    removeItem: (key: string) => {
+      storageMap.delete(String(key));
+    },
+    setItem: (key: string, value: string) => {
+      storageMap.set(String(key), String(value));
+    },
+  };
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: memoryStorage,
+    configurable: true,
+    writable: true,
+  });
+  Object.defineProperty(window, 'localStorage', {
+    value: memoryStorage,
+    configurable: true,
+    writable: true,
+  });
+}
+
 // Silences react's pointless warning spam
 // give it a rest already
 const originalError = console.error;

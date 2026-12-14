@@ -12,7 +12,7 @@ exports[`Input > (Snapshot) renders text input with description 1`] = `
     Username
   </label>
   <input
-    class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-background-input h-10 text-sm rounded-xl border border-white/[0.09]"
+    class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-10 text-sm border-border rounded-xl border"
     data-headlessui-state=""
     id="input-username"
     placeholder="your-username"
@@ -32,17 +32,17 @@ exports[`Input > (Snapshot) renders with endAddon 1`] = `
   class="flex w-full flex-col gap-2"
 >
   <div
-    class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
+    class="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors"
   >
     <input
-      class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-10 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+      class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-10 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
       data-headlessui-state=""
       id="input-with-addon"
       placeholder="Filter..."
       type="text"
     />
     <div
-      class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
+      class="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm"
     >
       <button
         type="button"
@@ -68,7 +68,7 @@ exports[`Input > (Snapshot) renders with error and no description 1`] = `
   <input
     aria-errormessage="input-username-error-error"
     aria-invalid="true"
-    class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-background-input h-10 text-sm rounded-xl border border-white/[0.09]"
+    class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-10 text-sm border-border rounded-xl border"
     data-headlessui-state="invalid"
     data-invalid=""
     id="input-username-error"

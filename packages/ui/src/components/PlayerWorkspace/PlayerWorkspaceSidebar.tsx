@@ -51,7 +51,7 @@ export const PlayerWorkspaceSidebar: FC<PlayerWorkspaceSidebarProps> = ({
     <motion.div
       ref={sidebarRef}
       className={cn(
-        'bg-background-secondary relative flex flex-col overflow-hidden md:rounded-2xl md:border md:border-white/[0.07]',
+        'bg-background-secondary relative flex flex-col overflow-hidden md:rounded-xl',
         {
           'p-2.5': !isCollapsed,
           'px-1.5 py-2.5': isCollapsed,

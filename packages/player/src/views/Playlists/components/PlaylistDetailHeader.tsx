@@ -33,34 +33,18 @@ export const PlaylistDetailHeader: FC<PlaylistDetailHeaderProps> = ({
     cancel,
   } = usePlaylistDetailHeader(playlist);
 
-  const backdropUrl = thumbnails?.[0];
-
   return (
     <div
       className={cn(
-        'aurora-hero-stage relative flex flex-col gap-6 overflow-hidden rounded-3xl border border-white/[0.09] p-6 sm:p-7 md:flex-row md:items-end',
+        'aurora-hero-stage bg-background-tertiary relative flex flex-col gap-6 overflow-hidden rounded-2xl p-6 sm:p-7 md:flex-row md:items-end',
         className,
       )}
     >
-      {backdropUrl && (
-        <img
-          src={backdropUrl}
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 size-full scale-125 object-cover opacity-22 blur-3xl saturate-150"
-        />
-      )}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1018]/92 via-[#0f1420]/80 to-[#0e121c]/55"
-      />
-
       {!playlist.isReadOnly && !isEditing && (
         <Button
           variant="secondary"
           size="icon-sm"
-          className="absolute top-4 right-4 z-20 rounded-full border-white/[0.12] bg-white/[0.07] backdrop-blur-md hover:bg-white/[0.14]"
+          className="absolute top-4 right-4 z-20 rounded-full"
           onClick={startEditing}
           data-testid="edit-playlist-button"
         >
@@ -79,7 +63,7 @@ export const PlaylistDetailHeader: FC<PlaylistDetailHeaderProps> = ({
           </Tooltip>
         </div>
       )}
-      <div className="bg-card relative z-10 h-48 w-48 shrink-0 overflow-hidden rounded-2xl border border-white/[0.12] shadow-[0_18px_42px_rgba(0,0,0,0.65)] select-none sm:h-56 sm:w-56">
+      <div className="bg-background-input relative z-10 h-48 w-48 shrink-0 overflow-hidden rounded-xl shadow-lg select-none sm:h-56 sm:w-56">
         <PlaylistArtwork name={playlist.name} thumbnails={thumbnails} />
       </div>
 
@@ -120,11 +104,11 @@ export const PlaylistDetailHeader: FC<PlaylistDetailHeaderProps> = ({
           </div>
         ) : (
           <div className="flex flex-col gap-2">
-            <span className="text-primary inline-flex w-fit items-center rounded-full border border-white/[0.1] bg-white/[0.06] px-3 py-0.5 text-xs font-semibold backdrop-blur-md">
+            <span className="bg-background-input text-foreground-secondary inline-flex w-fit items-center rounded-full px-3 py-0.5 text-xs font-semibold">
               {t('navigation:playlists', 'Lista de reproducción')}
             </span>
             <h1
-              className="aurora-hero-heading font-heading text-3xl leading-tight font-semibold tracking-tight sm:text-5xl"
+              className="aurora-hero-heading font-heading text-3xl leading-tight font-bold tracking-tight sm:text-5xl"
               data-testid="playlist-detail-title"
             >
               {playlist.name}

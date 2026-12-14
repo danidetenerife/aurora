@@ -9,7 +9,6 @@ import {
   Radio,
   RotateCw,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import { FC, useMemo } from 'react';
 
@@ -218,8 +217,6 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
     );
   }, [discoveryTracks, topGenres, t]);
 
-  const ambientBackdropUrl =
-    extractArtworkUrl(currentItem?.track) ?? collageArtwork[0];
   const currentTrackArtwork = extractArtworkUrl(currentItem?.track);
 
   return (
@@ -229,7 +226,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="aurora-hero-heading text-3xl leading-9 font-semibold tracking-tight sm:text-4xl sm:leading-10">
+          <h1 className="aurora-hero-heading text-3xl leading-9 font-bold tracking-tight sm:text-4xl sm:leading-10">
             {t(`greeting.${greetingKey}`, 'Buenas tardes')}
           </h1>
           <p className="text-foreground-secondary text-sm leading-5">
@@ -246,7 +243,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
           <div
             role="tablist"
             aria-label="Secciones de inicio"
-            className="no-scrollbar flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto rounded-full border border-white/[0.07] bg-white/[0.03] p-1"
+            className="no-scrollbar flex max-w-full flex-nowrap items-center gap-2 overflow-x-auto py-0.5"
           >
             {filterTabs.map((tab) => {
               const isActive = selectedTab === tab.id;
@@ -257,10 +254,10 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => onSelectTab(tab.id)}
-                  className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
+                  className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-150 ${
                     isActive
-                      ? 'bg-foreground text-background shadow-sm'
-                      : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]'
+                      ? 'bg-foreground text-background'
+                      : 'bg-background-input text-foreground hover:bg-border-input'
                   }`}
                 >
                   {tab.label}
@@ -272,25 +269,10 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
       </div>
 
       <div className="grid grid-cols-1 gap-4 @[880px]:grid-cols-12">
-        {/* Left Spotlight Hero Card */}
-        <div className="aurora-hero-stage relative flex min-h-[224px] flex-col justify-between overflow-hidden rounded-3xl border border-white/[0.09] p-6 sm:p-7 @[880px]:col-span-7">
-          {ambientBackdropUrl && (
-            <img
-              src={ambientBackdropUrl}
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              className="pointer-events-none absolute inset-0 size-full scale-125 object-cover opacity-20 blur-3xl saturate-150"
-            />
-          )}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1018]/92 via-[#0e131e]/78 to-[#0e131e]/45"
-          />
-
+        <div className="aurora-hero-stage bg-background-tertiary relative flex min-h-[212px] flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-7 @[880px]:col-span-7">
           <div className="relative z-10 flex h-full flex-col justify-between gap-6 @[540px]:flex-row @[540px]:items-center">
             <div className="flex min-w-0 flex-1 flex-col gap-3.5">
-              <div className="inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.06] px-3 py-1 text-xs font-medium whitespace-nowrap text-white/90 backdrop-blur-md">
+              <div className="bg-background-input text-foreground inline-flex w-fit max-w-full items-center gap-2 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap">
                 <Radio
                   className="text-primary size-3.5 shrink-0"
                   aria-hidden="true"
@@ -301,7 +283,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <h2 className="font-heading text-2xl leading-tight font-semibold tracking-tight text-white @[540px]:text-[1.85rem]">
+                <h2 className="font-heading text-foreground text-2xl leading-tight font-bold tracking-tight @[540px]:text-3xl">
                   Tu mezcla fresca de hoy
                 </h2>
                 <p className="text-foreground-secondary max-w-[440px] text-sm leading-relaxed">
@@ -315,7 +297,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                     type="button"
                     data-testid="hero-start-discovery-button"
                     onClick={onStartDiscovery}
-                    className="bg-primary text-primary-foreground focus-visible:outline-primary inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap shadow-[0_8px_24px_rgba(20,216,163,0.34)] transition-all duration-200 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
+                    className="bg-primary text-primary-foreground focus-visible:outline-primary inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-[transform,filter] duration-150 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
                   >
                     <Play
                       className="size-4 shrink-0 fill-current"
@@ -331,7 +313,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                     onClick={() =>
                       void navigate({ to: '/search', search: { q: '' } })
                     }
-                    className="bg-primary text-primary-foreground focus-visible:outline-primary inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap shadow-[0_8px_24px_rgba(20,216,163,0.34)] transition-all duration-200 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
+                    className="bg-primary text-primary-foreground focus-visible:outline-primary inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-[transform,filter] duration-150 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
                   >
                     <Search className="size-4 shrink-0" aria-hidden="true" />
                     <span>Explorar catálogo</span>
@@ -343,7 +325,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                     type="button"
                     disabled={isRefreshing}
                     onClick={onRefreshMix}
-                    className="text-foreground focus-visible:outline-primary inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.06] px-4 py-2.5 text-sm font-semibold whitespace-nowrap backdrop-blur-md transition-colors duration-200 hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="bg-background-input text-foreground hover:bg-border-input focus-visible:outline-primary inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <RotateCw
                       className={`size-4 shrink-0 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -355,15 +337,14 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
               </div>
             </div>
 
-            {/* Right Fanned 3-Cover Artwork Stack */}
             <div
               aria-hidden="true"
-              className="relative hidden h-40 w-42 shrink-0 items-center justify-center @[540px]:flex"
+              className="relative hidden h-36 w-40 shrink-0 items-center justify-center @[540px]:flex"
             >
               {collageArtwork.length > 0 ? (
                 <>
                   {collageArtwork[2] && (
-                    <div className="bg-card absolute right-0 size-28 translate-y-2 rotate-10 overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
+                    <div className="bg-background-input absolute right-0 size-26 translate-y-2 rotate-6 overflow-hidden rounded-xl shadow-md">
                       <img
                         src={collageArtwork[2]}
                         alt=""
@@ -373,7 +354,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                     </div>
                   )}
                   {collageArtwork[1] && (
-                    <div className="bg-card absolute left-0 size-28 translate-y-2 -rotate-10 overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
+                    <div className="bg-background-input absolute left-0 size-26 translate-y-2 -rotate-6 overflow-hidden rounded-xl shadow-md">
                       <img
                         src={collageArtwork[1]}
                         alt=""
@@ -382,7 +363,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                       />
                     </div>
                   )}
-                  <div className="bg-card relative z-10 size-34 overflow-hidden rounded-2xl border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
+                  <div className="bg-background-input relative z-10 size-32 overflow-hidden rounded-xl shadow-lg">
                     <img
                       src={collageArtwork[0]}
                       alt=""
@@ -392,31 +373,23 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                   </div>
                 </>
               ) : (
-                <div className="relative flex size-36 items-center justify-center">
-                  <div className="bg-primary/15 absolute inset-2 rounded-full blur-2xl" />
-                  <div className="relative flex size-32 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-[#1b2435] via-[#121723] to-[#0a0d14] shadow-[0_16px_38px_rgba(0,0,0,0.6)]">
-                    <div className="flex size-22 items-center justify-center rounded-full border border-white/10">
-                      <div className="bg-primary/20 border-primary/40 flex size-11 items-center justify-center rounded-full border">
-                        <Sparkles className="text-primary size-5" />
-                      </div>
-                    </div>
-                  </div>
+                <div className="bg-background-input flex size-32 items-center justify-center rounded-xl">
+                  <Disc3 className="text-foreground-secondary size-12 opacity-60" />
                 </div>
               )}
             </div>
           </div>
         </div>
 
-        {/* Right Quick-Launch Bento Column */}
-        <div className="flex flex-col gap-3 @[880px]:col-span-5">
+        <div className="flex flex-col gap-2.5 @[880px]:col-span-5">
           {currentItem?.track && (
             <button
               type="button"
               onClick={() => playbackManager.toggle()}
-              className="group bg-card/90 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl border border-white/[0.08] p-3 text-left transition-all duration-200 hover:border-white/[0.15] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.99]"
+              className="group bg-background-tertiary hover:bg-background-input focus-visible:outline-primary relative flex cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-xl p-2.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.99]"
             >
-              <div className="flex min-w-0 flex-1 items-center gap-3.5">
-                <div className="bg-background-tertiary relative size-14 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="bg-background-input relative size-14 shrink-0 overflow-hidden rounded-lg">
                   {currentTrackArtwork ? (
                     <img
                       src={currentTrackArtwork}
@@ -431,7 +404,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-primary text-[11px] font-semibold">
+                  <div className="text-primary text-xs font-semibold">
                     {soundStatus === 'playing'
                       ? 'Sonando ahora'
                       : t('hero.resumeListening', 'Seguir escuchando')}
@@ -444,7 +417,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                   </div>
                 </div>
               </div>
-              <div className="bg-primary text-primary-foreground flex size-10 shrink-0 items-center justify-center rounded-full shadow-[0_6px_18px_rgba(20,216,163,0.3)] transition-transform duration-200 group-hover:scale-105">
+              <div className="bg-primary text-primary-foreground flex size-10 shrink-0 items-center justify-center rounded-full shadow-sm transition-transform duration-150 group-hover:scale-105">
                 {soundStatus === 'playing' ? (
                   <Pause className="size-4 fill-current" aria-hidden="true" />
                 ) : (
@@ -458,18 +431,18 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
           )}
 
           {quickTiles.length > 0 ? (
-            <div className="grid flex-1 grid-cols-1 gap-3 @[480px]:grid-cols-2">
+            <div className="grid flex-1 grid-cols-1 gap-2.5 @[480px]:grid-cols-2">
               {quickTiles.map((tile) => (
                 <button
                   key={tile.id}
                   type="button"
                   onClick={tile.onClick}
-                  className="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-white/[0.06] p-2.5 text-left transition-all duration-200 hover:border-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
+                  className="group bg-background-tertiary hover:bg-background-input focus-visible:outline-primary flex cursor-pointer items-center justify-between gap-2.5 rounded-xl p-2 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div
-                      className={`bg-background-tertiary size-12 shrink-0 overflow-hidden ring-1 ring-white/[0.07] ${
-                        tile.kind === 'artist' ? 'rounded-full' : 'rounded-xl'
+                      className={`bg-background-input size-12 shrink-0 overflow-hidden ${
+                        tile.kind === 'artist' ? 'rounded-full' : 'rounded-lg'
                       }`}
                     >
                       {tile.imageUrl ? (
@@ -478,7 +451,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                           alt={tile.title}
                           loading="lazy"
                           referrerPolicy="no-referrer"
-                          className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          className="size-full object-cover"
                         />
                       ) : (
                         <div className="text-foreground-secondary flex size-full items-center justify-center">
@@ -499,7 +472,7 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
                       </div>
                     </div>
                   </div>
-                  <div className="bg-primary text-primary-foreground mr-0.5 flex size-8 shrink-0 items-center justify-center rounded-full opacity-0 transition-all duration-200 group-hover:opacity-100">
+                  <div className="bg-primary text-primary-foreground mr-0.5 flex size-8 shrink-0 items-center justify-center rounded-full opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100">
                     <Play
                       className="ml-0.5 size-3.5 fill-current"
                       aria-hidden="true"
@@ -509,15 +482,15 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
               ))}
             </div>
           ) : (
-            <div className="grid flex-1 grid-cols-2 gap-3 @[620px]:grid-cols-4 @[880px]:grid-cols-2">
+            <div className="grid flex-1 grid-cols-2 gap-2.5 @[620px]:grid-cols-4 @[880px]:grid-cols-2">
               <button
                 type="button"
                 onClick={() =>
                   void navigate({ to: '/search', search: { q: '' } })
                 }
-                className="group bg-card/85 hover:bg-background-tertiary/90 flex cursor-pointer flex-col justify-between gap-3 rounded-2xl border border-white/[0.06] p-4 text-left transition-all duration-200 hover:border-white/[0.14]"
+                className="group bg-background-tertiary hover:bg-background-input flex cursor-pointer flex-col justify-between gap-3 rounded-xl p-4 text-left transition-colors duration-150"
               >
-                <div className="bg-primary/12 text-primary flex size-10 items-center justify-center rounded-xl">
+                <div className="bg-background-input text-primary flex size-10 items-center justify-center rounded-lg">
                   <Search className="size-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -533,9 +506,9 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
               <button
                 type="button"
                 onClick={() => void navigate({ to: '/history' })}
-                className="group bg-card/85 hover:bg-background-tertiary/90 flex cursor-pointer flex-col justify-between gap-3 rounded-2xl border border-white/[0.06] p-4 text-left transition-all duration-200 hover:border-white/[0.14]"
+                className="group bg-background-tertiary hover:bg-background-input flex cursor-pointer flex-col justify-between gap-3 rounded-xl p-4 text-left transition-colors duration-150"
               >
-                <div className="flex size-10 items-center justify-center rounded-xl bg-blue-500/12 text-blue-400">
+                <div className="bg-background-input text-accent-blue flex size-10 items-center justify-center rounded-lg">
                   <History className="size-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -551,9 +524,9 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
               <button
                 type="button"
                 onClick={() => void navigate({ to: '/playlists' })}
-                className="group bg-card/85 hover:bg-background-tertiary/90 flex cursor-pointer flex-col justify-between gap-3 rounded-2xl border border-white/[0.06] p-4 text-left transition-all duration-200 hover:border-white/[0.14]"
+                className="group bg-background-tertiary hover:bg-background-input flex cursor-pointer flex-col justify-between gap-3 rounded-xl p-4 text-left transition-colors duration-150"
               >
-                <div className="flex size-10 items-center justify-center rounded-xl bg-amber-500/12 text-amber-400">
+                <div className="bg-background-input text-accent-orange flex size-10 items-center justify-center rounded-lg">
                   <ListMusic className="size-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -569,9 +542,9 @@ export const DashboardHero: FC<DashboardHeroProps> = ({
               <button
                 type="button"
                 onClick={() => void navigate({ to: '/sources' })}
-                className="group bg-card/85 hover:bg-background-tertiary/90 flex cursor-pointer flex-col justify-between gap-3 rounded-2xl border border-white/[0.06] p-4 text-left transition-all duration-200 hover:border-white/[0.14]"
+                className="group bg-background-tertiary hover:bg-background-input flex cursor-pointer flex-col justify-between gap-3 rounded-xl p-4 text-left transition-colors duration-150"
               >
-                <div className="flex size-10 items-center justify-center rounded-xl bg-cyan-500/12 text-cyan-400">
+                <div className="bg-background-input text-accent-cyan flex size-10 items-center justify-center rounded-lg">
                   <Cable className="size-5" aria-hidden="true" />
                 </div>
                 <div>

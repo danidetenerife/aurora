@@ -3,19 +3,19 @@
 exports[`Card > (Snapshot) renders correctly 1`] = `
 <div>
   <button
-    class="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
+    class="group hover:bg-background-tertiary focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-xl bg-transparent p-3 text-left transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
     data-testid="card"
     type="button"
   >
     <div
-      class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.06]"
+      class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg"
     >
       <div
         class="overflow-hidden absolute inset-0"
       >
         <img
           alt="Test album"
-          class="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+          class="h-full w-full object-cover"
           decoding="async"
           loading="lazy"
           src="https://picsum.photos/300"

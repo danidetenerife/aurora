@@ -84,6 +84,12 @@
   </requires>
 
   <releases>
+    <release version="1.48.86" date="2026-12-14">
+      <description>
+        <p>Release 1.48.86: Rediseño ligero y moderno estilo Spotify + YouTube Music en escritorio y Android, con paleta oscura neutra (#000000 / #181818 / #1F1F1F / #272727), eliminación de glassmorphism/blurs/degradados, tipografía unificada DM Sans y barra de reproducción modernizada.</p>
+      </description>
+    </release>
+
     <release version="1.48.85" date="2026-12-11">
       <description>
         <p>Release 1.48.85: Extensión del rediseño Obsidian Studio Glass al 100% de las vistas secundarias, modales, ajustes y componentes compartidos: (1) Primitivas @aurora/ui modernizadas con botones de alto contraste sobre Aurora Teal (#14D8A3), selectores e inputs cristalinos, tabs en cápsula, diálogos y popovers esmerilados, toasts translúcidos, tooltips, barras de paginación y tablas de canciones limpias sin bordes bruscos; (2) cabeceras editoriales con fondo ambiental difuminado en Canciones favoritas, Álbum, Artista, Listas de reproducción y Podcasts, más retratos circulares en Artistas favoritos y artistas similares; (3) vistas de Búsqueda, Historial y estadísticas, Fuentes, Ajustes, Plugins, Atajos de teclado, Sincronización, Novedades y hojas móviles unificadas bajo la misma jerarquía visual con tarjetas flotantes, tipografía Bricolage Grotesque y diseño adaptable.</p>

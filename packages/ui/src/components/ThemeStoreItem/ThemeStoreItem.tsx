@@ -81,7 +81,7 @@ export const ThemeStoreItem: FC<ThemeStoreItemProps> = ({
         <Box
           variant="tertiary"
           shadow="none"
-          className="relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#10141e]/92 p-3.5 backdrop-blur-md"
+          className="bg-background-secondary border-border relative flex-1 flex-row items-center justify-between gap-4 rounded-xl border p-3.5"
         >
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex items-center gap-2">

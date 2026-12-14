@@ -44,7 +44,7 @@ export const SearchBoxPopover: FC<SearchBoxPopoverProps> = ({
             damping: 17,
             mass: 0.8,
           }}
-          className="absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#131825]/96 shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+          className="border-border bg-background-tertiary absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-xl border shadow-lg"
         >
           <Popover.Menu>
             <Popover.Section label={t('recentSearches')}>

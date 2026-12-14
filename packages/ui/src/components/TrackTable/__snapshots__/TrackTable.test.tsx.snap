@@ -15,10 +15,10 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
           class="flex w-full flex-col gap-2"
         >
           <div
-            class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
+            class="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors"
           >
             <input
-              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
               data-headlessui-state=""
               id="input-:r0:"
               placeholder="Filter tracks"
@@ -26,7 +26,7 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
               value=""
             />
             <div
-              class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
+              class="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm"
             >
               <svg
                 aria-hidden="true"
@@ -59,12 +59,12 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
         style="scrollbar-width: none;"
       >
         <table
-          class="bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]"
+          class="relative w-full table-fixed bg-transparent"
           role="table"
         >
           <thead>
             <tr
-              class="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
+              class="text-foreground-secondary border-border border-b bg-transparent"
               role="row"
             >
               <th
@@ -200,7 +200,7 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -289,7 +289,7 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -378,7 +378,7 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -486,10 +486,10 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
           class="flex w-full flex-col gap-2"
         >
           <div
-            class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
+            class="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors"
           >
             <input
-              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
               data-headlessui-state=""
               id="input-:r2:"
               placeholder="Filter tracks"
@@ -497,7 +497,7 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
               value=""
             />
             <div
-              class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
+              class="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm"
             >
               <svg
                 aria-hidden="true"
@@ -530,12 +530,12 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
         style="scrollbar-width: none;"
       >
         <table
-          class="bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]"
+          class="relative w-full table-fixed bg-transparent"
           role="table"
         >
           <thead>
             <tr
-              class="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
+              class="text-foreground-secondary border-border border-b bg-transparent"
               role="row"
             >
               <th
@@ -671,7 +671,7 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
               aria-describedby="DndDescribedBy-0"
               aria-disabled="false"
               aria-roledescription="sortable"
-              class="group border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07] cursor-grab"
+              class="group hover:bg-background-tertiary active:bg-background-input border-b border-transparent bg-transparent transition-colors duration-150 select-none cursor-grab"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -760,7 +760,7 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
               aria-describedby="DndDescribedBy-0"
               aria-disabled="false"
               aria-roledescription="sortable"
-              class="group border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07] cursor-grab"
+              class="group hover:bg-background-tertiary active:bg-background-input border-b border-transparent bg-transparent transition-colors duration-150 select-none cursor-grab"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -849,7 +849,7 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
               aria-describedby="DndDescribedBy-0"
               aria-disabled="false"
               aria-roledescription="sortable"
-              class="group border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07] cursor-grab"
+              class="group hover:bg-background-tertiary active:bg-background-input border-b border-transparent bg-transparent transition-colors duration-150 select-none cursor-grab"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -938,7 +938,7 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
               aria-describedby="DndDescribedBy-0"
               aria-disabled="false"
               aria-roledescription="sortable"
-              class="group border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07] cursor-grab"
+              class="group hover:bg-background-tertiary active:bg-background-input border-b border-transparent bg-transparent transition-colors duration-150 select-none cursor-grab"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -1027,7 +1027,7 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
               aria-describedby="DndDescribedBy-0"
               aria-disabled="false"
               aria-roledescription="sortable"
-              class="group border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07] cursor-grab"
+              class="group hover:bg-background-tertiary active:bg-background-input border-b border-transparent bg-transparent transition-colors duration-150 select-none cursor-grab"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -1152,10 +1152,10 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
           class="flex w-full flex-col gap-2"
         >
           <div
-            class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
+            class="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors"
           >
             <input
-              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
               data-headlessui-state=""
               id="input-:r4:"
               placeholder="Filter tracks"
@@ -1163,7 +1163,7 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
               value=""
             />
             <div
-              class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
+              class="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm"
             >
               <svg
                 aria-hidden="true"
@@ -1196,12 +1196,12 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
         style="scrollbar-width: none;"
       >
         <table
-          class="bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]"
+          class="relative w-full table-fixed bg-transparent"
           role="table"
         >
           <thead>
             <tr
-              class="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
+              class="text-foreground-secondary border-border border-b bg-transparent"
               role="row"
             >
               <th
@@ -1337,7 +1337,7 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -1426,7 +1426,7 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -1515,7 +1515,7 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -1604,7 +1604,7 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -1693,7 +1693,7 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -1804,10 +1804,10 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
             class="flex w-full flex-col gap-2"
           >
             <div
-              class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
+              class="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors"
             >
               <input
-                class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+                class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
                 data-headlessui-state=""
                 id="input-:r6:"
                 placeholder="Filter tracks"
@@ -1815,7 +1815,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 value=""
               />
               <div
-                class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
+                class="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm"
               >
                 <svg
                   aria-hidden="true"
@@ -1848,12 +1848,12 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
           style="scrollbar-width: none;"
         >
           <table
-            class="bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]"
+            class="relative w-full table-fixed bg-transparent"
             role="table"
           >
             <thead>
               <tr
-                class="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
+                class="text-foreground-secondary border-border border-b bg-transparent"
                 role="row"
               >
                 <th
@@ -1989,7 +1989,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2078,7 +2078,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2167,7 +2167,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2256,7 +2256,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2345,7 +2345,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2434,7 +2434,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2523,7 +2523,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2612,7 +2612,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2701,7 +2701,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2790,7 +2790,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2879,7 +2879,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -2968,7 +2968,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3057,7 +3057,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3146,7 +3146,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3235,7 +3235,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3324,7 +3324,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3413,7 +3413,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3502,7 +3502,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3591,7 +3591,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3680,7 +3680,7 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                 aria-describedby=""
                 aria-disabled="true"
                 aria-roledescription="sortable"
-                class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                 data-testid="track-row"
                 role="button"
                 style="height: 42px;"
@@ -3792,7 +3792,7 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
     >
       <div>
         <button
-          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-10 justify-center rounded-full"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 size-10 justify-center rounded-full"
           data-headlessui-state=""
           data-testid="play-all-button"
           type="button"
@@ -3818,7 +3818,7 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
       </div>
       <div>
         <button
-          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-10 justify-center rounded-full"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-background-input text-foreground hover:bg-border-input border-0 size-10 justify-center rounded-full"
           data-headlessui-state=""
           data-testid="add-all-to-queue-button"
           type="button"
@@ -3852,10 +3852,10 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
           class="flex w-full flex-col gap-2"
         >
           <div
-            class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
+            class="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors"
           >
             <input
-              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
               data-headlessui-state=""
               id="input-:r8:"
               placeholder="Filter tracks"
@@ -3863,7 +3863,7 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
               value=""
             />
             <div
-              class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
+              class="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm"
             >
               <svg
                 aria-hidden="true"
@@ -3896,12 +3896,12 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
         style="scrollbar-width: none;"
       >
         <table
-          class="bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]"
+          class="relative w-full table-fixed bg-transparent"
           role="table"
         >
           <thead>
             <tr
-              class="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
+              class="text-foreground-secondary border-border border-b bg-transparent"
               role="row"
             >
               <th
@@ -4037,7 +4037,7 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -4126,7 +4126,7 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"
@@ -4215,7 +4215,7 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
               aria-describedby=""
               aria-disabled="true"
               aria-roledescription="sortable"
-              class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+              class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
               data-testid="track-row"
               role="button"
               style="height: 42px;"

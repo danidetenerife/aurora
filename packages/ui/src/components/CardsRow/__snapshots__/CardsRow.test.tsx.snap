@@ -27,10 +27,10 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
           class="flex w-full flex-col gap-2"
         >
           <div
-            class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
+            class="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors"
           >
             <input
-              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-[#131722] h-9 text-sm border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-full"
+              class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-full"
               data-headlessui-state=""
               data-testid="cards-row-filter"
               id="input-:r0:"
@@ -39,7 +39,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
               value=""
             />
             <div
-              class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
+              class="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm"
             >
               <button
                 class="text-foreground-secondary hover:text-foreground cursor-pointer"
@@ -72,7 +72,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
         class="flex items-center gap-1.5"
       >
         <button
-          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border hover:brightness-110 justify-center size-8 rounded-full"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 justify-center size-8 rounded-full"
           data-headlessui-state=""
           data-testid="cards-row-scroll-left"
           type="button"
@@ -96,7 +96,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
           </svg>
         </button>
         <button
-          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border hover:brightness-110 justify-center size-8 rounded-full"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 justify-center size-8 rounded-full"
           data-headlessui-state=""
           data-testid="cards-row-scroll-right"
           type="button"
@@ -127,19 +127,19 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
     style="scrollbar-width: none;"
   >
     <button
-      class="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] flex-shrink-0"
+      class="group hover:bg-background-tertiary focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-xl bg-transparent p-3 text-left transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] flex-shrink-0"
       data-testid="card"
       type="button"
     >
       <div
-        class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.06]"
+        class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg"
       >
         <div
           class="overflow-hidden absolute inset-0"
         >
           <img
             alt="Midnight Drive"
-            class="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            class="h-full w-full object-cover"
             decoding="async"
             loading="lazy"
             src="https://picsum.photos/300?random=1"
@@ -197,19 +197,19 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </button>
     <button
-      class="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] flex-shrink-0"
+      class="group hover:bg-background-tertiary focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-xl bg-transparent p-3 text-left transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] flex-shrink-0"
       data-testid="card"
       type="button"
     >
       <div
-        class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.06]"
+        class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg"
       >
         <div
           class="overflow-hidden absolute inset-0"
         >
           <img
             alt="Northern Lights"
-            class="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            class="h-full w-full object-cover"
             decoding="async"
             loading="lazy"
             src="https://picsum.photos/300?random=2"
@@ -267,19 +267,19 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </button>
     <button
-      class="group bg-card/85 hover:bg-background-tertiary/90 focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-2xl border border-white/[0.06] p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] flex-shrink-0"
+      class="group hover:bg-background-tertiary focus-visible:outline-primary relative flex w-full max-w-[12.25rem] cursor-pointer flex-col items-stretch gap-3 rounded-xl bg-transparent p-3 text-left transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] flex-shrink-0"
       data-testid="card"
       type="button"
     >
       <div
-        class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/[0.06]"
+        class="bg-background-tertiary relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg"
       >
         <div
           class="overflow-hidden absolute inset-0"
         >
           <img
             alt="Echoes of Silence"
-            class="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            class="h-full w-full object-cover"
             decoding="async"
             loading="lazy"
             src="https://picsum.photos/300?random=3"

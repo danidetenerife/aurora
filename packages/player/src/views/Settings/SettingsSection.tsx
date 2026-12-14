@@ -18,10 +18,10 @@ export const SettingsSection: FC<SettingsSectionProps> = ({
   if (isCapacitorEnvironment()) {
     return (
       <section className="flex w-full flex-col gap-2.5">
-        <h3 className="text-primary px-1 text-xs font-bold tracking-wider uppercase">
+        <h3 className="text-foreground-secondary px-1 text-xs font-semibold tracking-wider uppercase">
           {title}
         </h3>
-        <div className="bg-card/85 flex flex-col gap-4 rounded-2xl border border-white/[0.08] p-4 shadow-sm backdrop-blur-xs">
+        <div className="bg-background-tertiary flex flex-col gap-4 rounded-xl p-4">
           {settings.map((definition) => (
             <SettingFieldWithHost key={definition.id} definition={definition} />
           ))}
@@ -33,7 +33,7 @@ export const SettingsSection: FC<SettingsSectionProps> = ({
   if (!title) {
     return (
       <section className="mb-6 flex w-full flex-col">
-        <div className="bg-card/80 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5">
+        <div className="bg-background-tertiary flex flex-col gap-5 rounded-xl p-5">
           {settings.map((definition) => (
             <SettingFieldWithHost key={definition.id} definition={definition} />
           ))}
@@ -44,7 +44,7 @@ export const SettingsSection: FC<SettingsSectionProps> = ({
 
   return (
     <SectionShell title={title}>
-      <div className="bg-card/80 flex flex-col gap-5 rounded-2xl border border-white/[0.07] p-5">
+      <div className="bg-background-tertiary flex flex-col gap-5 rounded-xl p-5">
         {settings.map((definition) => (
           <SettingFieldWithHost key={definition.id} definition={definition} />
         ))}

@@ -5,13 +5,12 @@ import { cn } from '../../utils';
 import { useFilterChips, UseFilterChipsConfig } from './useFilterChips';
 
 const chipVariants = cva(
-  'inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97]',
+  'inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97]',
   {
     variants: {
       selected: {
-        true: 'border-foreground bg-foreground text-background shadow-sm',
-        false:
-          'text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]',
+        true: 'bg-foreground text-background',
+        false: 'text-foreground bg-background-input hover:bg-border-input',
       },
     },
     defaultVariants: {

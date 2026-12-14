@@ -51,7 +51,7 @@ export const ConnectedTopBar: FC = () => {
                 <ChevronLeft className="h-5 w-5" />
               </button>
             )}
-            <div className="bg-card border-border flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border p-1.5">
+            <div className="bg-background-tertiary flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-1.5">
               <img
                 src={AuroraWavesLogo}
                 alt="Aurora"
@@ -83,7 +83,7 @@ export const ConnectedTopBar: FC = () => {
               type="button"
               onClick={openAccount}
               data-testid="topbar-account-button"
-              className="bg-background-tertiary border-border text-foreground hover:bg-border flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border text-xs font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
+              className="bg-background-input text-foreground hover:bg-border-input flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-xs font-semibold transition-colors duration-150 active:scale-[0.98]"
               aria-label="Cuenta y perfil"
             >
               {userName.charAt(0).toUpperCase()}
@@ -100,10 +100,10 @@ export const ConnectedTopBar: FC = () => {
     <TopBar draggable={false} className="aurora-topbar">
       <div className="flex flex-row items-center gap-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="bg-card relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] p-1.5 shadow-[0_0_24px_rgba(20,216,163,0.14)]">
+          <div className="bg-background-secondary relative flex h-9 w-9 items-center justify-center rounded-full p-1.5">
             <TopBarLogo className="ml-0 h-5 w-5" />
           </div>
-          <span className="font-heading text-foreground hidden text-lg font-semibold tracking-tight select-none sm:inline">
+          <span className="font-heading text-foreground hidden text-lg font-bold tracking-tight select-none sm:inline">
             Aurora
           </span>
         </div>
@@ -121,7 +121,7 @@ export const ConnectedTopBar: FC = () => {
           type="button"
           onClick={openNotifications}
           data-testid="desktop-notifications-button"
-          className="text-foreground-secondary hover:bg-background-tertiary hover:text-foreground relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.06] bg-white/[0.03] transition-colors duration-200 active:scale-[0.97]"
+          className="text-foreground-secondary bg-background-secondary hover:bg-background-input hover:text-foreground relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:scale-[0.97]"
           aria-label="Notificaciones"
         >
           <Bell className="pointer-events-none h-4 w-4" />
@@ -136,7 +136,7 @@ export const ConnectedTopBar: FC = () => {
           type="button"
           onClick={openAccount}
           data-testid="desktop-account-button"
-          className="bg-card text-foreground hover:bg-background-tertiary flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.1] text-xs font-semibold transition-colors duration-200 active:scale-[0.97]"
+          className="bg-background-input text-foreground hover:bg-border-input flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-xs font-semibold transition-colors duration-150 active:scale-[0.97]"
           aria-label="Cuenta y perfil"
         >
           {userName.charAt(0).toUpperCase()}

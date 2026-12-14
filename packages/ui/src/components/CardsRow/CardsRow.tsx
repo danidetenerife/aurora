@@ -61,7 +61,7 @@ export const CardsRow: FC<CardsRowProps> = ({
             <Badge
               data-testid="cards-row-badge"
               variant="pill"
-              className="text-foreground-secondary border-white/[0.08] bg-white/[0.05] shadow-none"
+              className="text-foreground-secondary bg-background-input border-0 shadow-none"
             >
               {badge}
             </Badge>

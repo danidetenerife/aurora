@@ -5,11 +5,14 @@
 }
 
 :root[data-theme-id='aurora:aurora'][data-theme='dark'] {
-  --background: oklch(0.22 0.03 305);
-  --background-secondary: oklch(0.27 0.035 305);
-  --background-input: oklch(0.15 0.02 305);
-  --primary: oklch(0.62 0.11 305);
-  --foreground: oklch(0.9 0.008 305);
-  --foreground-secondary: oklch(0.78 0.1 305);
-  --border: oklch(0.48 0.04 305);
+  --background: #000000;
+  --background-secondary: #181818;
+  --background-tertiary: #1f1f1f;
+  --background-input: #272727;
+  --card: #181818;
+  --primary: #a78bfa;
+  --primary-foreground: #000000;
+  --foreground: #ffffff;
+  --foreground-secondary: #a3a3a3;
+  --border: #272727;
 }

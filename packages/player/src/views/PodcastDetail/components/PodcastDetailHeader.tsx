@@ -49,20 +49,7 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
   };
 
   return (
-    <div className="aurora-hero-stage relative mx-3 mt-3 flex flex-col gap-5 overflow-hidden rounded-3xl border border-white/[0.09] p-5 sm:mx-6 sm:mt-6 sm:gap-6 sm:p-7 md:flex-row md:items-end">
-      {coverUrl && (
-        <img
-          src={coverUrl}
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 size-full scale-125 object-cover opacity-22 blur-3xl saturate-150"
-        />
-      )}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1018]/92 via-[#0f1420]/80 to-[#0e121c]/55"
-      />
+    <div className="aurora-hero-stage bg-background-tertiary relative mx-3 mt-3 flex flex-col gap-5 overflow-hidden rounded-2xl p-5 sm:mx-6 sm:mt-6 sm:gap-6 sm:p-7 md:flex-row md:items-end">
       <button
         type="button"
         data-testid="podcast-back-button"
@@ -73,7 +60,7 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
             void navigate({ to: '/podcasts' });
           }
         }}
-        className="absolute top-4 left-4 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.07] text-white backdrop-blur-md transition-colors hover:bg-white/[0.15]"
+        className="bg-background-input text-foreground hover:bg-border-input absolute top-4 left-4 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full transition-colors"
         aria-label={t('podcastBrowser:back')}
       >
         <ArrowLeft size={17} />
@@ -83,7 +70,7 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
         type="button"
         data-testid="podcast-favorite-button"
         onClick={handleToggleFavorite}
-        className="absolute top-4 right-4 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.07] text-white backdrop-blur-md transition-colors hover:bg-white/[0.15]"
+        className="bg-background-input text-foreground hover:bg-border-input absolute top-4 right-4 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full transition-colors"
         aria-label={t(
           isFavorite
             ? 'podcastBrowser:removeFavorite'
@@ -93,7 +80,7 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
         <Heart
           size={17}
           className={
-            isFavorite ? 'text-accent-red fill-accent-red' : 'text-white'
+            isFavorite ? 'text-accent-red fill-accent-red' : 'text-foreground'
           }
         />
       </button>
@@ -107,10 +94,10 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
             onError={() => {
               setFailedUrls((prev) => ({ ...prev, [coverUrl]: true }));
             }}
-            className="size-32 rounded-2xl border border-white/[0.12] object-cover shadow-[0_18px_42px_rgba(0,0,0,0.65)] sm:size-48 md:size-54"
+            className="size-32 rounded-xl object-cover shadow-lg sm:size-48 md:size-54"
           />
         ) : (
-          <div className="bg-card text-foreground-secondary flex size-32 items-center justify-center rounded-2xl border border-white/[0.1] sm:size-48 md:size-54">
+          <div className="bg-background-input text-foreground-secondary flex size-32 items-center justify-center rounded-xl sm:size-48 md:size-54">
             <Mic2 size={40} className="opacity-50" />
           </div>
         )}
@@ -118,12 +105,12 @@ export const PodcastDetailHeader: FC<PodcastDetailHeaderProps> = ({
 
       <div className="relative z-10 flex min-w-0 flex-1 flex-col justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <span className="text-primary inline-flex w-fit items-center rounded-full border border-white/[0.1] bg-white/[0.06] px-3 py-0.5 text-xs font-semibold backdrop-blur-md">
+          <span className="bg-background-input text-foreground-secondary inline-flex w-fit items-center rounded-full px-3 py-0.5 text-xs font-semibold">
             {podcast.source === 'youtube-music'
               ? 'YouTube Music Podcast'
               : 'Podcast'}
           </span>
-          <h1 className="aurora-hero-heading font-heading text-2xl leading-tight font-semibold tracking-tight break-words sm:text-4xl">
+          <h1 className="aurora-hero-heading font-heading text-2xl leading-tight font-bold tracking-tight break-words sm:text-4xl">
             {podcast.title}
           </h1>
           <p className="text-foreground text-sm font-medium break-words sm:text-base">

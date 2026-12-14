@@ -60,7 +60,7 @@ exports[`PluginStoreItem > (Snapshot) renders default state 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 h-9 px-3.5 text-sm w-28 rounded-full"
       data-headlessui-state=""
       type="button"
     >
@@ -157,7 +157,7 @@ exports[`PluginStoreItem > (Snapshot) renders installed state 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] h-9 px-3.5 text-sm w-28 rounded-full opacity-70"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-background-input text-foreground hover:bg-border-input border-0 h-9 px-3.5 text-sm w-28 rounded-full opacity-70"
       data-disabled=""
       data-headlessui-state="disabled"
       disabled=""
@@ -250,7 +250,7 @@ exports[`PluginStoreItem > (Snapshot) renders installing state 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] h-9 px-3.5 text-sm w-28 rounded-full"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-background-input text-foreground hover:bg-border-input border-0 h-9 px-3.5 text-sm w-28 rounded-full"
       data-disabled=""
       data-headlessui-state="disabled"
       disabled=""
@@ -355,7 +355,7 @@ exports[`PluginStoreItem > (Snapshot) renders with custom labels 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 h-9 px-3.5 text-sm w-28 rounded-full"
       data-headlessui-state=""
       type="button"
     >
@@ -452,7 +452,7 @@ exports[`PluginStoreItem > (Snapshot) renders with long description 1`] = `
     class="flex shrink-0 items-center justify-end sm:justify-start"
   >
     <button
-      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
+      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 h-9 px-3.5 text-sm w-28 rounded-full"
       data-headlessui-state=""
       type="button"
     >

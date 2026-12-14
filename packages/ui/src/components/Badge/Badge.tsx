@@ -66,13 +66,12 @@ const badgeVariants = cva(
       {
         variant: 'pill',
         color: 'secondary',
-        className:
-          'text-foreground-secondary border-white/[0.08] bg-white/[0.05]',
+        className: 'text-foreground-secondary bg-background-input border-0',
       },
       {
         variant: 'pill',
         color: 'inverted',
-        className: 'text-foreground border-white/[0.12] bg-white/[0.1]',
+        className: 'text-foreground bg-border-input border-0',
       },
       {
         variant: 'pill',

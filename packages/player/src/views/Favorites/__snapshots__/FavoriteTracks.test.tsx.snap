@@ -2,7 +2,7 @@
 
 exports[`FavoriteTracks view > (Snapshot) renders empty state 1`] = `
 <main
-  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-2xl md:border md:border-white/[0.07] aurora-content w-full min-w-0"
+  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-xl aurora-content w-full min-w-0"
   data-testid="player-workspace-main"
 >
   <div
@@ -80,7 +80,7 @@ exports[`FavoriteTracks view > (Snapshot) renders empty state 1`] = `
 
 exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
 <main
-  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-2xl md:border md:border-white/[0.07] aurora-content w-full min-w-0"
+  class="bg-background-secondary relative min-h-0 flex-1 overflow-y-auto md:rounded-xl aurora-content w-full min-w-0"
   data-testid="player-workspace-main"
 >
   <div
@@ -104,17 +104,13 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
           class="flex min-h-0 flex-1 flex-col gap-5"
         >
           <div
-            class="aurora-hero-stage relative flex shrink-0 flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl border border-white/[0.08] p-5 sm:px-6"
+            class="aurora-hero-stage bg-background-tertiary relative flex shrink-0 flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl p-5 sm:px-6"
           >
-            <div
-              aria-hidden="true"
-              class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1018]/90 via-[#101521]/75 to-transparent"
-            />
             <div
               class="relative z-10 flex items-center gap-4"
             >
               <div
-                class="bg-primary/15 border-primary/30 text-primary flex size-14 shrink-0 items-center justify-center rounded-2xl border shadow-[0_8px_24px_rgba(20,216,163,0.2)]"
+                class="bg-primary text-primary-foreground flex size-14 shrink-0 items-center justify-center rounded-xl"
               >
                 <svg
                   aria-hidden="true"
@@ -141,7 +137,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                   Tu colección guardada
                 </div>
                 <div
-                  class="font-heading text-foreground mt-0.5 text-xl font-semibold tracking-tight tabular-nums"
+                  class="font-heading text-foreground mt-0.5 text-xl font-bold tracking-tight tabular-nums"
                 >
                   2
                    
@@ -153,7 +149,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
               class="relative z-10 flex flex-wrap items-center gap-2.5"
             >
               <button
-                class="bg-primary text-primary-foreground inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-[0_8px_22px_rgba(20,216,163,0.3)] transition-all duration-200 hover:brightness-110 active:scale-[0.97]"
+                class="bg-primary text-primary-foreground inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[transform,filter] duration-150 hover:brightness-105 active:scale-[0.97]"
                 type="button"
               >
                 <svg
@@ -178,7 +174,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                 </span>
               </button>
               <button
-                class="text-foreground inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.06] px-4 py-2.5 text-sm font-semibold backdrop-blur-md transition-colors hover:bg-white/[0.12] active:scale-[0.97]"
+                class="bg-background-input text-foreground hover:bg-border-input inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors active:scale-[0.97]"
                 type="button"
               >
                 <svg
@@ -227,7 +223,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
               >
                 <div>
                   <button
-                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 size-10 justify-center rounded-full"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 size-10 justify-center rounded-full"
                     data-headlessui-state=""
                     data-testid="play-all-button"
                     type="button"
@@ -253,7 +249,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                 </div>
                 <div>
                   <button
-                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-card/90 text-foreground hover:bg-background-tertiary border border-white/[0.1] hover:border-white/[0.18] size-10 justify-center rounded-full"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-background-input text-foreground hover:bg-border-input border-0 size-10 justify-center rounded-full"
                     data-headlessui-state=""
                     data-testid="add-all-to-queue-button"
                     type="button"
@@ -287,10 +283,10 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                     class="flex w-full flex-col gap-2"
                   >
                     <div
-                      class="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2"
+                      class="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors"
                     >
                       <input
-                        class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+                        class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-9 text-sm rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
                         data-headlessui-state=""
                         id="input-:r5:"
                         placeholder="Filter tracks"
@@ -298,7 +294,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                         value=""
                       />
                       <div
-                        class="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm"
+                        class="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm"
                       >
                         <svg
                           aria-hidden="true"
@@ -331,12 +327,12 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                   style="scrollbar-width: none;"
                 >
                   <table
-                    class="bg-card/75 relative w-full table-fixed overflow-hidden rounded-2xl border border-white/[0.07]"
+                    class="relative w-full table-fixed bg-transparent"
                     role="table"
                   >
                     <thead>
                       <tr
-                        class="text-foreground-secondary border-b border-white/[0.07] bg-white/[0.03]"
+                        class="text-foreground-secondary border-border border-b bg-transparent"
                         role="row"
                       >
                         <th
@@ -431,7 +427,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                         aria-describedby=""
                         aria-disabled="true"
                         aria-roledescription="sortable"
-                        class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                        class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                         data-testid="track-row"
                         role="button"
                         style="height: 42px;"
@@ -442,7 +438,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                         >
                           <button
                             aria-label="Remove from favorites"
-                            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
+                            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 justify-center"
                             data-headlessui-state=""
                             type="button"
                           >
@@ -551,7 +547,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                             >
                               <button
                                 aria-label="Add to queue"
-                                class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
+                                class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
                                 data-headlessui-state=""
                                 data-testid="add-to-queue-button"
                                 type="button"
@@ -581,7 +577,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                                 aria-expanded="false"
                                 aria-haspopup="menu"
                                 aria-label="Track options"
-                                class="focus-visible:outline-primary rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
+                                class="focus-visible:outline-primary rounded-full font-semibold whitespace-nowrap duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
                                 data-headlessui-state=""
                                 data-state="closed"
                                 data-testid="track-context-menu-button"
@@ -626,7 +622,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                         aria-describedby=""
                         aria-disabled="true"
                         aria-roledescription="sortable"
-                        class="group cursor-pointer border-b border-white/[0.05] bg-transparent transition-colors duration-150 select-none hover:bg-white/[0.045] active:bg-white/[0.07]"
+                        class="group hover:bg-background-tertiary active:bg-background-input cursor-pointer border-b border-transparent bg-transparent transition-colors duration-150 select-none"
                         data-testid="track-row"
                         role="button"
                         style="height: 42px;"
@@ -637,7 +633,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                         >
                           <button
                             aria-label="Remove from favorites"
-                            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
+                            class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 justify-center"
                             data-headlessui-state=""
                             type="button"
                           >
@@ -746,7 +742,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                             >
                               <button
                                 aria-label="Add to queue"
-                                class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
+                                class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 justify-center opacity-0 transition-none group-hover:opacity-100"
                                 data-headlessui-state=""
                                 data-testid="add-to-queue-button"
                                 type="button"
@@ -776,7 +772,7 @@ exports[`FavoriteTracks view > (Snapshot) renders with tracks 1`] = `
                                 aria-expanded="false"
                                 aria-haspopup="menu"
                                 aria-label="Track options"
-                                class="focus-visible:outline-primary rounded-xl font-semibold whitespace-nowrap duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
+                                class="focus-visible:outline-primary rounded-full font-semibold whitespace-nowrap duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 flex min-h-8 min-w-8 cursor-pointer items-center justify-center p-2 opacity-100 transition-none md:opacity-0 md:group-hover:opacity-100"
                                 data-headlessui-state=""
                                 data-state="closed"
                                 data-testid="track-context-menu-button"

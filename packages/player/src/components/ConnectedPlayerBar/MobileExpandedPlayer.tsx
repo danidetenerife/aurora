@@ -259,35 +259,20 @@ export const MobileExpandedPlayer: FC = () => {
   return (
     <div
       data-testid="mobile-expanded-player"
-      className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#10131B] via-[#090B11] to-[#07080C] px-5 pt-10 pb-10 select-none landscape:px-8 landscape:pt-4 landscape:pb-4"
+      className="bg-background fixed inset-0 z-50 flex flex-col justify-between overflow-hidden px-5 pt-10 pb-10 select-none landscape:px-8 landscape:pt-4 landscape:pb-4"
     >
       {hasValidArtwork && artwork?.url && (
         <div
           data-testid="expanded-player-ambient-bg"
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-        >
-          <img
-            src={artwork.url}
-            alt=""
-            aria-hidden="true"
-            referrerPolicy="no-referrer"
-            className="h-full w-full scale-125 object-cover opacity-35 blur-3xl transition-all duration-700"
-          />
-          <div
-            className={`absolute inset-0 ${
-              isDrivingMode
-                ? 'bg-black/80'
-                : 'from-background/60 via-background/80 to-background/95 bg-gradient-to-b'
-            }`}
-          />
-        </div>
+          aria-hidden="true"
+          className="bg-background pointer-events-none absolute inset-0 -z-10"
+        />
       )}
-
       <div className="flex w-full items-center justify-between gap-2">
         <button
           type="button"
           onClick={closeExpanded}
-          className="border-border bg-card/70 text-foreground hover:bg-background-secondary cursor-pointer rounded-xl border p-2.5 backdrop-blur-md transition-all active:scale-95"
+          className="bg-background-tertiary text-foreground hover:bg-background-input flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors active:scale-95"
           data-testid="expanded-player-close"
           aria-label="Minimizar reproductor"
         >
@@ -295,11 +280,11 @@ export const MobileExpandedPlayer: FC = () => {
         </button>
 
         <div className="flex flex-col text-center">
-          <span className="text-primary text-[11px] font-black tracking-widest uppercase">
+          <span className="text-foreground-secondary text-xs font-semibold tracking-wider uppercase">
             {isDrivingMode ? 'Modo Conducción' : 'Reproduciendo ahora'}
           </span>
           {track.album?.title && !isDrivingMode && (
-            <span className="text-foreground-secondary max-w-[220px] truncate text-xs leading-tight">
+            <span className="text-foreground max-w-[220px] truncate text-xs leading-tight font-medium">
               {track.album.title}
             </span>
           )}
@@ -312,10 +297,10 @@ export const MobileExpandedPlayer: FC = () => {
               triggerHaptic(HAPTIC_SHORT_MS);
               toggleDrivingMode();
             }}
-            className={`cursor-pointer rounded-xl border p-2.5 backdrop-blur-md transition-all active:scale-95 ${
+            className={`flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors active:scale-95 ${
               isDrivingMode
-                ? 'border-primary bg-primary text-primary-foreground shadow-lg'
-                : 'border-border bg-card/70 text-foreground hover:bg-background-secondary'
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-background-tertiary text-foreground hover:bg-background-input'
             }`}
             data-testid="expanded-player-driving-toggle"
             aria-label="Modo conducción"
@@ -327,7 +312,7 @@ export const MobileExpandedPlayer: FC = () => {
           <button
             type="button"
             onClick={() => openContextMenu(track)}
-            className="border-border bg-card/70 text-foreground hover:bg-background-secondary cursor-pointer rounded-xl border p-2.5 backdrop-blur-md transition-all active:scale-95"
+            className="bg-background-tertiary text-foreground hover:bg-background-input flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors active:scale-95"
             data-testid="expanded-player-more"
             aria-label="Más opciones"
           >
@@ -345,10 +330,10 @@ export const MobileExpandedPlayer: FC = () => {
           className="flex flex-col items-center justify-center landscape:w-5/12"
         >
           <div
-            className={`border-border bg-card relative aspect-square overflow-hidden rounded-3xl border-2 shadow-2xl transition-all ${
+            className={`bg-background-tertiary relative aspect-square overflow-hidden rounded-2xl shadow-xl transition-all ${
               isDrivingMode
                 ? 'h-52 w-52 sm:h-64 sm:w-64 landscape:h-48 landscape:w-48'
-                : 'h-60 w-60 sm:h-72 sm:w-72 landscape:h-48 landscape:w-48'
+                : 'h-68 w-68 sm:h-76 sm:w-76 landscape:h-48 landscape:w-48'
             }`}
           >
             {hasValidArtwork && artwork?.url ? (
@@ -360,7 +345,7 @@ export const MobileExpandedPlayer: FC = () => {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="bg-card text-foreground-secondary flex h-full w-full items-center justify-center">
+              <div className="bg-background-tertiary text-foreground-secondary flex h-full w-full items-center justify-center">
                 <ListMusic className="size-20 opacity-30" />
               </div>
             )}
@@ -368,24 +353,18 @@ export const MobileExpandedPlayer: FC = () => {
             {showHeartBurst && (
               <div
                 data-testid="expanded-player-heart-burst"
-                className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[2px]"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/45"
               >
                 <Heart className="text-primary size-24 animate-ping fill-current" />
               </div>
             )}
-
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 py-2 text-center">
-              <span className="text-[11px] font-semibold tracking-wide text-white/90">
-                Desliza ◄ ► cambiar · 2 toques ❤️
-              </span>
-            </div>
           </div>
         </div>
 
         <div className="flex w-full flex-col justify-between gap-3 landscape:w-7/12">
           <div className="w-full text-center landscape:text-left">
             <h1
-              className={`text-foreground px-2 leading-tight font-black break-words landscape:px-0 ${
+              className={`text-foreground px-2 leading-tight font-bold break-words landscape:px-0 ${
                 isDrivingMode
                   ? 'line-clamp-2 text-2xl sm:text-3xl'
                   : 'line-clamp-2 text-xl sm:text-2xl'
@@ -394,7 +373,7 @@ export const MobileExpandedPlayer: FC = () => {
               {title}
             </h1>
             <p
-              className={`text-foreground-secondary mt-1 px-2 leading-tight font-semibold break-words landscape:px-0 ${
+              className={`text-foreground-secondary mt-1 px-2 leading-tight font-medium break-words landscape:px-0 ${
                 isDrivingMode ? 'text-lg sm:text-xl' : 'text-base'
               }`}
             >
@@ -408,7 +387,7 @@ export const MobileExpandedPlayer: FC = () => {
                   onClick={handleDislike}
                   data-testid="driving-dislike-button"
                   aria-label={tTrack('actions.dislike')}
-                  className="border-border bg-card/85 text-foreground hover:bg-background-secondary flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border-2 px-4 py-3 text-base font-bold shadow-md transition-transform active:scale-95"
+                  className="bg-background-tertiary text-foreground hover:bg-background-input flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-full px-4 py-3 text-base font-semibold transition-transform active:scale-95"
                 >
                   <ThumbsDown className="size-6" />
                   <span>Saltar / No</span>
@@ -423,10 +402,10 @@ export const MobileExpandedPlayer: FC = () => {
                       ? tTrack('actions.removeFromFavorites')
                       : tTrack('actions.addToFavorites')
                   }
-                  className={`flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border-2 px-4 py-3 text-base font-bold shadow-md transition-transform active:scale-95 ${
+                  className={`flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-full px-4 py-3 text-base font-semibold transition-transform active:scale-95 ${
                     isFavorite
-                      ? 'border-primary bg-primary/20 text-primary'
-                      : 'border-border bg-card/85 text-foreground hover:bg-background-secondary'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-background-tertiary text-foreground hover:bg-background-input'
                   }`}
                 >
                   <Heart
@@ -462,13 +441,13 @@ export const MobileExpandedPlayer: FC = () => {
                 step="0.1"
                 value={progressPercent}
                 onChange={handleSeekChange}
-                className={`bg-background-secondary accent-primary w-full cursor-pointer appearance-none rounded-full ${
-                  isDrivingMode ? 'h-4' : 'h-2'
+                className={`bg-background-input accent-primary w-full cursor-pointer appearance-none rounded-full ${
+                  isDrivingMode ? 'h-3' : 'h-1.5'
                 }`}
                 aria-label="Posición de reproducción"
               />
               <div
-                className={`text-foreground-secondary mt-1.5 flex justify-between font-bold tabular-nums ${
+                className={`text-foreground-secondary mt-1.5 flex justify-between font-medium tabular-nums ${
                   isDrivingMode ? 'text-sm' : 'text-xs'
                 }`}
               >
@@ -481,23 +460,23 @@ export const MobileExpandedPlayer: FC = () => {
               <button
                 type="button"
                 onClick={handleToggleShuffle}
-                className={`cursor-pointer rounded-xl p-2.5 transition-all active:scale-90 ${
+                className={`relative flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors active:scale-90 ${
                   shuffleEnabled
-                    ? 'text-primary font-bold'
+                    ? 'text-primary after:bg-primary after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full'
                     : 'text-foreground-secondary hover:text-foreground'
                 }`}
                 aria-label="Aleatorio"
               >
-                <Shuffle className={isDrivingMode ? 'size-7' : 'size-6'} />
+                <Shuffle className={isDrivingMode ? 'size-7' : 'size-5'} />
               </button>
 
               <button
                 type="button"
                 onClick={handleSkipPrevious}
-                className={`text-foreground hover:text-primary flex cursor-pointer items-center justify-center transition-all active:scale-90 ${
+                className={`text-foreground hover:text-primary flex cursor-pointer items-center justify-center transition-colors active:scale-90 ${
                   isDrivingMode
-                    ? 'border-border bg-card/80 size-16 rounded-2xl border shadow-lg'
-                    : 'p-2'
+                    ? 'bg-background-tertiary size-16 rounded-full'
+                    : 'size-12 rounded-full'
                 }`}
                 aria-label="Canción anterior"
               >
@@ -507,7 +486,7 @@ export const MobileExpandedPlayer: FC = () => {
               <button
                 type="button"
                 onClick={handlePlayPause}
-                className={`bg-primary text-primary-foreground flex cursor-pointer items-center justify-center rounded-full shadow-2xl transition-transform active:scale-90 ${
+                className={`bg-foreground text-background flex cursor-pointer items-center justify-center rounded-full transition-transform active:scale-90 ${
                   isDrivingMode ? 'size-20 sm:size-24' : 'size-16'
                 }`}
                 aria-label={status === 'playing' ? 'Pausar' : 'Reproducir'}
@@ -516,13 +495,13 @@ export const MobileExpandedPlayer: FC = () => {
                 {status === 'playing' ? (
                   <Pause
                     className={`fill-current ${
-                      isDrivingMode ? 'size-11' : 'size-8'
+                      isDrivingMode ? 'size-11' : 'size-7'
                     }`}
                   />
                 ) : (
                   <Play
                     className={`ml-1 fill-current ${
-                      isDrivingMode ? 'size-11' : 'size-8'
+                      isDrivingMode ? 'size-11' : 'size-7'
                     }`}
                   />
                 )}
@@ -531,10 +510,10 @@ export const MobileExpandedPlayer: FC = () => {
               <button
                 type="button"
                 onClick={handleSkipNext}
-                className={`text-foreground hover:text-primary flex cursor-pointer items-center justify-center transition-all active:scale-90 ${
+                className={`text-foreground hover:text-primary flex cursor-pointer items-center justify-center transition-colors active:scale-90 ${
                   isDrivingMode
-                    ? 'border-border bg-card/80 size-16 rounded-2xl border shadow-lg'
-                    : 'p-2'
+                    ? 'bg-background-tertiary size-16 rounded-full'
+                    : 'size-12 rounded-full'
                 }`}
                 aria-label="Siguiente canción"
               >
@@ -544,17 +523,17 @@ export const MobileExpandedPlayer: FC = () => {
               <button
                 type="button"
                 onClick={handleToggleRepeat}
-                className={`cursor-pointer rounded-xl p-2.5 transition-all active:scale-90 ${
+                className={`relative flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors active:scale-90 ${
                   repeatMode !== 'off'
-                    ? 'text-primary font-bold'
+                    ? 'text-primary after:bg-primary after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full'
                     : 'text-foreground-secondary hover:text-foreground'
                 }`}
                 aria-label="Repetir"
               >
                 {repeatMode === 'one' ? (
-                  <Repeat1 className={isDrivingMode ? 'size-7' : 'size-6'} />
+                  <Repeat1 className={isDrivingMode ? 'size-7' : 'size-5'} />
                 ) : (
-                  <Repeat className={isDrivingMode ? 'size-7' : 'size-6'} />
+                  <Repeat className={isDrivingMode ? 'size-7' : 'size-5'} />
                 )}
               </button>
             </div>
@@ -564,7 +543,7 @@ export const MobileExpandedPlayer: FC = () => {
                 type="button"
                 onClick={handleSkipNext}
                 data-testid="expanded-player-up-next"
-                className="border-border bg-card/75 hover:bg-background-secondary flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left backdrop-blur-md transition-all active:scale-98"
+                className="bg-background-tertiary hover:bg-background-input flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors active:scale-[0.98]"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   {nextArtwork?.url ? (
@@ -575,15 +554,15 @@ export const MobileExpandedPlayer: FC = () => {
                       className="size-10 shrink-0 rounded-lg object-cover"
                     />
                   ) : (
-                    <div className="bg-background-secondary text-primary flex size-10 shrink-0 items-center justify-center rounded-lg">
+                    <div className="bg-background-input text-primary flex size-10 shrink-0 items-center justify-center rounded-lg">
                       <ListMusic className="size-5" />
                     </div>
                   )}
                   <div className="flex min-w-0 flex-col">
-                    <span className="text-primary text-[10px] font-extrabold tracking-wider uppercase">
+                    <span className="text-primary text-xs font-semibold">
                       Siguiente en cola
                     </span>
-                    <span className="text-foreground truncate text-sm font-bold">
+                    <span className="text-foreground truncate text-sm font-semibold">
                       {nextTrack.title}
                     </span>
                     {nextArtist && (
@@ -598,7 +577,7 @@ export const MobileExpandedPlayer: FC = () => {
             )}
 
             {!isDrivingMode && (
-              <div className="mt-1 flex items-center justify-center gap-4 landscape:justify-start">
+              <div className="mt-1 flex items-center justify-center gap-3 landscape:justify-start">
                 <button
                   type="button"
                   onClick={() => {
@@ -607,7 +586,7 @@ export const MobileExpandedPlayer: FC = () => {
                       toggleRightSidebar();
                     }
                   }}
-                  className="border-border bg-card/80 text-foreground hover:bg-background-secondary flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all active:scale-95"
+                  className="bg-background-tertiary text-foreground hover:bg-background-input flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors active:scale-95"
                   data-testid="expanded-player-open-queue"
                 >
                   <ListEnd className="text-primary size-4" />
@@ -617,7 +596,7 @@ export const MobileExpandedPlayer: FC = () => {
                 <button
                   type="button"
                   onClick={() => openContextMenu(track)}
-                  className="border-border bg-card/80 text-foreground hover:bg-background-secondary flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all active:scale-95"
+                  className="bg-background-tertiary text-foreground hover:bg-background-input flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors active:scale-95"
                 >
                   <ListMusic className="text-primary size-4" />
                   <span>Opciones</span>

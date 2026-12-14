@@ -18,7 +18,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
   >
     <div
       aria-hidden="true"
-      class="fixed inset-0 bg-black/65 backdrop-blur-sm"
+      class="fixed inset-0 bg-black/75"
       data-headlessui-state="open"
       data-open=""
     />
@@ -33,14 +33,14 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
       transition="[object Object]"
     >
       <div
-        class="relative rounded-3xl border border-white/[0.1] bg-[#10141e]/96 shadow-[0_24px_64px_rgba(0,0,0,0.72)] backdrop-blur-2xl aurora-settings-panel flex h-[92vh] max-h-[900px] w-[95vw] max-w-6xl min-w-0 flex-row overflow-hidden p-0 max-sm:flex-col sm:h-[80vh] sm:w-[80vw]"
+        class="bg-background-tertiary border-border relative rounded-2xl border shadow-xl aurora-settings-panel flex h-[92vh] max-h-[900px] w-[95vw] max-w-6xl min-w-0 flex-row overflow-hidden p-0 max-sm:flex-col sm:h-[80vh] sm:w-[80vw]"
         data-headlessui-state="open"
         data-open=""
         id="headlessui-dialog-panel-:r9:"
       >
         <button
           aria-label="Close"
-          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border hover:border-white/[0.18] size-8 justify-center text-foreground-secondary hover:text-foreground absolute top-3.5 right-3.5 z-30 rounded-full border-white/[0.08] bg-white/[0.06] hover:bg-white/[0.12]"
+          class="focus-visible:outline-primary inline-flex cursor-pointer items-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 border-0 size-8 justify-center text-foreground-secondary hover:text-foreground absolute top-3.5 right-3.5 z-30 rounded-full border-white/[0.08] bg-white/[0.06] hover:bg-white/[0.12]"
           data-headlessui-state=""
           data-testid="dialog-x-close"
           type="button"
@@ -67,13 +67,13 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
           </svg>
         </button>
         <nav
-          class="scrollbar-none flex w-60 shrink-0 flex-col gap-2 overflow-y-auto border-r border-white/[0.07] bg-[#0b0e16]/85 p-4 max-sm:w-full max-sm:flex-row max-sm:overflow-x-auto max-sm:border-r-0 max-sm:border-b max-sm:p-2 max-sm:pr-16"
+          class="scrollbar-none border-border bg-background-secondary flex w-60 shrink-0 flex-col gap-2 overflow-y-auto border-r p-4 max-sm:w-full max-sm:flex-row max-sm:overflow-x-auto max-sm:border-r-0 max-sm:border-b max-sm:p-2 max-sm:pr-16"
         >
           <div
             class="flex w-full flex-col items-stretch gap-1 max-sm:w-auto max-sm:flex-row max-sm:items-center"
           >
             <button
-              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-white/[0.05]"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-background-tertiary"
               data-headlessui-state=""
               data-testid="settings-tab-general"
               type="button"
@@ -119,7 +119,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
               </span>
             </button>
             <button
-              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-white/[0.05]"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-background-tertiary"
               data-headlessui-state=""
               data-testid="settings-tab-sync"
               type="button"
@@ -155,7 +155,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
               </span>
             </button>
             <button
-              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm whitespace-nowrap text-foreground border border-white/[0.09] bg-gradient-to-r from-[#14d8a3]/18 to-white/[0.05] font-semibold hover:bg-gradient-to-r hover:from-[#14d8a3]/22 hover:to-white/[0.07]"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-lg px-3.5 text-sm whitespace-nowrap text-foreground bg-background-input hover:bg-border-input font-semibold"
               data-headlessui-state=""
               data-testid="settings-tab-plugins"
               type="button"
@@ -195,7 +195,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
               </span>
             </button>
             <button
-              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-white/[0.05]"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-background-tertiary"
               data-headlessui-state=""
               data-testid="settings-tab-logs"
               type="button"
@@ -237,7 +237,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
               </span>
             </button>
             <button
-              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-white/[0.05]"
+              class="focus-visible:outline-primary inline-flex cursor-pointer items-center transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-10 py-2 relative w-full shrink-0 justify-start gap-2.5 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap text-foreground-secondary hover:text-foreground hover:bg-background-tertiary"
               data-headlessui-state=""
               data-testid="settings-tab-whats-new"
               type="button"
@@ -282,7 +282,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
             </button>
           </div>
           <div
-            class="mt-auto w-full border-t border-white/[0.07] pt-4 max-sm:hidden"
+            class="border-border mt-auto w-full border-t pt-4 max-sm:hidden"
           >
             <div
               class="flex flex-col items-center gap-2"
@@ -292,7 +292,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
               >
                 <div>
                   <button
-                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground bg-transparent hover:bg-white/[0.06] size-8 justify-center"
+                    class="focus-visible:outline-primary inline-flex cursor-pointer items-center rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-foreground-secondary hover:text-foreground hover:bg-background-tertiary bg-transparent size-8 justify-center"
                     data-headlessui-state=""
                     type="button"
                   >
@@ -316,7 +316,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
               <span
                 class="cursor-text text-xs select-all"
               >
-                v1.48.84 (e046a0a)
+                v1.48.85 (eda64f2)
               </span>
             </div>
           </div>
@@ -352,7 +352,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                     <button
                       aria-controls="headlessui-tabs-panel-:rf:"
                       aria-selected="false"
-                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-transparent h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 text-foreground bg-background-input hover:bg-border-input"
                       data-headlessui-state=""
                       id="headlessui-tabs-tab-:rb:"
                       role="tab"
@@ -364,7 +364,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                     <button
                       aria-controls="headlessui-tabs-panel-:rh:"
                       aria-selected="true"
-                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-foreground text-background hover:bg-foreground hover:text-background shadow-sm"
+                      class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 h-9 shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 bg-foreground text-background hover:bg-foreground hover:text-background"
                       data-headlessui-state="hover"
                       data-hover=""
                       data-selected=""
@@ -414,7 +414,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 class="flex w-full flex-col gap-2"
                               >
                                 <input
-                                  class="text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none bg-background-input h-10 text-sm rounded-xl border border-white/[0.09]"
+                                  class="text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none bg-background-input h-10 text-sm border-border rounded-xl border"
                                   data-headlessui-state=""
                                   id="input-:rj:"
                                   placeholder="Search plugins..."
@@ -430,7 +430,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                               >
                                 <button
                                   aria-checked="true"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] border-foreground bg-foreground text-background shadow-sm"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] bg-foreground text-background"
                                   role="radio"
                                   type="button"
                                 >
@@ -438,7 +438,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 </button>
                                 <button
                                   aria-checked="false"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] text-foreground bg-background-input hover:bg-border-input"
                                   role="radio"
                                   type="button"
                                 >
@@ -446,7 +446,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 </button>
                                 <button
                                   aria-checked="false"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] text-foreground bg-background-input hover:bg-border-input"
                                   role="radio"
                                   type="button"
                                 >
@@ -454,7 +454,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 </button>
                                 <button
                                   aria-checked="false"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] text-foreground bg-background-input hover:bg-border-input"
                                   role="radio"
                                   type="button"
                                 >
@@ -462,7 +462,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 </button>
                                 <button
                                   aria-checked="false"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] text-foreground bg-background-input hover:bg-border-input"
                                   role="radio"
                                   type="button"
                                 >
@@ -470,7 +470,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 </button>
                                 <button
                                   aria-checked="false"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] text-foreground bg-background-input hover:bg-border-input"
                                   role="radio"
                                   type="button"
                                 >
@@ -478,7 +478,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 </button>
                                 <button
                                   aria-checked="false"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] text-foreground bg-background-input hover:bg-border-input"
                                   role="radio"
                                   type="button"
                                 >
@@ -486,7 +486,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 </button>
                                 <button
                                   aria-checked="false"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] text-foreground bg-background-input hover:bg-border-input"
                                   role="radio"
                                   type="button"
                                 >
@@ -494,7 +494,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                 </button>
                                 <button
                                   aria-checked="false"
-                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] text-foreground-secondary hover:text-foreground border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.08]"
+                                  class="inline-flex cursor-pointer items-center justify-center rounded-full border-0 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 active:scale-[0.97] text-foreground bg-background-input hover:bg-border-input"
                                   role="radio"
                                   type="button"
                                 >
@@ -566,7 +566,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                       class="flex shrink-0 items-center justify-end sm:justify-start"
                                     >
                                       <button
-                                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
+                                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 h-9 px-3.5 text-sm w-28 rounded-full"
                                         data-headlessui-state=""
                                         type="button"
                                       >
@@ -655,7 +655,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                       class="flex shrink-0 items-center justify-end sm:justify-start"
                                     >
                                       <button
-                                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
+                                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 h-9 px-3.5 text-sm w-28 rounded-full"
                                         data-headlessui-state=""
                                         type="button"
                                       >
@@ -744,7 +744,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
                                       class="flex shrink-0 items-center justify-end sm:justify-start"
                                     >
                                       <button
-                                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-primary/80 border shadow-[0_6px_18px_rgba(20,216,163,0.25)] hover:brightness-110 h-9 px-3.5 text-sm w-28 rounded-full"
+                                        class="focus-visible:outline-primary inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-[background-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 text-primary-foreground bg-primary border-0 hover:brightness-105 h-9 px-3.5 text-sm w-28 rounded-full"
                                         data-headlessui-state=""
                                         type="button"
                                       >

@@ -126,14 +126,14 @@ const CarModeOverlayContent: FC = () => {
       {/* Top Header Bar */}
       <div className="aurora-car-header relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-2 px-6 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-2">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 rounded-full border border-zinc-700/60 bg-zinc-800/80 px-3.5 py-1.5 shadow-lg backdrop-blur-md">
-            <Car size={18} className="text-emerald-400" />
-            <span className="text-xs font-bold tracking-wider text-zinc-200 uppercase">
+          <div className="bg-background-tertiary border-border flex items-center gap-2 rounded-full border px-3.5 py-1.5">
+            <Car size={18} className="text-primary" />
+            <span className="text-foreground text-xs font-bold tracking-wider uppercase">
               Modo Coche
             </span>
             {isBluetoothConnected && (
-              <span className="flex items-center gap-1 border-l border-zinc-700 pl-1 text-[11px] font-medium text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="border-border text-primary flex items-center gap-1 border-l pl-2 text-xs font-medium">
+                <span className="bg-primary h-1.5 w-1.5 rounded-full" />
                 {bluetoothDeviceName || 'Bluetooth'}
               </span>
             )}
@@ -182,7 +182,7 @@ const CarModeOverlayContent: FC = () => {
 
         {/* Track Title & Artist */}
         <div className="w-full max-w-lg space-y-1.5 px-4 text-center">
-          <h1 className="text-2xl font-extrabold tracking-tight break-words whitespace-normal text-white drop-shadow-md sm:text-4xl">
+          <h1 className="text-foreground text-2xl font-bold tracking-tight break-words whitespace-normal sm:text-4xl">
             {currentTrack?.title ?? 'Sin reproducción'}
           </h1>
           <p className="text-lg font-semibold break-words whitespace-normal text-zinc-300 sm:text-2xl">

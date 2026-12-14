@@ -68,7 +68,7 @@ const ArtistCard: FC<ArtistCardProps> = ({
         }}
         title={removeLabel}
         aria-label={removeLabel}
-        className="hover:bg-accent-red absolute top-3.5 right-3.5 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/70 text-white opacity-0 shadow-md backdrop-blur-md transition-all group-hover:opacity-100 hover:scale-105 focus-visible:opacity-100 active:scale-95"
+        className="hover:bg-accent-red absolute top-3.5 right-3.5 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-black/80 text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100 hover:scale-105 focus-visible:opacity-100 active:scale-95"
       >
         <Trash2 size={14} />
       </button>
@@ -108,12 +108,12 @@ export const FavoriteArtists: FC = () => {
         />
       ) : (
         <div className="relative flex h-full min-h-0 w-full flex-col gap-4">
-          <div className="flex shrink-0 items-center justify-between rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 py-2.5">
+          <div className="bg-background-tertiary flex shrink-0 items-center justify-between rounded-xl px-4 py-2.5">
             <div className="flex items-center gap-2.5">
               <span className="text-foreground text-sm font-semibold">
                 {t('artists.title')}
               </span>
-              <span className="text-foreground-secondary rounded-full border border-white/[0.08] bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium tabular-nums">
+              <span className="text-foreground-secondary bg-background-input rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums">
                 {sortedArtists.length}
               </span>
             </div>

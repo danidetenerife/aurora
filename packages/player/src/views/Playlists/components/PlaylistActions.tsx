@@ -37,7 +37,7 @@ export const PlaylistActions: FC<PlaylistActionsProps> = ({
       <Button
         onClick={handlePlayAll}
         data-testid="play-all-button"
-        className="rounded-full px-5 shadow-[0_8px_22px_rgba(20,216,163,0.22)]"
+        className="rounded-full px-5"
       >
         <PlayIcon size={16} className="fill-current" />
         {t('play')}

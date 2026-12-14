@@ -88,7 +88,7 @@ export const ArtistErrorBanner: FC<ArtistErrorBannerProps> = ({
   return (
     <div
       data-testid="artist-error-banner"
-      className="border-accent-red/30 bg-accent-red/[0.08] text-foreground mx-4 my-3 rounded-2xl border p-4 backdrop-blur-md md:mx-6"
+      className="border-accent-red/30 bg-background-tertiary text-foreground mx-4 my-3 rounded-2xl border p-4 md:mx-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">

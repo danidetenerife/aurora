@@ -118,14 +118,13 @@ export const MobileQueueStyleTrackList: FC<MobileQueueStyleTrackListProps> = ({
                 event.stopPropagation();
                 openContextMenu(track);
               }}
-              className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-2.5 transition-all active:scale-[0.99] ${
+              className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-xl p-2.5 transition-colors active:scale-[0.99] ${
                 isCurrent
-                  ? 'border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_15px_rgba(16,185,129,0.15)]'
-                  : 'border-white/5 bg-white/[0.03] hover:bg-white/[0.08]'
+                  ? 'bg-background-tertiary'
+                  : 'hover:bg-background-tertiary bg-transparent'
               }`}
             >
-              {/* Thumbnail */}
-              <div className="flex size-13 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black/40">
+              <div className="bg-background-tertiary flex size-13 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                 {artworkUrl ? (
                   <img
                     src={artworkUrl}
@@ -136,23 +135,22 @@ export const MobileQueueStyleTrackList: FC<MobileQueueStyleTrackListProps> = ({
                 ) : (
                   <CassetteTape
                     size={28}
-                    className="text-white/20"
+                    className="text-foreground-secondary opacity-40"
                     absoluteStrokeWidth
                   />
                 )}
               </div>
 
-              {/* Title & Artist without truncation */}
               <div className="flex min-w-0 flex-1 flex-col justify-center">
                 <span
-                  className={`text-sm leading-snug font-bold break-words ${
-                    isCurrent ? 'font-black text-emerald-400' : 'text-white'
+                  className={`text-sm leading-snug font-semibold break-words ${
+                    isCurrent ? 'text-primary font-bold' : 'text-foreground'
                   }`}
                 >
                   {track.title}
                 </span>
                 {artistName && (
-                  <span className="mt-0.5 text-xs leading-snug break-words text-zinc-400">
+                  <span className="text-foreground-secondary mt-0.5 text-xs leading-snug break-words">
                     {artistName}
                   </span>
                 )}

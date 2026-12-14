@@ -25,10 +25,10 @@ export const TabsTab: FC<TabsTabProps> = ({
           variant="text"
           size="sm"
           className={cn(
-            'shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all duration-200',
+            'shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
             selected
-              ? 'bg-foreground text-background hover:bg-foreground hover:text-background shadow-sm'
-              : 'text-foreground-secondary hover:text-foreground hover:bg-white/[0.06]',
+              ? 'bg-foreground text-background hover:bg-foreground hover:text-background'
+              : 'text-foreground bg-background-input hover:bg-border-input',
             tabClassName,
             className,
           )}

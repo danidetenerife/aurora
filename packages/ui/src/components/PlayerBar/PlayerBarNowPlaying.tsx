@@ -28,7 +28,7 @@ export const PlayerBarNowPlaying: FC<PlayerBarNowPlayingProps> = ({
       className,
     )}
   >
-    <div className="bg-background-tertiary relative size-11 shrink-0 overflow-hidden rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.4)] ring-1 ring-white/10 sm:size-13">
+    <div className="bg-background-tertiary relative size-11 shrink-0 overflow-hidden rounded-md sm:size-13">
       {coverUrl ? (
         <img
           src={coverUrl}

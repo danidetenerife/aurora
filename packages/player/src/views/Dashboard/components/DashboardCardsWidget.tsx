@@ -100,7 +100,7 @@ export const DashboardCardsWidget = <T,>({
                   onClick={item.onClick}
                   className="focus-visible:outline-primary flex w-32 flex-none cursor-pointer snap-start flex-col items-center rounded-2xl p-1 text-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]"
                 >
-                  <div className="border-border bg-card relative aspect-square w-full overflow-hidden rounded-full border">
+                  <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-full">
                     {item.imageUrl ? (
                       <img
                         src={item.imageUrl}
@@ -136,8 +136,8 @@ export const DashboardCardsWidget = <T,>({
                 data-testid="card"
                 className={
                   isGrid
-                    ? 'group border-border bg-background-secondary hover:bg-card relative flex w-full flex-col rounded-2xl border p-2 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] select-none'
-                    : 'group border-border bg-background-secondary hover:bg-card relative flex w-40 flex-none snap-start flex-col rounded-2xl border p-2 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] select-none'
+                    ? 'group bg-background-tertiary hover:bg-background-input relative flex w-full flex-col rounded-xl p-2 transition-colors duration-150 select-none'
+                    : 'group bg-background-tertiary hover:bg-background-input relative flex w-40 flex-none snap-start flex-col rounded-xl p-2 transition-colors duration-150 select-none'
                 }
               >
                 <button
@@ -261,7 +261,7 @@ const DashboardCardsDesktopNewReleases = <T,>({
           {result.providerName && (
             <span
               data-testid="cards-row-badge"
-              className="text-foreground-secondary rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-xs leading-4 font-medium"
+              className="text-foreground-secondary bg-background-input rounded-full px-2.5 py-0.5 text-xs leading-4 font-medium"
             >
               {result.providerName}
             </span>
@@ -269,7 +269,7 @@ const DashboardCardsDesktopNewReleases = <T,>({
         </div>
 
         {totalPages > 1 && (
-          <div className="text-foreground-secondary flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-xs font-medium">
+          <div className="text-foreground-secondary bg-background-input flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium">
             <Button
               variant="text"
               size="icon"
@@ -303,33 +303,33 @@ const DashboardCardsDesktopNewReleases = <T,>({
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-4 @[520px]:grid-cols-3 @[740px]:grid-cols-4 @[960px]:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 @[520px]:grid-cols-3 @[740px]:grid-cols-4 @[960px]:grid-cols-5">
         {paginatedItems.map((item) => (
           <div
             key={item.id}
             data-testid="card"
-            className="group bg-card/85 hover:bg-background-tertiary/90 relative flex flex-col rounded-2xl border border-white/[0.06] p-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] select-none hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_16px_34px_-14px_rgba(0,0,0,0.75)]"
+            className="group hover:bg-background-tertiary relative flex flex-col rounded-xl bg-transparent p-3 transition-colors duration-150 select-none"
           >
             <button
               type="button"
               onClick={item.onClick}
               className="focus-visible:outline-primary flex w-full cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.99]"
             >
-              <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-xl ring-1 ring-white/[0.06]">
+              <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-lg">
                 {item.imageUrl ? (
                   <img
                     src={item.imageUrl}
                     alt={item.title}
-                    className="size-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                    className="size-full object-cover"
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <div className="text-foreground-secondary flex size-full items-center justify-center bg-gradient-to-br from-[#1b2232] to-[#111520]">
+                  <div className="text-foreground-secondary bg-background-input flex size-full items-center justify-center">
                     <Disc3 className="size-9 opacity-45" aria-hidden="true" />
                   </div>
                 )}
-                <div className="bg-primary text-primary-foreground absolute right-2.5 bottom-2.5 flex size-10 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-[0_8px_22px_rgba(20,216,163,0.45)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="bg-primary text-primary-foreground absolute right-2 bottom-2 flex size-11 translate-y-2 items-center justify-center rounded-full opacity-0 shadow-md transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100">
                   <Play
                     className="ml-0.5 size-4 fill-current"
                     aria-hidden="true"

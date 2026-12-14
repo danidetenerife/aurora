@@ -10,7 +10,7 @@ import {
 import { cn } from '../../utils';
 
 const inputVariants = cva(
-  'text-foreground placeholder:text-foreground-secondary focus-visible:border-primary/60 focus-visible:ring-primary/25 w-full px-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none',
+  'text-foreground placeholder:text-foreground-secondary focus-visible:border-foreground w-full px-3.5 transition-colors focus-visible:outline-none',
   {
     variants: {
       variant: {
@@ -19,11 +19,11 @@ const inputVariants = cva(
         number: '',
         password: '',
         borderless:
-          '!rounded-none rounded-none !border-r-0 !border-l-0 border-t-transparent border-b-white/[0.12] px-4 outline-none focus-visible:ring-0 focus-visible:ring-offset-0',
+          'border-b-border !rounded-none rounded-none !border-r-0 !border-l-0 border-t-transparent px-4 outline-none focus-visible:ring-0 focus-visible:ring-offset-0',
       },
       tone: {
         primary: 'bg-background-input',
-        secondary: 'bg-[#131722]',
+        secondary: 'bg-background-input',
       },
       size: {
         sm: 'h-9 text-sm',
@@ -35,7 +35,7 @@ const inputVariants = cva(
         error: 'border-accent-red',
       },
       withAddon: {
-        false: 'rounded-xl border border-white/[0.09]',
+        false: 'border-border rounded-xl border',
         true: 'rounded-l-xl border-0 focus-visible:ring-0 focus-visible:ring-offset-0',
       },
     },
@@ -102,7 +102,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         </label>
       )}
       {endAddon ? (
-        <div className="focus-within:border-primary/60 focus-within:ring-primary/20 inline-flex w-full items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#131722] transition-colors focus-within:ring-2">
+        <div className="border-border bg-background-input focus-within:border-foreground inline-flex w-full items-stretch overflow-hidden rounded-xl border transition-colors">
           <HeadlessInput
             as="input"
             id={inputId}
@@ -126,7 +126,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             )}
             {...rest}
           />
-          <div className="text-foreground-secondary flex items-center gap-2 border-l border-white/[0.07] bg-white/[0.04] px-3 text-sm">
+          <div className="text-foreground-secondary border-border flex items-center gap-2 border-l px-3 text-sm">
             {endAddon}
           </div>
         </div>

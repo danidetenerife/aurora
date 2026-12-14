@@ -168,10 +168,10 @@ const DashboardContent: FC<{ isStartingUp: boolean }> = ({ isStartingUp }) => {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setSelectedSection(pill.id)}
-                className={`focus-visible:outline-primary flex-none cursor-pointer rounded-full border px-3.5 py-1.5 text-sm leading-5 font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] ${
+                className={`focus-visible:outline-primary flex-none cursor-pointer rounded-full border-0 px-3.5 py-1.5 text-sm leading-5 font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] ${
                   isActive
-                    ? 'border-foreground bg-foreground text-background font-semibold'
-                    : 'bg-card/85 text-foreground hover:bg-background-tertiary border-white/[0.08]'
+                    ? 'bg-foreground text-background font-semibold'
+                    : 'bg-background-input text-foreground hover:bg-border-input'
                 }`}
               >
                 {pill.title}

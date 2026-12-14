@@ -524,12 +524,12 @@
 }
 
 .aurora-mobile-page-rows tr[data-active-track='true'] {
-  background-color: rgba(20, 216, 163, 0.12) !important;
-  border-radius: 12px;
+  background-color: var(--background-tertiary) !important;
+  border-radius: 10px;
 }
 
 .aurora-mobile-page-rows tr[data-active-track='true'] button span:first-child {
-  color: #14d8a3 !important;
+  color: var(--primary) !important;
   font-weight: 600 !important;
 }
 
@@ -542,8 +542,8 @@
 .aurora-mobile-page-rows td img {
   width: 48px;
   height: 48px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  box-shadow: none;
 }
 
 .aurora-mobile-page-rows .line-clamp-2,
@@ -717,9 +717,9 @@
   height: 52px;
   gap: 4px;
   margin-bottom: 6px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--background-secondary);
+  border: 0;
+  border-radius: 10px;
+  background: var(--background-tertiary);
 }
 .mobile-artist-open {
   display: flex;

@@ -33,7 +33,7 @@ export const PlayerBarSeekBar: FC<PlayerSeekBarProps> = ({
     <div
       className={cn('flex w-full items-center gap-2.5 select-none', className)}
     >
-      <span className="text-foreground-secondary w-9 text-right text-[11px] font-medium tabular-nums">
+      <span className="text-foreground-secondary w-9 text-right text-xs font-medium tabular-nums">
         {formatTimeSeconds(elapsedSeconds)}
       </span>
       <div
@@ -48,7 +48,7 @@ export const PlayerBarSeekBar: FC<PlayerSeekBarProps> = ({
       >
         <div
           className={cn(
-            'relative h-1.5 w-full overflow-hidden rounded-full bg-white/[0.12] transition-[height] duration-150 group-hover:h-2',
+            'bg-background-input relative h-1 w-full overflow-hidden rounded-full transition-[height] duration-150 group-hover:h-1.5',
           )}
         >
           {isLoading && (
@@ -56,19 +56,19 @@ export const PlayerBarSeekBar: FC<PlayerSeekBarProps> = ({
           )}
           {!isLoading && (
             <div
-              className="bg-primary h-full rounded-full transition-none"
+              className="bg-foreground group-hover:bg-primary h-full rounded-full transition-colors duration-150"
               style={{ width: `${clamped}%` }}
             />
           )}
         </div>
         {!isLoading && (
           <div
-            className="pointer-events-none absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-white shadow-[0_0_10px_rgba(20,216,163,0.65)] transition-transform duration-150 group-hover:scale-100"
+            className="bg-foreground pointer-events-none absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full shadow-sm transition-transform duration-150 group-hover:scale-100"
             style={{ left: `${clamped}%` }}
           />
         )}
       </div>
-      <span className="text-foreground-secondary w-10 text-left text-[11px] font-medium tabular-nums">
+      <span className="text-foreground-secondary w-10 text-left text-xs font-medium tabular-nums">
         {formatTimeSeconds(-Math.abs(remainingSeconds))}
       </span>
     </div>

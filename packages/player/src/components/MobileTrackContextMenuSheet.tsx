@@ -306,20 +306,17 @@ export const MobileTrackContextMenuSheet: FC = () => {
 
   return (
     <>
-      {/* Backdrop */}
       <div
         data-testid="mobile-context-menu-backdrop"
-        className="animate-in fade-in fixed inset-0 z-[60] bg-black/75 backdrop-blur-md duration-200"
+        className="animate-in fade-in fixed inset-0 z-[60] bg-black/75 duration-200"
         onClick={handleDismiss}
       />
 
-      {/* Slide-up Bottom Sheet */}
       <div
         data-testid="mobile-context-menu-sheet"
-        className="animate-in slide-in-from-bottom fixed inset-x-0 bottom-0 z-[60] flex max-h-[85vh] flex-col overflow-y-auto rounded-t-3xl border-t border-white/[0.1] bg-[#10141e]/96 p-5 pb-10 shadow-[0_24px_70px_rgba(0,0,0,0.68)] backdrop-blur-2xl duration-300 select-none"
+        className="animate-in slide-in-from-bottom bg-background-secondary border-border fixed inset-x-0 bottom-0 z-[60] flex max-h-[85vh] flex-col overflow-y-auto rounded-t-2xl border-t p-5 pb-10 shadow-xl duration-200 select-none"
       >
-        {/* Grab handle */}
-        <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-white/20" />
+        <div className="bg-border-input mx-auto mb-4 h-1 w-10 rounded-full" />
 
         {/* View 1: Main Actions */}
         {sheetView === 'main' && (

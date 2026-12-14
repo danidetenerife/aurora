@@ -105,7 +105,7 @@
   /* Typography */
   --font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
   --default-font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-family-heading: 'Bricolage Grotesque', var(--default-font-family);
+  --font-family-heading: var(--font-family);
   --font-family-mono:
     'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
@@ -152,28 +152,29 @@
 }
 
 [data-theme='dark'] {
-  --background: #07080c;
-  --background-secondary: #10131b;
-  --background-tertiary: #1e2433;
-  --background-input: #141824;
-  --card: #151924;
+  --background: #000000;
+  --background-secondary: #181818;
+  --background-tertiary: #1f1f1f;
+  --background-input: #272727;
+  --card: #181818;
 
-  --foreground: #f4f7fb;
-  --foreground-secondary: #929cb2;
-  --foreground-input: #f4f7fb;
+  --foreground: #ffffff;
+  --foreground-secondary: #a3a3a3;
+  --foreground-input: #ffffff;
   --text-secondary: var(--foreground-secondary);
 
-  --primary: #14d8a3;
-  --primary-foreground: #041510;
+  --primary: #22c58b;
+  --primary-foreground: #000000;
 
-  --border: #222838;
-  --border-input: #272e40;
-  --dark-border: #222838;
+  --border: #272727;
+  --border-input: #313131;
+  --dark-border: #272727;
+  --ring: #22c58b;
 
-  --accent-green: #14d8a3;
-  --accent-yellow: #f5b942;
+  --accent-green: #22c58b;
+  --accent-yellow: #eab308;
   --accent-purple: #a78bfa;
-  --accent-blue: #4f8cff;
+  --accent-blue: #60a5fa;
   --accent-orange: #fb923c;
   --accent-cyan: #22d3ee;
   --accent-red: #f43f5e;

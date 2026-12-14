@@ -496,7 +496,7 @@ exports[`ListeningClock > (Snapshot) renders a full day of listening data 1`] = 
           Busiest hour
         </span>
         <span
-          class="font-heading text-3xl leading-none font-extrabold"
+          class="font-heading text-3xl leading-none font-bold"
           data-testid="listening-clock-busiest-hour"
         >
           20:00
@@ -511,7 +511,7 @@ exports[`ListeningClock > (Snapshot) renders a full day of listening data 1`] = 
           Time during busiest hour
         </span>
         <span
-          class="font-heading text-3xl leading-none font-extrabold"
+          class="font-heading text-3xl leading-none font-bold"
           data-testid="listening-clock-busiest-value"
         >
           110m

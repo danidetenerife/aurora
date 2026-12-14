@@ -167,7 +167,7 @@ export const QueueHeaderActions: FC = () => {
               onClick={() => setMenuOpen(false)}
             />
             <div
-              className="border-border bg-background-secondary animate-in fade-in zoom-in-95 absolute top-full right-0 z-50 mt-2 min-w-[200px] rounded-xl border p-1 shadow-2xl backdrop-blur-xl duration-100"
+              className="border-border bg-background-tertiary animate-in fade-in zoom-in-95 absolute top-full right-0 z-50 mt-2 min-w-[200px] rounded-xl border p-1 shadow-lg duration-100"
               role="menu"
             >
               <button

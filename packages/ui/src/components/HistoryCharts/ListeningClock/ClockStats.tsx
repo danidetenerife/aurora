@@ -20,7 +20,7 @@ export const ClockStats: FC<ClockStatsProps> = ({
       </span>
       <span
         data-testid="listening-clock-busiest-hour"
-        className="font-heading text-3xl leading-none font-extrabold"
+        className="font-heading text-3xl leading-none font-bold"
       >
         {busiestHour}
       </span>
@@ -31,7 +31,7 @@ export const ClockStats: FC<ClockStatsProps> = ({
       </span>
       <span
         data-testid="listening-clock-busiest-value"
-        className="font-heading text-3xl leading-none font-extrabold"
+        className="font-heading text-3xl leading-none font-bold"
       >
         {busiestHourValue}
       </span>

@@ -14,12 +14,12 @@ export const ChartTooltip = forwardRef<HTMLDivElement, ChartTooltipProps>(
       role="tooltip"
       data-testid={testId}
       style={style}
-      className="pointer-events-none z-50 flex flex-col gap-0.5 rounded-xl border border-white/[0.1] bg-[#131825]/96 px-2.5 py-1.5 whitespace-nowrap shadow-[0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+      className="bg-background-tertiary border-border pointer-events-none z-50 flex flex-col gap-0.5 rounded-lg border px-2.5 py-1.5 whitespace-nowrap shadow-md"
     >
-      <span className="font-heading text-sm leading-none font-extrabold">
+      <span className="font-heading text-sm leading-none font-bold">
         {value}
       </span>
-      <span className="text-foreground-secondary font-mono text-[10px]">
+      <span className="text-foreground-secondary font-mono text-xs">
         {label}
       </span>
     </div>
