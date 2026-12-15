@@ -121,50 +121,53 @@ const CarModeOverlayContent: FC = () => {
   return (
     <div
       data-testid="car-mode-overlay"
-      className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-zinc-950 text-white select-none"
+      className="bg-background text-foreground fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden select-none"
     >
-      {/* Top Header Bar */}
       <div className="aurora-car-header relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-2 px-6 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-2">
         <div className="flex items-center gap-3">
-          <div className="bg-background-tertiary border-border flex items-center gap-2 rounded-full border px-3.5 py-1.5">
+          <div className="bg-background-tertiary flex items-center gap-2 rounded-full px-3.5 py-1.5">
             <Car size={18} className="text-primary" />
-            <span className="text-foreground text-xs font-bold tracking-wider uppercase">
+            <span className="text-foreground text-xs font-bold">
               Modo Coche
             </span>
             {isBluetoothConnected && (
-              <span className="border-border text-primary flex items-center gap-1 border-l pl-2 text-xs font-medium">
-                <span className="bg-primary h-1.5 w-1.5 rounded-full" />
+              <span className="border-border text-primary border-l pl-2 text-xs font-medium">
                 {bluetoothDeviceName || 'Bluetooth'}
               </span>
             )}
           </div>
         </div>
 
-        <button
-          onClick={exitCarMode}
-          className="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800/90 px-4 py-2 text-sm font-bold text-zinc-200 shadow-md transition-all hover:bg-zinc-700 active:scale-95"
-        >
-          <ChevronDown size={18} />
-          <span>Salir</span>
-        </button>
-        <button
-          onClick={handleToggleRepeat}
-          className={`flex size-11 items-center justify-center rounded-full border text-zinc-200 transition-all active:scale-95 ${
-            repeatMode !== 'off'
-              ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-400'
-              : 'border-zinc-700 bg-zinc-800/90 hover:bg-zinc-700'
-          }`}
-          title="Repetir"
-          aria-label="Repetir"
-        >
-          {repeatMode === 'one' ? <Repeat1 size={21} /> : <Repeat size={21} />}
-        </button>
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={handleToggleRepeat}
+            className={`flex size-11 items-center justify-center rounded-full transition-colors active:scale-95 ${
+              repeatMode !== 'off'
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-background-input text-foreground hover:bg-background-hover'
+            }`}
+            title="Repetir"
+            aria-label="Repetir"
+          >
+            {repeatMode === 'one' ? (
+              <Repeat1 size={21} />
+            ) : (
+              <Repeat size={21} />
+            )}
+          </button>
+
+          <button
+            onClick={exitCarMode}
+            className="bg-background-input text-foreground hover:bg-background-hover flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors active:scale-95"
+          >
+            <ChevronDown size={18} />
+            <span>Salir</span>
+          </button>
+        </div>
       </div>
 
-      {/* Main Track Display (Center) */}
       <div className="aurora-car-track relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-6 py-2">
-        {/* Giant Artwork */}
-        <div className="relative mb-6 flex aspect-square max-h-[36vh] w-auto items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700/80 bg-zinc-900 shadow-2xl sm:max-h-[44vh]">
+        <div className="bg-background-secondary relative mb-6 flex aspect-square max-h-[36vh] w-auto items-center justify-center overflow-hidden rounded-2xl sm:max-h-[44vh]">
           {artwork?.url && brokenUrl !== artwork.url ? (
             <img
               src={artwork.url}
@@ -174,27 +177,24 @@ const CarModeOverlayContent: FC = () => {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-zinc-900 text-zinc-600">
+            <div className="bg-background-secondary text-foreground-muted flex h-full w-full items-center justify-center">
               <Music size={80} />
             </div>
           )}
         </div>
 
-        {/* Track Title & Artist */}
         <div className="w-full max-w-lg space-y-1.5 px-4 text-center">
           <h1 className="text-foreground text-2xl font-bold tracking-tight break-words whitespace-normal sm:text-4xl">
             {currentTrack?.title ?? 'Sin reproducción'}
           </h1>
-          <p className="text-lg font-semibold break-words whitespace-normal text-zinc-300 sm:text-2xl">
+          <p className="text-foreground-secondary text-lg font-medium break-words whitespace-normal sm:text-2xl">
             {currentTrack?.artists?.[0]?.name ?? 'Aurora'}
           </p>
         </div>
       </div>
 
-      {/* Bottom Controls Area */}
-      <div className="aurora-car-player relative z-10 mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-4 border-t border-zinc-800/80 bg-zinc-900 px-6 pt-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
-        {/* Scrubber / Progress Bar */}
-        <div className="w-full space-y-1">
+      <div className="aurora-car-player bg-background-secondary border-border relative z-10 mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-4 border-t px-6 pt-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
+        <div className="w-full space-y-1.5">
           <div className="relative flex items-center">
             <input
               type="range"
@@ -214,33 +214,31 @@ const CarModeOverlayContent: FC = () => {
                   setSeekingValue(null);
                 }
               }}
-              className="h-3 w-full cursor-pointer appearance-none rounded-lg bg-zinc-800 accent-emerald-500"
+              className="bg-background-input accent-primary h-2.5 w-full cursor-pointer appearance-none rounded-full"
             />
           </div>
-          <div className="flex justify-between px-0.5 text-sm font-bold text-zinc-400">
+          <div className="text-foreground-secondary flex justify-between px-0.5 text-sm font-medium tabular-nums">
             <span>{formatSeconds(effectiveTime)}</span>
             <span>{formatSeconds(duration)}</span>
           </div>
         </div>
 
-        {/* Giant Primary Buttons */}
-        <div className="aurora-driving-controls flex flex-col items-center gap-3 px-2 sm:px-6">
-          <div className="flex w-full items-center justify-center gap-4">
+        <div className="aurora-driving-controls flex flex-col items-center gap-3.5 px-2 sm:px-6">
+          <div className="flex w-full items-center justify-center gap-5">
             <button
               onClick={() => {
                 setSeekingValue(null);
                 playbackManager.previous();
               }}
-              className="flex size-16 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-800 text-white shadow-lg transition-transform hover:bg-zinc-700 active:scale-90 sm:size-18"
+              className="bg-background-input text-foreground hover:bg-background-hover flex size-16 items-center justify-center rounded-full transition-transform active:scale-90 sm:size-18"
               title="Anterior"
             >
               <SkipBack size={32} />
             </button>
 
-            {/* Play / Pause - HUGE */}
             <button
               onClick={playbackManager.toggle}
-              className="flex size-20 items-center justify-center rounded-full bg-emerald-500 font-bold text-zinc-950 shadow-2xl shadow-emerald-500/30 transition-all hover:bg-emerald-400 active:scale-95 sm:size-24"
+              className="bg-foreground text-background flex size-20 items-center justify-center rounded-full font-bold transition-transform hover:opacity-90 active:scale-95 sm:size-24"
               title={isPlaying ? 'Pausa' : 'Reproducir'}
             >
               {isPlaying ? (
@@ -250,10 +248,9 @@ const CarModeOverlayContent: FC = () => {
               )}
             </button>
 
-            {/* Next Track */}
             <button
               onClick={goToNext}
-              className="flex size-16 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-800 text-white shadow-lg transition-transform hover:bg-zinc-700 active:scale-90 sm:size-18"
+              className="bg-background-input text-foreground hover:bg-background-hover flex size-16 items-center justify-center rounded-full transition-transform active:scale-90 sm:size-18"
               title="Siguiente"
             >
               <SkipForward size={32} />
@@ -263,10 +260,10 @@ const CarModeOverlayContent: FC = () => {
           <div className="flex w-full items-center justify-center gap-5">
             <button
               onClick={handleToggleFavorite}
-              className={`rounded-full p-3 transition-all active:scale-90 ${
+              className={`flex size-12 items-center justify-center rounded-full transition-colors active:scale-90 ${
                 isFav
-                  ? 'border border-red-500/40 bg-red-950/60 text-red-500'
-                  : 'bg-zinc-800/60 text-zinc-400 hover:text-white'
+                  ? 'bg-accent-red/15 text-accent-red'
+                  : 'bg-background-input text-foreground-secondary hover:text-foreground'
               }`}
               title="Favorito"
             >
@@ -275,10 +272,10 @@ const CarModeOverlayContent: FC = () => {
 
             <button
               onClick={() => setShuffleEnabled(!shuffleEnabled)}
-              className={`rounded-full p-3 transition-all active:scale-90 ${
+              className={`flex size-12 items-center justify-center rounded-full transition-colors active:scale-90 ${
                 shuffleEnabled
-                  ? 'border border-emerald-500/40 bg-emerald-950/60 text-emerald-400'
-                  : 'bg-zinc-800/60 text-zinc-400 hover:text-white'
+                  ? 'bg-primary/15 text-primary'
+                  : 'bg-background-input text-foreground-secondary hover:text-foreground'
               }`}
               title="Aleatorio"
             >
@@ -287,7 +284,7 @@ const CarModeOverlayContent: FC = () => {
 
             <button
               onClick={handleDislike}
-              className="rounded-full bg-zinc-800/60 p-3 text-zinc-400 transition-all hover:text-red-400 active:scale-90"
+              className="bg-background-input text-foreground-secondary hover:text-accent-red flex size-12 items-center justify-center rounded-full transition-colors active:scale-90"
               title="No me gusta"
               aria-label="No me gusta esta canción"
               data-testid="car-mode-dislike-button"

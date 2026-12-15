@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-15T14:40",
+    "description": "Unificación del rediseño plano estilo Spotify + YouTube Music en Google TV y Modo Coche: (1) Interfaz de Google TV (tv.css, TvDashboard, TvNavRail, TvNowPlayingBar, TvCoverArtView, TvVideoPlayer, TvAutoUpdater, TvSyncSection y TvPodcastDetail) migrada a la paleta oscura neutra (#000000, #181818, #1F1F1F, #272727) con acento esmeralda (#22C58B), botones de reproducción en blanco puro, tarjetas sin bordes, mosaicos planos de géneros sin degradados ni brillos neón y foco D-Pad de alto contraste optimizado para mando a distancia; (2) Modo Coche (CarModeOverlay) actualizado al mismo estilo plano de alto contraste sobre negro puro (#000000) con botón XXL blanco de Play/Pause y controles táctiles sin distracciones.",
+    "type": "improvement",
+    "contributors": ["danidetenerife"],
+    "tags": [
+      {
+        "label": "Google TV",
+        "color": "blue"
+      },
+      {
+        "label": "UI/UX",
+        "color": "green"
+      }
+    ]
+  },
+  {
     "date": "2026-12-14T15:45",
     "description": "Rediseño ligero y moderno estilo Spotify + YouTube Music en escritorio y Android: (1) Paleta oscura neutra (#000000, #181818, #1F1F1F, #272727) con acento esmeralda de alto contraste (#22C58B sobre #000000), eliminando por completo glassmorphism, backdrop-blur, degradados pesados, brillos neón y fondos azulados para mayor fluidez y menor carga de GPU; (2) tipografía unificada en DM Sans (eliminando Bricolage Grotesque del bundle para reducir peso) con jerarquía limpia sin pesos excesivos; (3) barra de reproducción modernizada con botón circular blanco de Play/Pause, controles planos minimalistas, tarjetas sin bordes con elevación tonal al pasar el cursor y cabeceras editoriales planas en Inicio, Álbum, Artista, Favoritos, Listas y Podcasts; (4) experiencia móvil renovada con mini-reproductor flotante redondeado, barra de navegación inferior limpia, reproductor expandido plano sin distracciones sobre la carátula y hojas modales sólidas.",
     "type": "improvement",

@@ -170,6 +170,7 @@ export const TvNowPlayingBar: FC = () => {
           <TvButton
             key={control.id}
             focusKey={`tv-control-${control.id}`}
+            className={control.id === 'play' ? 'tv-control-play' : undefined}
             onClick={control.action}
             aria-label={control.label}
             aria-pressed={

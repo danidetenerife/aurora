@@ -316,7 +316,7 @@ exports[`Plugin Store > (Snapshot) renders the plugin store with plugins from th
               <span
                 class="cursor-text text-xs select-all"
               >
-                v1.48.85 (eda64f2)
+                v1.48.87 (95b3f2c)
               </span>
             </div>
           </div>

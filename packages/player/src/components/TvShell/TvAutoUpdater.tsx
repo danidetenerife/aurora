@@ -3,7 +3,7 @@ import {
   setFocus,
   useFocusable,
 } from '@noriginmedia/norigin-spatial-navigation';
-import { CheckCircle2, Download, Sparkles } from 'lucide-react';
+import { CheckCircle2, Download } from 'lucide-react';
 import { FC, useEffect, useRef, useState } from 'react';
 import semver from 'semver';
 
@@ -80,7 +80,7 @@ const TvUpdateModal: FC<TvUpdateModalProps> = ({
   return (
     <div
       data-testid="tv-update-modal-backdrop"
-      className="animate-fade-in fixed inset-0 z-[10000] flex items-center justify-center bg-black/85 p-6"
+      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/85 p-6"
     >
       <FocusContext.Provider value={modalFocusKey}>
         <div
@@ -88,20 +88,20 @@ const TvUpdateModal: FC<TvUpdateModalProps> = ({
           data-testid="tv-update-dialog"
           role="dialog"
           aria-modal="true"
-          className="relative flex w-full max-w-xl flex-col items-center gap-6 rounded-3xl border-2 border-emerald-500/60 bg-zinc-900/95 p-8 text-center text-zinc-100 shadow-[0_0_50px_rgba(16,185,129,0.25)]"
+          className="bg-background-secondary border-border text-foreground relative flex w-full max-w-xl flex-col items-center gap-6 rounded-2xl border p-8 text-center"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/20 text-emerald-400 shadow-inner">
-            <Sparkles className="h-8 w-8" />
+          <div className="bg-background-input text-primary flex h-14 w-14 items-center justify-center rounded-full">
+            <Download className="h-7 w-7" />
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-extrabold tracking-widest text-emerald-400 uppercase">
+            <span className="text-primary text-xs font-semibold">
               {t('updateAvailableTitle')}
             </span>
-            <h2 className="text-2xl font-black tracking-tight text-white">
+            <h2 className="text-foreground text-2xl font-bold tracking-tight">
               Aurora {targetVersion}
             </h2>
-            <p className="mt-1 max-w-md text-sm leading-relaxed text-zinc-300">
+            <p className="text-foreground-secondary mt-1 max-w-md text-sm leading-relaxed">
               {t('updateDownloadedDesc', { version: targetVersion })}
             </p>
           </div>
@@ -116,10 +116,10 @@ const TvUpdateModal: FC<TvUpdateModalProps> = ({
               onClick={onAccept}
               disabled={isInstalling}
               className={cn(
-                'flex max-w-[14rem] flex-1 items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-bold tracking-wide transition-all duration-200',
+                'flex max-w-[14rem] flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold tracking-wide transition-transform duration-150',
                 acceptFocused
-                  ? 'scale-105 bg-emerald-400 text-zinc-950 shadow-[0_0_30px_rgba(52,211,153,0.8)] ring-4 ring-emerald-300'
-                  : 'bg-emerald-600 text-white hover:bg-emerald-500',
+                  ? 'bg-primary text-primary-foreground scale-105 ring-4 ring-white'
+                  : 'bg-primary text-primary-foreground hover:opacity-90',
               )}
             >
               <CheckCircle2 className="h-5 w-5" />
@@ -136,17 +136,17 @@ const TvUpdateModal: FC<TvUpdateModalProps> = ({
               data-tv-focus="tv-update-later"
               onClick={onLater}
               className={cn(
-                'rounded-xl px-6 py-4 text-sm font-semibold tracking-wide transition-all duration-200',
+                'rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide transition-transform duration-150',
                 laterFocused
-                  ? 'scale-105 bg-zinc-700 text-white ring-2 ring-zinc-400'
-                  : 'border border-zinc-700 bg-zinc-800/80 text-zinc-400 hover:text-zinc-200',
+                  ? 'bg-background-hover text-foreground scale-105 ring-4 ring-white'
+                  : 'bg-background-input text-foreground-secondary hover:text-foreground',
               )}
             >
               <span>{t('updateLater')}</span>
             </button>
           </div>
 
-          <span className="text-xs tracking-wide text-zinc-400">
+          <span className="text-foreground-muted text-xs tracking-wide">
             ↓ / ↑ para navegar · OK para confirmar
           </span>
         </div>
@@ -381,11 +381,11 @@ export const TvAutoUpdater: FC = () => {
         <div
           role="status"
           data-testid="tv-update-downloading-pill"
-          className="pointer-events-none fixed top-[3.5vh] right-[4.5vw] z-[9999] flex items-center gap-3 rounded-full border border-emerald-500/60 bg-zinc-900 px-4 py-2.5 text-zinc-100 shadow-xl"
+          className="bg-background-secondary border-border text-foreground pointer-events-none fixed top-[3.5vh] right-[4.5vw] z-[9999] flex items-center gap-3 rounded-full border px-4 py-2.5"
         >
-          <Download className="h-4 w-4 text-emerald-400" />
+          <Download className="text-primary h-4 w-4" />
           <div className="flex flex-col text-left">
-            <span className="text-xs font-bold tracking-wider text-emerald-400 uppercase">
+            <span className="text-primary text-xs font-semibold">
               {t('updateAvailableTitle')}
             </span>
             <span className="text-sm font-semibold">

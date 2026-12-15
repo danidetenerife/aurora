@@ -120,7 +120,7 @@ export const TvPodcastDetail: FC<TvPodcastDetailProps> = ({
                 onError={() => setImageError(true)}
               />
             ) : (
-              <Mic2 className="h-16 w-16 text-emerald-400 opacity-60" />
+              <Mic2 className="text-foreground-muted h-16 w-16" />
             )}
           </div>
 
@@ -155,7 +155,7 @@ export const TvPodcastDetail: FC<TvPodcastDetailProps> = ({
                 onClick={handleToggleFavorite}
               >
                 <Heart
-                  className={`h-5 w-5 ${isFavorite ? 'fill-red-500 text-red-500' : ''}`}
+                  className={`h-5 w-5 ${isFavorite ? 'fill-accent-red text-accent-red' : ''}`}
                 />
                 <span>
                   {isFavorite
@@ -183,7 +183,7 @@ export const TvPodcastDetail: FC<TvPodcastDetailProps> = ({
 
           {isLoading && (
             <div className="tv-podcast-state" role="status">
-              <Radio className="h-8 w-8 animate-spin text-emerald-400" />
+              <Radio className="text-primary h-8 w-8 animate-spin" />
               <span>{t('tv:loading', { defaultValue: 'Cargando…' })}</span>
             </div>
           )}
@@ -242,7 +242,7 @@ export const TvPodcastDetail: FC<TvPodcastDetailProps> = ({
                       {episodeArtwork ? (
                         <img src={episodeArtwork} alt="" loading="lazy" />
                       ) : (
-                        <Mic2 className="h-5 w-5 text-emerald-400" />
+                        <Mic2 className="text-foreground-muted h-5 w-5" />
                       )}
                       <span className="tv-podcast-ep-play-overlay">
                         <Play className="h-4 w-4 fill-white text-white" />

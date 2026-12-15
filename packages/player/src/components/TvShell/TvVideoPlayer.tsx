@@ -9,9 +9,9 @@ import {
   ThumbsDown,
   X,
 } from 'lucide-react';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
 
-import { pickArtwork, type Track } from '@aurora/model';
+import type { Track } from '@aurora/model';
 import { cn } from '@aurora/ui';
 
 import { Logger } from '../../services/logger';
@@ -62,14 +62,6 @@ export const TvVideoPlayer: FC<TvVideoPlayerProps> = ({
     (state) => state.items[state.currentIndex + 1],
   );
   const nextTrack = nextItem?.track;
-
-  const artworkUrl = useMemo(
-    () =>
-      pickArtwork(track?.artwork ?? track?.album?.artwork, 'thumbnail', 800)
-        ?.url ??
-      'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&auto=format&fit=crop',
-    [track?.artwork, track?.album?.artwork],
-  );
 
   const resetOverlayTimer = useCallback(() => {
     setShowOverlay(true);
@@ -418,14 +410,14 @@ export const TvVideoPlayer: FC<TvVideoPlayerProps> = ({
     return (
       <div data-testid="tv-video-player" className="tv-video-container">
         <div className="flex flex-col items-center gap-5 text-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-emerald-500/40 bg-emerald-500/10 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
-            <Loader2 className="h-10 w-10 animate-spin text-emerald-400" />
+          <div className="bg-background-secondary text-primary flex h-18 w-18 items-center justify-center rounded-full">
+            <Loader2 className="h-9 w-9 animate-spin" />
           </div>
-          <div className="flex flex-col gap-2">
-            <span className="text-xl font-black tracking-wide text-white">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-foreground text-xl font-bold tracking-tight">
               Buscando videoclip oficial…
             </span>
-            <span className="text-sm font-semibold text-zinc-400">
+            <span className="text-foreground-secondary text-sm font-medium">
               {track
                 ? `${track.artists?.[0]?.name || ''} - ${track.title || ''}`
                 : ''}
@@ -450,12 +442,6 @@ export const TvVideoPlayer: FC<TvVideoPlayerProps> = ({
         data-testid="tv-video-player"
         className="tv-video-container flex-col"
       >
-        <div
-          className="absolute inset-0 scale-105 bg-cover bg-center opacity-20"
-          style={{ backgroundImage: `url(${artworkUrl})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
-
         <div className="relative z-10 flex max-w-2xl flex-col items-center gap-6 text-center">
           <TvCoverArtView track={track} />
 
@@ -540,7 +526,6 @@ export const TvVideoPlayer: FC<TvVideoPlayerProps> = ({
         <div className="tv-video-top">
           <div className="flex items-center gap-4">
             <div className="tv-video-badge official">
-              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
               <span>🎬 Videoclip Oficial</span>
             </div>
             <div className="tv-video-title-group">

@@ -13,8 +13,8 @@ import {
   Music,
   Play,
   Radio,
+  RefreshCw,
   Search,
-  Sparkles,
   Video,
 } from 'lucide-react';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
@@ -85,7 +85,7 @@ export const TV_MOOD_CAPSULES = [
     title: 'Latino Urbano',
     desc: 'Reggaeton, Trap & Éxitos',
     query: 'Reggaeton Hits 2026',
-    gradient: 'linear-gradient(135deg, #ef4444 0%, #f97316 100%)',
+    gradient: '#7F1D1D',
     icon: Flame,
   },
   {
@@ -93,15 +93,15 @@ export const TV_MOOD_CAPSULES = [
     title: 'Pop & Tendencias',
     desc: 'Los hits mundiales del momento',
     query: 'Top Pop Hits Global',
-    gradient: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)',
-    icon: Sparkles,
+    gradient: '#6B2158',
+    icon: Music,
   },
   {
     id: 'rock',
     title: 'Rock & Leyendas',
     desc: 'Grandes himnos, clásicos e indie',
     query: 'Classic Rock Hits',
-    gradient: 'linear-gradient(135deg, #6366f1 0%, #3b82f6 100%)',
+    gradient: '#1E3A5F',
     icon: Flame,
   },
   {
@@ -109,7 +109,7 @@ export const TV_MOOD_CAPSULES = [
     title: 'Electro & Dance',
     desc: 'Club, House, EDM & Techno',
     query: 'Electronic Dance Music',
-    gradient: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)',
+    gradient: '#134E4A',
     icon: Disc,
   },
   {
@@ -117,7 +117,7 @@ export const TV_MOOD_CAPSULES = [
     title: 'Chill & Lo-Fi',
     desc: 'Sonidos tranquilos para relajarse',
     query: 'Lo-Fi Chill Beats',
-    gradient: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
+    gradient: '#14532D',
     icon: Coffee,
   },
   {
@@ -125,7 +125,7 @@ export const TV_MOOD_CAPSULES = [
     title: 'Hip-Hop & Urban',
     desc: 'Flow, Beats pesados y Rap',
     query: 'Hip-Hop R&B Hits',
-    gradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+    gradient: '#78350F',
     icon: Mic2,
   },
   {
@@ -133,7 +133,7 @@ export const TV_MOOD_CAPSULES = [
     title: 'Acústico & Piano',
     desc: 'Melodías suaves y armonía',
     query: 'Acoustic Calm Music',
-    gradient: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
+    gradient: '#3B2168',
     icon: Music,
   },
 ];
@@ -715,17 +715,10 @@ export const TvDashboard: FC = () => {
         </FocusContext.Provider>
 
         <div className="tv-hero">
-          <div
-            className="tv-hero-backdrop"
-            style={{ backgroundImage: `url(${heroArtUrl})` }}
-          />
-          <div className="tv-hero-overlay" />
           <div className="tv-hero-content">
             <div className="tv-hero-badges">
-              <span className="tv-hero-badge featured">
-                ✨ Destacado para ti
-              </span>
-              <span className="tv-hero-badge video">🎬 Modo Videoclip</span>
+              <span className="tv-hero-badge featured">Destacado para ti</span>
+              <span className="tv-hero-badge video">Modo Videoclip</span>
             </div>
             <h1 className="tv-hero-title">{heroTrack.title}</h1>
             <p className="tv-hero-artist">
@@ -784,7 +777,7 @@ export const TvDashboard: FC = () => {
               >
                 <Heart
                   className={`h-4 w-4 ${
-                    isHeroFavorite ? 'fill-emerald-400 text-emerald-400' : ''
+                    isHeroFavorite ? 'fill-primary text-primary' : ''
                   }`}
                 />
                 <span>{isHeroFavorite ? 'Guardado' : 'Favorito'}</span>
@@ -810,13 +803,7 @@ export const TvDashboard: FC = () => {
             }}
             onClick={() => useTvStore.getState().setActiveSection('favorites')}
           >
-            <div
-              className="tv-stat-chip-icon"
-              style={{
-                background: 'rgba(236, 72, 153, 0.15)',
-                color: '#ec4899',
-              }}
-            >
+            <div className="tv-stat-chip-icon text-primary">
               <Heart className="h-4 w-4 fill-current" />
             </div>
             <div>
@@ -838,13 +825,7 @@ export const TvDashboard: FC = () => {
             }}
             onClick={() => useTvStore.getState().setActiveSection('playlists')}
           >
-            <div
-              className="tv-stat-chip-icon"
-              style={{
-                background: 'rgba(56, 189, 248, 0.15)',
-                color: '#38bdf8',
-              }}
-            >
+            <div className="tv-stat-chip-icon">
               <ListMusic className="h-4 w-4" />
             </div>
             <div>
@@ -866,13 +847,7 @@ export const TvDashboard: FC = () => {
             }}
             onClick={() => useTvStore.getState().setActiveSection('podcasts')}
           >
-            <div
-              className="tv-stat-chip-icon"
-              style={{
-                background: 'rgba(168, 85, 247, 0.15)',
-                color: '#a855f7',
-              }}
-            >
+            <div className="tv-stat-chip-icon">
               <Radio className="h-4 w-4" />
             </div>
             <div>
@@ -893,14 +868,8 @@ export const TvDashboard: FC = () => {
             }}
             onClick={() => useTvStore.getState().setActiveSection('settings')}
           >
-            <div
-              className="tv-stat-chip-icon"
-              style={{
-                background: 'rgba(98, 226, 189, 0.15)',
-                color: '#62e2bd',
-              }}
-            >
-              <Sparkles className="h-4 w-4" />
+            <div className="tv-stat-chip-icon text-primary">
+              <RefreshCw className="h-4 w-4" />
             </div>
             <div>
               <div className="tv-stat-chip-title">Sincronización</div>
@@ -912,7 +881,7 @@ export const TvDashboard: FC = () => {
         <section className="tv-section">
           <header className="tv-section-header">
             <div className="tv-section-icon recommended">
-              <Sparkles />
+              <Music />
             </div>
             <h2 className="tv-section-title">Música recomendada para ti</h2>
             <span className="tv-section-badge">Personalizado</span>
@@ -1118,7 +1087,7 @@ export const TvDashboard: FC = () => {
                   useTvStore.getState().setActiveSection('settings')
                 }
               >
-                <Sparkles />
+                <RefreshCw />
               </TvFocusableCard>
             </div>
           </FocusContext.Provider>

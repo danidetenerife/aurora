@@ -84,6 +84,11 @@
   </requires>
 
   <releases>
+    <release version="1.48.87" date="2026-12-15">
+      <description>
+        <p>Release 1.48.87: Unificación del rediseño plano estilo Spotify + YouTube Music en Google TV y Modo Coche con paleta neutra (#000000 / #181818 / #1F1F1F / #272727), foco D-Pad de alto contraste y controles XXL limpios.</p>
+      </description>
+    </release>
     <release version="1.48.86" date="2026-12-14">
       <description>
         <p>Release 1.48.86: Rediseño ligero y moderno estilo Spotify + YouTube Music en escritorio y Android, con paleta oscura neutra (#000000 / #181818 / #1F1F1F / #272727), eliminación de glassmorphism/blurs/degradados, tipografía unificada DM Sans y barra de reproducción modernizada.</p>

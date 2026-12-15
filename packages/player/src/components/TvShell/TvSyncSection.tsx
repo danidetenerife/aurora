@@ -29,7 +29,6 @@ export const TvSyncSection: FC = () => {
       if (gistConfig.token?.trim()) {
         setToken(gistConfig.token);
         setIsConnected(true);
-        // Test user
         fetch('https://api.github.com/user', {
           headers: {
             Authorization: `Bearer ${gistConfig.token.trim()}`,
@@ -54,7 +53,7 @@ export const TvSyncSection: FC = () => {
       const isAuto = await p2pSyncService.isAutoSyncEnabled();
       setAutoSync(isAuto);
     } catch {
-      // ignore
+      return;
     }
   };
 
@@ -159,58 +158,62 @@ export const TvSyncSection: FC = () => {
         className="flex max-w-3xl flex-col gap-6 py-2"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
-            <Github className="h-7 w-7" />
+          <div className="bg-background-tertiary text-primary flex h-12 w-12 items-center justify-center rounded-full">
+            <Github className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-white">
+            <h1 className="text-foreground text-2xl font-bold tracking-tight">
               Sincronización con GitHub
             </h1>
-            <p className="text-sm text-zinc-400">
+            <p className="text-foreground-secondary text-sm">
               Conecta tu cuenta para sincronizar favoritos, listas de
               reproducción y preferencias de escucha entre tus dispositivos.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-xl border border-zinc-800 bg-zinc-900/80 p-5 shadow-xl">
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div className="bg-background-secondary border-border flex flex-col gap-4 rounded-2xl border p-5">
+          <div className="border-border flex items-center justify-between border-b pb-3">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-zinc-300">
+              <span className="text-foreground-secondary text-sm font-semibold">
                 Estado:
               </span>
               {isConnected ? (
-                <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-0.5 text-xs font-bold text-emerald-400">
+                <span className="bg-primary/15 text-primary flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-bold">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Conectado {userLogin ? `(@${userLogin})` : ''}
                 </span>
               ) : (
-                <span className="flex items-center gap-1.5 rounded-full bg-zinc-800 px-3 py-0.5 text-xs font-bold text-zinc-400">
+                <span className="bg-background-input text-foreground-secondary flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-bold">
                   <XCircle className="h-3.5 w-3.5" />
                   Sin conectar
                 </span>
               )}
             </div>
             {lastSync && (
-              <span className="text-xs text-zinc-500">
+              <span className="text-foreground-muted text-xs">
                 Último sync: {new Date(lastSync).toLocaleTimeString()}
               </span>
             )}
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-bold tracking-wider text-zinc-400 uppercase">
+            <label
+              htmlFor="tv-github-token-input"
+              className="text-foreground-secondary text-xs font-semibold"
+            >
               GitHub Personal Access Token (PAT)
             </label>
             <input
+              id="tv-github-token-input"
               data-testid="tv-github-token-input"
               type="password"
               placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
               value={token}
               onChange={(e) => setToken(e.target.value)}
-              className="w-full rounded-lg border-2 border-zinc-700 bg-zinc-950 p-3 text-sm text-white placeholder-zinc-600 outline-none focus:border-emerald-400"
+              className="bg-background-input border-border text-foreground placeholder:text-foreground-muted focus:border-foreground w-full rounded-xl border p-3 text-sm outline-none"
             />
-            <span className="text-xs text-zinc-500">
+            <span className="text-foreground-muted text-xs">
               Se requiere un token clásico con el permiso &apos;gist&apos;
               habilitado.
             </span>
